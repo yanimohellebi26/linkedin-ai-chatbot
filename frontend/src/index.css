@@ -1,0 +1,32 @@
+/* index.css - Compatible Bootstrap */
+
+/* Reset CSS minimal */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Personnalisation facultative */
+body {
+  background-color: #f8f9fa; /* couleur de fond légère pour Bootstrap */
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Ajustements personnalisés Bootstrap (optionnel) */
+.btn {
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
