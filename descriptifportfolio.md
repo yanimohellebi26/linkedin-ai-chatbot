@@ -4,27 +4,29 @@
 AI co-pilot for crafting personalized, tone-appropriate LinkedIn messages.
 
 ## Description
-An AI-powered assistant that generates personalized LinkedIn messages — connection requests, follow-ups, and engagement posts. Adapts to the recipient's profile and communication goal, with iterative draft refinement through a conversational interface. Built with React and FastAPI, featuring real-time response streaming.
+An AI-powered assistant that drafts LinkedIn connection requests, follow-ups, replies and posts. It adapts to what you know about the recipient and to your goal, lets you pick the tone and language, and refines drafts through a conversational interface. Built with React and FastAPI on top of an OpenAI-compatible API.
 
 ## Motivation
 Reducing time spent on repetitive professional outreach while maintaining authenticity and appropriate tone — automating the tedious parts, not the personal touch.
 
 ## Tech Stack
-- **Backend**: Python, FastAPI
-- **Frontend**: React, Vite
-- **AI/ML**: OpenAI API, prompt engineering
-- **Features**: Real-time streaming
+- **Backend**: Python, FastAPI, Pydantic
+- **Frontend**: React, Vite, React-Bootstrap
+- **AI/ML**: OpenAI API (or any compatible provider), prompt engineering
+- **Quality**: pytest (32 tests, mocked LLM), ruff, ESLint, GitHub Actions
 
 ## Key Features
-- Context-aware message generation adapting to recipient profile and goal
-- Real-time response streaming from LLM
-- Conversational refinement — iterative draft improvement through dialogue
-- Professional tone calibration for different communication contexts
-- Chat-based interface for natural interaction
+- Four text types with their own instructions and target length (connection request 300 chars, follow-up 800, reply 800, post 3,000)
+- Four tones and two languages (French, English)
+- Recipient context and goal injected into the system prompt
+- Conversational refinement over a sliding window of the last 20 messages
+- Character counter against the target length, one-click copy
+- System prompt preview, without calling the LLM
+- Guardrail against invented facts: missing information becomes a [placeholder]
 
 ## Skills Demonstrated
 - LLM prompt engineering for professional communication
-- Real-time streaming architecture
+- Testable API design (dependency injection to mock the LLM)
 - Full-stack development (React + FastAPI)
 - UX design for AI-assisted workflows
 
@@ -32,7 +34,7 @@ Reducing time spent on repetitive professional outreach while maintaining authen
 `AI` · `Productivity` · `Full-Stack` · `NLP`
 
 ## Status
-In Progress
+Working prototype (local use: no streaming, no persistence, no authentication)
 
 ## Complexity
 ⭐⭐⭐ Intermediate

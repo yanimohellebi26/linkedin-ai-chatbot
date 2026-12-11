@@ -2,36 +2,171 @@
 
 [![CI](https://github.com/yanimohellebi26/linkedin-ai-chatbot/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/linkedin-ai-chatbot/actions/workflows/ci.yml)
 
-Chatbot IA conversationnel dédié à un usage **LinkedIn** — assistant pour rédiger des messages, des posts ou interagir intelligemment avec des profils.
+Assistant de rédaction pour LinkedIn. Vous décrivez le destinataire et votre
+objectif, vous choisissez le type de texte et le ton, et un LLM propose un
+brouillon que vous affinez ensuite par la conversation (« plus court »,
+« mentionne notre rencontre au salon »…).
+
+L'outil n'automatise rien sur LinkedIn : il ne se connecte pas au site et ne
+lit aucun profil. Vous collez vous-même les informations utiles et copiez le
+texte final.
 
 ## Fonctionnalités
 
-- Backend Python avec API conversationnelle (`main.py`)
-- Interface web React + Vite
-- Intégration LLM pour génération de contenu LinkedIn
+- **Quatre types de textes**, chacun avec ses consignes et une longueur cible :
+  demande de connexion (300 caractères), relance (800), réponse à un message
+  (800), publication (3 000).
+- **Quatre tons** (professionnel, chaleureux, enthousiaste, concis) et
+  **deux langues** (français, anglais).
+- **Contexte injecté dans le prompt** : ce que l'on sait du destinataire et
+  l'objectif du message.
+- **Affinage conversationnel** : les 20 derniers messages sont renvoyés au
+  modèle, qui réécrit le texte complet à chaque demande.
+- **Compteur de caractères** sous chaque brouillon, en vert ou en rouge selon
+  la longueur cible, et bouton de copie.
+- **Aperçu du prompt système** : l'interface affiche le prompt exact construit
+  à partir des réglages, sans appeler le LLM.
+- **Garde-fou contre l'invention** : le prompt interdit d'inventer des faits et
+  demande un espace réservé entre crochets (`[nom de l'entreprise]`) quand une
+  information manque.
+- **Fournisseur au choix** : API OpenAI par défaut, ou tout service compatible
+  (Mistral, Groq, Ollama en local…) via `OPENAI_BASE_URL`.
+- **Sans clé d'API**, l'interface reste utilisable (réglages, aperçu du prompt)
+  et l'API répond `503` avec un message explicite au lieu de planter.
 
-## Structure
+## Architecture
+
+```mermaid
+flowchart LR
+    U([Utilisateur]) --> F["Frontend React + Vite<br/>réglages · conversation · aperçu du prompt"]
+    F -- "POST /api/chat<br/>réglages + historique" --> B["Backend FastAPI"]
+    B --> P["prompts.py<br/>prompt système + fenêtre de 20 messages"]
+    P --> L["llm.py<br/>client Chat Completions"]
+    L -- HTTPS --> O[("API OpenAI<br/>ou service compatible")]
+    O -- brouillon --> B
+    B -- "texte + nb de caractères<br/>+ respect de la limite" --> F
+```
 
 ```
-├── main.py               # API Python (FastAPI / Flask)
-├── requirements.txt      # Dépendances Python
-├── main.jsx / App.jsx    # Interface React
-├── vite.config.js        # Configuration Vite
-└── package.json
+.
+├── backend/
+│   ├── api/
+│   │   ├── main.py        # routes FastAPI, CORS, chargement de backend/.env
+│   │   ├── prompts.py     # types de textes, tons, construction du prompt (module pur)
+│   │   └── llm.py         # client OpenAI configuré par variables d'environnement
+│   ├── tests/             # pytest : prompts, API (LLM simulé), client LLM
+│   ├── requirements.txt   # dépendances d'exécution
+│   ├── requirements-dev.txt
+│   └── .env.example
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx                     # état de la conversation, appels API
+│   │   ├── api.js                      # fonctions fetch vers /api
+│   │   └── components/
+│   │       ├── SettingsPanel.jsx       # réglages + aperçu du prompt
+│   │       └── ChatPanel.jsx           # fil de discussion, compteur, copie
+│   └── vite.config.js                  # proxy /api vers le backend en dev
+└── .github/workflows/ci.yml            # ruff + pytest, eslint + build
 ```
+
+### API
+
+| Méthode | Route | Rôle |
+|---|---|---|
+| `GET` | `/api/health` | État du serveur, LLM configuré ou non, modèle utilisé |
+| `GET` | `/api/options` | Types de textes, tons et langues proposés |
+| `POST` | `/api/prompt` | Prompt système généré pour des réglages donnés (sans appel au LLM) |
+| `POST` | `/api/chat` | Brouillon du LLM, nombre de caractères et respect de la longueur cible |
+
+La documentation interactive (Swagger) est servie sur
+<http://localhost:8000/docs> quand le backend tourne.
 
 ## Installation
 
-```bash
-# Backend
-pip install -r requirements.txt
-python main.py
+Prérequis : Python 3.11 ou plus récent, Node.js 20 ou plus récent (testé avec
+Python 3.13 et Node 22), une clé d'API OpenAI ou d'un service compatible.
 
-# Frontend
-npm install
-npm run dev
+**Backend**
+
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate          # Windows : .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env               # puis renseigner OPENAI_API_KEY
+uvicorn api.main:app --reload      # http://localhost:8000
 ```
+
+**Frontend** (dans un second terminal)
+
+```bash
+cd frontend
+npm ci
+npm run dev                        # http://localhost:5173
+```
+
+En développement, Vite relaie les appels `/api` vers `http://localhost:8000`
+(modifiable avec `VITE_API_PROXY`, voir `frontend/.env.example`).
+
+### Variables d'environnement (`backend/.env`)
+
+| Variable | Obligatoire | Défaut | Rôle |
+|---|---|---|---|
+| `OPENAI_API_KEY` | oui, pour générer | — | Clé d'API |
+| `OPENAI_MODEL` | non | `gpt-4o-mini` | Modèle utilisé |
+| `OPENAI_BASE_URL` | non | API OpenAI | URL d'un service compatible OpenAI |
+| `CORS_ORIGINS` | non | `http://localhost:5173` | Origines autorisées, séparées par des virgules |
+
+## Utilisation
+
+1. Choisissez le type de texte, le ton et la langue.
+2. Décrivez le destinataire (poste, entreprise, parcours, intérêts) et
+   l'objectif du message.
+3. Cliquez sur **Générer un premier brouillon**.
+4. Affinez par la conversation : « plus court », « ajoute une question à la
+   fin », « tutoie »…
+5. Vérifiez le compteur de caractères, complétez les éventuels espaces
+   réservés `[…]`, puis copiez le texte.
+
+Le bouton **Voir le prompt système** montre ce qui est envoyé au modèle pour
+les réglages en cours.
+
+## Tests et qualité
+
+```bash
+cd backend
+pip install -r requirements-dev.txt
+pytest                 # 32 tests
+ruff check . && ruff format --check .
+
+cd ../frontend
+npm run lint
+npm run build
+```
+
+Les tests n'appellent jamais d'API externe : le LLM est remplacé par un faux
+client (`app.dependency_overrides`). Ils couvrent la construction des prompts
+(type, ton, langue, contexte, fenêtre d'historique), les validations, les codes
+d'erreur de l'API (`422`, `502`, `503`) et le client OpenAI. La CI GitHub
+Actions exécute ces mêmes commandes à chaque push sur `main` et sur chaque
+pull request.
+
+## État du projet et limites
+
+Ce qui est vérifié : le backend et le frontend se lancent, les 32 tests
+passent, le lint et le build sont propres.
+
+Ce qui ne l'est pas : la qualité des textes produits dépend du modèle choisi
+et n'a pas fait l'objet d'une évaluation chiffrée.
+
+Limites connues :
+
+- réponses renvoyées en une fois (pas de streaming) ;
+- conversations non sauvegardées : un rechargement de la page les efface ;
+- aucune authentification : en l'état, l'application est prévue pour un usage
+  local. L'exposer publiquement donnerait à tous l'usage de votre clé d'API.
 
 ## Technologies
 
-`Python` · `FastAPI` · `React` · `Vite` · LLM API
+`Python` · `FastAPI` · `Pydantic` · `OpenAI SDK` · `React 19` · `Vite 6` ·
+`React-Bootstrap` · `pytest` · `ruff` · `ESLint` · `GitHub Actions`
