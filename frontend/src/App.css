@@ -1,29 +1,55 @@
-/* App.css - compatible avec Bootstrap */
-
-#root {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 1rem;
-  text-align: center;
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-right: 0.35rem;
+  border-radius: 0.3rem;
+  background: #0a66c2;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
 }
 
-/* Classe personnalisée pour tes composants principaux */
-.app-container {
-  margin-top: 2rem;
+.chat-card {
+  min-height: 70vh;
 }
 
-/* Style optionnel pour tes cartes (compatible avec Bootstrap) */
-.card-custom {
-  margin: 1rem auto;
-  padding: 1.5rem;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-  border-radius: 8px;
-  background-color: #fff;
+.chat-body {
+  overflow-y: auto;
+  max-height: 65vh;
 }
 
-/* Texte d'information optionnel */
-.read-the-docs {
-  color: #888;
-  font-size: 0.9rem;
-  margin-top: 2rem;
+.bubble {
+  max-width: 85%;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.9rem;
+}
+
+.bubble-user {
+  background: #0a66c2;
+  color: #fff;
+  border-bottom-right-radius: 0.2rem;
+}
+
+.bubble-assistant {
+  background: #f1f3f5;
+  border-bottom-left-radius: 0.2rem;
+  min-width: 60%;
+}
+
+.bubble-text {
+  white-space: pre-wrap;
+  text-align: left;
+}
+
+.prompt-preview {
+  max-height: 22rem;
+  padding: 0.75rem;
+  border-radius: 0.4rem;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  font-size: 0.78rem;
+  white-space: pre-wrap;
 }
