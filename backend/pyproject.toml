@@ -1,0 +1,16 @@
+[project]
+name = "linkedin-ai-chatbot-api"
+version = "0.2.0"
+description = "API FastAPI d'un assistant de rédaction LinkedIn"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from typing import Annotated
 
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException
@@ -96,7 +97,7 @@ async def preview_prompt(request: PromptRequest):
 
 
 @app.post("/api/chat", response_model=ChatResponse)
-def chat(request: ChatRequest, llm: ChatModel = Depends(get_llm)):
+def chat(request: ChatRequest, llm: Annotated[ChatModel, Depends(get_llm)]):
     if request.messages[-1].role != "user":
         raise HTTPException(
             status_code=422, detail="Le dernier message doit venir de l'utilisateur."

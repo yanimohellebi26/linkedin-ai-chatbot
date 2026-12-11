@@ -36,7 +36,7 @@ class LLMConfig:
     base_url: str | None
 
     @classmethod
-    def from_env(cls) -> "LLMConfig":
+    def from_env(cls) -> LLMConfig:
         return cls(
             api_key=os.getenv("OPENAI_API_KEY") or None,
             model=os.getenv("OPENAI_MODEL") or DEFAULT_MODEL,
