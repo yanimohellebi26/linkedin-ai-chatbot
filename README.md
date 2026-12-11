@@ -181,3 +181,7 @@ Limites connues :
 
 `Python` · `FastAPI` · `Pydantic` · `OpenAI SDK` · `React 19` · `Vite 6` ·
 `React-Bootstrap` · `pytest` · `ruff` · `ESLint` · `GitHub Actions`
+
+## Licence
+
+Distribué sous licence MIT : voir [LICENSE](LICENSE).
