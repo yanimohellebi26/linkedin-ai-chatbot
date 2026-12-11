@@ -1,5 +1,7 @@
 # LinkedIn AI Chatbot
 
+[![CI](https://github.com/yanimohellebi26/linkedin-ai-chatbot/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/linkedin-ai-chatbot/actions/workflows/ci.yml)
+
 Chatbot IA conversationnel dédié à un usage **LinkedIn** — assistant pour rédiger des messages, des posts ou interagir intelligemment avec des profils.
 
 ## Fonctionnalités
