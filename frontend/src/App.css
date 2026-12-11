@@ -21,6 +21,12 @@
   max-height: 65vh;
 }
 
+/* La zone de saisie reste en bas de la carte, même quand la colonne des
+   réglages (aperçu du prompt ouvert) est plus haute que la conversation. */
+.chat-card > .card-footer {
+  margin-top: auto;
+}
+
 .bubble {
   max-width: 85%;
   padding: 0.65rem 0.9rem;

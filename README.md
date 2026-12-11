@@ -11,6 +11,11 @@ L'outil n'automatise rien sur LinkedIn : il ne se connecte pas au site et ne
 lit aucun profil. Vous collez vous-même les informations utiles et copiez le
 texte final.
 
+![Interface : réglages du brouillon à gauche avec l'aperçu du prompt système, conversation à droite](docs/screenshot.png)
+
+*Réglages remplis et aperçu du prompt système, avant la première génération.
+Capture de l'application réelle, prise avec `scripts/capture.mjs`.*
+
 ## Fonctionnalités
 
 - **Quatre types de textes**, chacun avec ses consignes et une longueur cible :
@@ -66,6 +71,8 @@ flowchart LR
 │   │       ├── SettingsPanel.jsx       # réglages + aperçu du prompt
 │   │       └── ChatPanel.jsx           # fil de discussion, compteur, copie
 │   └── vite.config.js                  # proxy /api vers le backend en dev
+├── scripts/capture.mjs                 # capture d'écran du README (Chrome headless)
+├── docs/screenshot.png
 └── .github/workflows/ci.yml            # ruff + pytest, eslint + build
 ```
 
@@ -130,6 +137,10 @@ En développement, Vite relaie les appels `/api` vers `http://localhost:8000`
 
 Le bouton **Voir le prompt système** montre ce qui est envoyé au modèle pour
 les réglages en cours.
+
+Pour régénérer la capture d'écran, backend et frontend lancés :
+`node scripts/capture.mjs http://localhost:5173 docs/screenshot.png`
+(Node 22+, Chrome ou Chromium ; variable `CHROME` pour un autre chemin).
 
 ## Tests et qualité
 
