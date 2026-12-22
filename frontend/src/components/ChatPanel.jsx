@@ -51,11 +51,12 @@ function ChatPanel({ messages, onSend, onReset, pending, error, llmConfigured })
     endRef.current?.scrollIntoView?.({ behavior: 'smooth' })
   }, [messages, pending])
 
-  const submit = (text) => {
+  const submit = async (text) => {
     const content = text.trim()
     if (!content || pending) return
-    onSend(content)
     setDraft('')
+    const sent = await onSend(content)
+    if (!sent && content !== FIRST_DRAFT) setDraft((current) => current || content)
   }
 
   const onKeyDown = (event) => {

@@ -1,7 +1,9 @@
+from types import SimpleNamespace
+
 import pytest
 from fastapi.testclient import TestClient
 
-from api.llm import LLMError
+from api.llm import LLMConfig, LLMError, OpenAIChat
 from api.main import app, get_llm
 from api.prompts import DraftSettings, build_system_prompt
 
@@ -127,6 +129,35 @@ def test_chat_llm_failure_returns_502(client):
     )
     assert response.status_code == 502
     assert "quota dépassé" in response.json()["detail"]
+
+
+@pytest.mark.parametrize(
+    ("content", "finish_reason"), [(None, "stop"), ("Bonjour Mar", "length")]
+)
+def test_unusable_reply_is_502_and_conversation_can_continue(
+    client, content, finish_reason
+):
+    """Client réel, SDK simulé : pas de brouillon vide, et l'envoi suivant passe."""
+    replies = [(content, finish_reason), ("Bonjour Marie.", "stop")]
+
+    def create(**kwargs):
+        text, reason = replies.pop(0)
+        message = SimpleNamespace(content=text)
+        choice = SimpleNamespace(message=message, finish_reason=reason)
+        return SimpleNamespace(choices=[choice])
+
+    llm = OpenAIChat(LLMConfig(api_key="sk-test", model="m", base_url=None))
+    llm._client = SimpleNamespace(
+        chat=SimpleNamespace(completions=SimpleNamespace(create=create))
+    )
+    use_llm(llm)
+    history = [{"role": "user", "content": "Rédige une première version."}]
+    failed = client.post("/api/chat", json={"messages": history})
+    assert failed.status_code == 502
+    assert "Erreur du service LLM" in failed.json()["detail"]
+    retried = client.post("/api/chat", json={"messages": history})
+    assert retried.status_code == 200
+    assert retried.json()["reply"] == "Bonjour Marie."
 
 
 @pytest.mark.parametrize(

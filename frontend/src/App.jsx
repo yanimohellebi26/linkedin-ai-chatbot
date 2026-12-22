@@ -31,6 +31,8 @@ function App() {
       .catch((err) => setLoadError(err.message))
   }, [])
 
+  // Renvoie true si le brouillon est arrivé. En cas d'échec, la demande est
+  // retirée du fil (ChatPanel la remet dans la zone de saisie).
   const send = async (content) => {
     const history = [...messages, { role: 'user', content }]
     setMessages(history)
@@ -51,8 +53,11 @@ function App() {
           },
         },
       ])
+      return true
     } catch (err) {
+      setMessages(messages)
       setChatError(err.message)
+      return false
     } finally {
       setPending(false)
     }

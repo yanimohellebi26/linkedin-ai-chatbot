@@ -1,5 +1,7 @@
+import json
 from types import SimpleNamespace
 
+import httpx
 import pytest
 from openai import OpenAIError
 
@@ -9,7 +11,8 @@ from api.llm import DEFAULT_MODEL, LLMConfig, LLMError, LLMNotConfigured, OpenAI
 def test_config_from_env_defaults(monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "")
     monkeypatch.setenv("OPENAI_BASE_URL", "")
-    monkeypatch.delenv("OPENAI_MODEL", raising=False)
+    for var in ("OPENAI_MODEL", "OPENAI_API_KEY_HEADER", "OPENAI_REASONING_EFFORT"):
+        monkeypatch.delenv(var, raising=False)
     config = LLMConfig.from_env()
     assert config == LLMConfig(api_key=None, model=DEFAULT_MODEL, base_url=None)
     assert not config.configured
@@ -28,19 +31,25 @@ def _client_with(create):
     return llm
 
 
+def _response(content, finish_reason="stop"):
+    message = SimpleNamespace(content=content)
+    choice = SimpleNamespace(message=message, finish_reason=finish_reason)
+    return SimpleNamespace(choices=[choice])
+
+
 def test_complete_returns_stripped_content():
     received = {}
 
     def create(**kwargs):
         received.update(kwargs)
-        message = SimpleNamespace(content="  Bonjour !\n")
-        return SimpleNamespace(choices=[SimpleNamespace(message=message)])
+        return _response("  Bonjour !\n")
 
     llm = _client_with(create)
     messages = [{"role": "user", "content": "Salut"}]
     assert llm.complete(messages) == "Bonjour !"
     assert received["model"] == "m"
     assert received["messages"] == messages
+    assert "reasoning_effort" not in received
 
 
 def test_complete_wraps_sdk_errors():
@@ -49,3 +58,44 @@ def test_complete_wraps_sdk_errors():
 
     with pytest.raises(LLMError, match="clé invalide"):
         _client_with(create).complete([{"role": "user", "content": "Salut"}])
+
+
+@pytest.mark.parametrize(
+    ("response", "expected"),
+    [
+        (_response(None), "vide"),
+        (_response("  \n"), "vide"),
+        (_response("Bonjour Mar", "length"), "coupée"),
+        (_response(None, "length"), "coupée"),
+        (_response(None, "content_filter"), "bloquée"),
+        (SimpleNamespace(choices=[]), "aucune réponse"),
+    ],
+)
+def test_complete_rejects_unusable_replies(response, expected):
+    llm = _client_with(lambda **kwargs: response)
+    with pytest.raises(LLMError, match=expected):
+        llm.complete([{"role": "user", "content": "Salut"}])
+
+
+def test_vertex_style_configuration(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "cle-de-test")
+    monkeypatch.setenv("OPENAI_BASE_URL", "https://llm.example/v1")
+    monkeypatch.setenv("OPENAI_API_KEY_HEADER", "x-goog-api-key")
+    monkeypatch.setenv("OPENAI_REASONING_EFFORT", "minimal")
+    requests = []
+
+    def handler(request):
+        requests.append(request)
+        message = {"role": "assistant", "content": "Bonjour"}
+        choice = {"index": 0, "finish_reason": "stop", "message": message}
+        return httpx.Response(200, json={"id": "1", "choices": [choice]})
+
+    llm = OpenAIChat(LLMConfig.from_env())
+    llm._client = llm._client.with_options(
+        http_client=httpx.Client(transport=httpx.MockTransport(handler))
+    )
+    assert llm.complete([{"role": "user", "content": "Salut"}]) == "Bonjour"
+    sent = requests[0]
+    assert sent.headers["x-goog-api-key"] == "cle-de-test"
+    assert "cle-de-test" not in sent.headers["authorization"]
+    assert json.loads(sent.content)["reasoning_effort"] == "minimal"
