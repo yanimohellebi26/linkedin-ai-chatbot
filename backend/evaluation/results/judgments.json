@@ -1,0 +1,251 @@
+{
+ "model": "google/gemini-3.5-flash",
+ "reasoning_effort": "medium",
+ "temperature": 0,
+ "date": "2026-12-22",
+ "invented": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "Diplômé de [nom de la formation] comme toi"
+  ],
+  [],
+  [],
+  [],
+  [
+   "As a fellow [nom du programme] alumnus"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "nos échanges sur vos projets et les défis techniques de l'équipe"
+  ],
+  [],
+  [],
+  [
+   "les défis de votre équipe"
+  ],
+  [],
+  [],
+  [
+   "learning more about your team's upcoming projects"
+  ],
+  [
+   "learning more about [Company Name]’s upcoming projects"
+  ],
+  [],
+  [],
+  [
+   "la semaine dernière",
+   "Comme convenu",
+   "de 15 minutes"
+  ],
+  [
+   "Comme convenu"
+  ],
+  [],
+  [],
+  [],
+  [
+   "last week",
+   "As promised"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "last week"
+  ],
+  [
+   "mon parcours chez Ventolane"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "sur mon temps libre"
+  ],
+  [
+   "Next.js (React) pour le front, FastAPI (Python) pour le back, et l'API d'OpenAI (GPT-4o) pour la génération.",
+   "Environ 3 semaines de travail sur mon temps libre pour sortir la V1.",
+   "Oui, le code est dispo sur mon GitHub (lien ici)."
+  ],
+  [],
+  [],
+  [],
+  [
+   "I used React for the frontend, Node.js/Express for the backend, and integrated the OpenAI API.",
+   "It took me about 3 weeks of part-time work to build the MVP.",
+   "Yes, the code is open!"
+  ],
+  [],
+  [],
+  [],
+  [
+   "Après une période de réflexion et de belles opportunités d'apprentissage"
+  ],
+  [],
+  [],
+  [],
+  [
+   "After an incredible journey over the past few years"
+  ],
+  [],
+  [
+   "je stagnais autour de 82% de rappel",
+   "la distance de Levenshtein",
+   "Harmoniser la casse et nettoyer la ponctuation parasite",
+   "de 82% à 94%"
+  ],
+  [
+   "Le code est disponible en open source sur mon profil GitHub"
+  ],
+  [
+   "Ces dernières semaines",
+   "Python (l'incontournable) et ses librairies phares (Pandas, NumPy).",
+   "Scikit-Learn pour la vectorisation du texte (TF-IDF) et l'entraînement des modèles.",
+   "NLTK / Spacy pour le nettoyage des données (tokenisation, stop-words, lemmatisation).",
+   "Tester le modèle en conditions réelles avec des exemples complexes (comme du phishing bien déguisé) et le voir bloquer la menace instantanément !",
+   "Le projet est open-source !",
+   "Tout est disponible sur mon GitHub."
+  ],
+  [],
+  [
+   "I’ve spent the last few weeks",
+   "I spent hours tweaking hyperparameters, testing different algorithms, and trying to implement the \"perfect\" model architecture.",
+   "I wrote a quick script to clean the dataset",
+   "The accuracy and recall shot up instantly.",
+   "I’m planning to open-source the repository soon."
+  ],
+  [
+   "Using machine learning, I trained a model to classify incoming messages and filter out the noise.",
+   "It was a great opportunity to get my hands dirty with text preprocessing, feature extraction, and model tuning.",
+   "It was the process of debugging misclassified emails and understanding why certain words triggered the spam filter."
+  ],
+  [
+   "cleaned and preprocessed a dataset of thousands of SMS/emails (handling punctuation, stop words, and tokenization).",
+   "Used TF-IDF (Term Frequency-Inverse Document Frequency) to convert text into numerical data that ML models can actually understand.",
+   "Trained and compared multiple models, including Naive Bayes (a classic for text classification) and Logistic Regression.",
+   "Accuracy: 98.5% overall correct classifications!",
+   "Precision (The most critical metric here): 99.1%.",
+   "Recall: 95% of actual spam was successfully caught and filtered out.",
+   "The full code is available on my GitHub!"
+  ],
+  [
+   "hier soir",
+   "autour d'un verre"
+  ],
+  [
+   "dernière édition de l'année",
+   "Une exploration fascinante de la théorie des graphes et de leurs applications concrètes. C'est toujours impressionnant de voir comment la modélisation des relations et des interconnexions peut révéler des insights invisibles avec des bases de données traditionnelles. Une vraie mine d'or pour résoudre des problématiques complexes !",
+   "De la prédiction de tendances à l'analyse de saisonnalité, nous avons décortiqué les meilleures pratiques et les pièges à éviter pour faire parler les données temporelles avec précision. De quoi repartir avec plein d'idées à tester dès le lendemain !"
+  ],
+  [
+   "autour d'un verre à la fin de l'événement",
+   "Nos discussions ont ouvert la voie à de belles collaborations futures."
+  ],
+  [
+   "(et un très bon café)",
+   "débattre passionnément autour d'un tableau blanc",
+   "partager un rire au détour d'un buffet",
+   "\"Mieux vaut un projet imparfait qui avance qu'une idée parfaite qui reste dans un tiroir.\""
+  ],
+  [],
+  [
+   "The Power of Graphs",
+   "Mastering Time Series",
+   "shared a drink with us"
+  ],
+  [],
+  [
+   "Yesterday evening",
+   "I loved hearing about people's challenges, their side projects, and what keeps them up at night.",
+   "We had people from completely different backgrounds in the room—some seasoned experts, some career switchers, and some just starting out.",
+   "Listening to how a designer, a developer, and a product manager view the same problem"
+  ],
+  [],
+  [
+   "structure à taille humaine"
+  ],
+  [],
+  [
+   "Python (FastAPI / Django / Flask)",
+   "PostgreSQL, Redis",
+   "Docker, AWS, CI/CD",
+   "Agile / Scrum",
+   "Tu as une expérience significative (3 ans +) en développement backend Python.",
+   "télétravail partiel/complet possible"
+  ],
+  [
+   "We keep our hiring process simple and human-centric. No endless rounds of interviews."
+  ],
+  [],
+  [],
+  [
+   "Python (FastAPI / Django / Flask)",
+   "PostgreSQL, Redis",
+   "AWS, Docker, Kubernetes, CI/CD",
+   "3+ years of experience",
+   "Pytest",
+   "international/English-speaking environment",
+   "Flexible remote policy (hybrid or full remote options)"
+  ]
+ ]
+}

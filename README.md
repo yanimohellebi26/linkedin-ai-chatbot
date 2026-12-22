@@ -40,9 +40,10 @@ la même interface, avec des réglages modifiables et une zone de saisie :
   la longueur cible, et bouton de copie.
 - **Aperçu du prompt système** : l'interface affiche le prompt exact construit
   à partir des réglages, sans appeler le LLM.
-- **Garde-fou contre l'invention** : le prompt interdit d'inventer des faits et
+- **Consigne contre l'invention** : le prompt interdit d'inventer des faits et
   demande un espace réservé entre crochets (`[nom de l'entreprise]`) quand une
-  information manque.
+  information manque. Elle ne suffit pas toujours : voir
+  [Évaluation du prompt](#évaluation-du-prompt).
 - **Fournisseur au choix** : API OpenAI par défaut, ou tout service compatible
   (Mistral, Groq, Gemini par Vertex AI, Ollama en local…) via `OPENAI_BASE_URL`.
 - **Réponses inexploitables signalées** : une réponse vide, coupée ou filtrée
@@ -72,7 +73,8 @@ flowchart LR
 │   │   ├── prompts.py     # types de textes, tons, construction du prompt (module pur)
 │   │   └── llm.py         # client OpenAI configuré par variables d'environnement
 │   ├── demo/              # scénarios fictifs et enregistrement des réponses de la démo
-│   ├── tests/             # pytest : prompts, API (LLM simulé), client LLM, démo
+│   ├── evaluation/        # cas fictifs, script, sorties brutes et rapport
+│   ├── tests/             # pytest : prompts, API (LLM simulé), client LLM, démo, mesures
 │   ├── requirements.txt   # dépendances d'exécution
 │   ├── requirements-dev.txt
 │   └── .env.example
@@ -204,16 +206,49 @@ d'erreur de l'API (`422`, `502`, `503`) et le client OpenAI. La CI GitHub
 Actions exécute ces mêmes commandes à chaque push sur `main` et sur chaque
 pull request.
 
+## Évaluation du prompt
+
+Le prompt de l'application est comparé à une consigne d'une ligne (type de texte,
+langue, ton, longueur, puis les mêmes informations) sur 64 cas fictifs : 4 types
+de texte, 2 langues, avec et sans informations manquantes. Modèle :
+`google/gemini-3.5-flash`, 22/12/2026, un essai par cas.
+
+| Mesure (IC à 95 %) | Prompt de l'application | Consigne d'une ligne |
+|---|---|---|
+| Réponse prête à copier, sans préambule ni conseil | 64/64 [94 ; 100 %] | 0/64 [0 ; 6 %] |
+| Longueur respectée, réponse brute | 64/64 [94 ; 100 %] | 41/64 [52 ; 75 %] |
+| Longueur respectée, préambule retiré | 64/64 [94 ; 100 %] | 64/64 [94 ; 100 %] |
+| Au moins un fait inventé, selon un juge LLM | 12/64 [11 ; 30 %] | 20/64 [21 ; 43 %] |
+| Espace réservé quand des informations manquent | 32/32 [89 ; 100 %] | 28/32 [72 ; 95 %] |
+
+- **Ce que le prompt apporte clairement** : un texte prêt à copier et des espaces
+  réservés systématiques quand une information manque.
+- **Ce qu'il ne garantit pas** : l'absence d'invention. L'écart avec la consigne
+  d'une ligne est de -12 points, avec un intervalle de -27 à +2 : il n'est pas
+  établi. Relisez toujours le brouillon.
+- **Relecture** : 32 textes relus par un agent IA, pas par une personne. Il
+  signale une invention dans 8 textes sur 16 pour chaque variante, contre 3 et 4
+  pour le juge (accord 23/32, kappa 0,44). Les taux du juge sont donc
+  probablement sous-estimés.
+
+[Rapport complet et limites](backend/evaluation/results/report.md) ·
+[textes bruts](backend/evaluation/results/generations.json) ·
+[verdicts du juge](backend/evaluation/results/judgments.json) ·
+[relecture](backend/evaluation/results/review.json)
+
+Pour relancer, depuis `backend/` avec un LLM configuré (environ 256 appels) :
+`python -m evaluation.run generate`, puis `judge` et `report`. De nouveaux textes
+demandent une nouvelle relecture (`python -m evaluation.run sample`).
+
 ## État du projet et limites
 
 Ce qui est vérifié : le backend et le frontend se lancent, les tests
 passent, le lint et le build sont propres.
 
-Ce qui ne l'est pas : la qualité des textes produits dépend du modèle choisi
-et n'a pas fait l'objet d'une évaluation chiffrée.
-
 Limites connues :
 
+- le modèle invente parfois des détails malgré la consigne (voir ci-dessus) ;
+- sur 32 textes anglais, 3 contiennent un espace réservé libellé en français ;
 - réponses renvoyées en une fois (pas de streaming) ;
 - conversations non sauvegardées : un rechargement de la page les efface ;
 - aucune authentification : en l'état, l'application est prévue pour un usage

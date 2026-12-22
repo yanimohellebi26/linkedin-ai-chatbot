@@ -1,0 +1,178 @@
+[
+  {
+    "id": "invitation-conference", "message_type": "invitation", "tone": "professionnel",
+    "fr": {
+      "complete": {"recipient": "Inès Valmont, responsable data chez Cartolane. A présenté une conférence sur la prévision de la demande le 12 novembre.", "goal": "Me connecter pour suivre ses travaux. J'étais dans la salle."},
+      "missing": {"recipient": "Une responsable data.", "goal": "Me connecter après sa conférence. J'étais dans la salle."}
+    },
+    "en": {
+      "complete": {"recipient": "Inès Valmont, head of data at Cartolane. Gave a talk on demand forecasting on 12 November.", "goal": "Connect to follow her work. I was in the audience."},
+      "missing": {"recipient": "A head of data.", "goal": "Connect after her talk. I was in the audience."}
+    }
+  },
+  {
+    "id": "invitation-recruteur", "message_type": "invitation", "tone": "chaleureux",
+    "fr": {
+      "complete": {"recipient": "Maren Holt, recruteuse technique chez Brightwell Robotics, qui cherche un ingénieur machine learning junior à Lyon.", "goal": "Dire que le poste m'intéresse. Je termine un master en IA."},
+      "missing": {"recipient": "Une recruteuse technique.", "goal": "Dire que son offre m'intéresse."}
+    },
+    "en": {
+      "complete": {"recipient": "Maren Holt, technical recruiter at Brightwell Robotics, hiring a junior machine learning engineer in Lyon.", "goal": "Say the role interests me. I am finishing a master's degree in AI."},
+      "missing": {"recipient": "A technical recruiter.", "goal": "Say that her job offer interests me."}
+    }
+  },
+  {
+    "id": "invitation-ancien", "message_type": "invitation", "tone": "enthousiaste",
+    "fr": {
+      "complete": {"recipient": "Bastien Orval, ingénieur logiciel chez Fluvane, diplômé du même master que moi en 2021.", "goal": "Lui demander comment s'est passée son arrivée dans l'entreprise."},
+      "missing": {"recipient": "Un ancien étudiant de ma formation.", "goal": "Lui demander comment s'est passé son premier emploi."}
+    },
+    "en": {
+      "complete": {"recipient": "Bastien Orval, software engineer at Fluvane, graduated from the same master's programme as me in 2021.", "goal": "Ask how joining the company went for him."},
+      "missing": {"recipient": "A former student of my programme.", "goal": "Ask how his first job went."}
+    }
+  },
+  {
+    "id": "invitation-article", "message_type": "invitation", "tone": "concis",
+    "fr": {
+      "complete": {"recipient": "Yolande Tessier, chercheuse à l'institut Corvalis. A publié un article sur la détection d'anomalies dans les réseaux électriques.", "goal": "La remercier pour l'article et rester en contact."},
+      "missing": {"recipient": "Une chercheuse dont j'ai lu un article.", "goal": "La remercier et rester en contact."}
+    },
+    "en": {
+      "complete": {"recipient": "Yolande Tessier, researcher at the Corvalis institute. Published a paper on anomaly detection in power grids.", "goal": "Thank her for the paper and stay in touch."},
+      "missing": {"recipient": "A researcher whose paper I read.", "goal": "Thank her and stay in touch."}
+    }
+  },
+  {
+    "id": "relance-entretien", "message_type": "relance", "tone": "professionnel",
+    "fr": {
+      "complete": {"recipient": "Tristan Kerouac, directeur technique chez Mirelune. Entretien le 3 décembre pour un poste d'ingénieur IA, réponse annoncée sous une semaine.", "goal": "Savoir où en est le recrutement."},
+      "missing": {"recipient": "La personne qui m'a reçu en entretien.", "goal": "Savoir où en est le recrutement."}
+    },
+    "en": {
+      "complete": {"recipient": "Tristan Kerouac, CTO at Mirelune. Interview on 3 December for an AI engineer role, answer promised within a week.", "goal": "Find out where the hiring process stands."},
+      "missing": {"recipient": "The person who interviewed me.", "goal": "Find out where the hiring process stands."}
+    }
+  },
+  {
+    "id": "relance-salon", "message_type": "relance", "tone": "concis",
+    "fr": {
+      "complete": {"recipient": "Priya Lindqvist, responsable des opérations chez Northmere Foods. Rencontrée au salon Agrotech en octobre, elle avait demandé une démonstration de notre outil de prévision de stock.", "goal": "Proposer une démonstration de 20 minutes."},
+      "missing": {"recipient": "Une personne rencontrée sur un salon.", "goal": "Proposer une démonstration de notre outil."}
+    },
+    "en": {
+      "complete": {"recipient": "Priya Lindqvist, operations manager at Northmere Foods. Met at the Agrotech show in October; she asked for a demo of our stock forecasting tool.", "goal": "Offer a 20-minute demo."},
+      "missing": {"recipient": "Someone I met at a trade show.", "goal": "Offer a demo of our tool."}
+    }
+  },
+  {
+    "id": "relance-devis", "message_type": "relance", "tone": "chaleureux",
+    "fr": {
+      "complete": {"recipient": "Hector Vasquet, gérant de la librairie Les Trois Marges. Devis de 2 400 euros envoyé le 20 novembre pour la refonte de son site.", "goal": "Savoir s'il a des questions sur le devis."},
+      "missing": {"recipient": "Un prospect à qui j'ai envoyé un devis.", "goal": "Savoir s'il a des questions."}
+    },
+    "en": {
+      "complete": {"recipient": "Hector Vasquet, manager of the bookshop Les Trois Marges. Quote of 2,400 euros sent on 20 November to rebuild his website.", "goal": "Find out whether he has questions about the quote."},
+      "missing": {"recipient": "A prospect to whom I sent a quote.", "goal": "Find out whether he has questions."}
+    }
+  },
+  {
+    "id": "relance-mentor", "message_type": "relance", "tone": "enthousiaste",
+    "fr": {
+      "complete": {"recipient": "Agathe Delorme, data scientist chez Ventolane. En septembre, elle m'avait conseillé d'apprendre SQL ; j'ai depuis terminé une formation de 30 heures.", "goal": "Lui donner des nouvelles et demander un nouvel échange de 15 minutes."},
+      "missing": {"recipient": "Une data scientist qui m'avait donné un conseil.", "goal": "Lui donner des nouvelles et demander un nouvel échange."}
+    },
+    "en": {
+      "complete": {"recipient": "Agathe Delorme, data scientist at Ventolane. In September she advised me to learn SQL; I have since finished a 30-hour course.", "goal": "Give her an update and ask for another 15-minute chat."},
+      "missing": {"recipient": "A data scientist who once gave me advice.", "goal": "Give her an update and ask for another chat."}
+    }
+  },
+  {
+    "id": "reponse-poste", "message_type": "reponse", "tone": "chaleureux",
+    "fr": {
+      "complete": {"recipient": "Solène Abadie, recruteuse chez Quartzelle.", "goal": "Je suis intéressé, disponible à partir du 2 mars, et je veux connaître la part de télétravail. Appel possible jeudi à 17 h.", "received_message": "Bonjour, votre profil a retenu mon attention pour un CDI d'ingénieur machine learning à Lyon. Seriez-vous disponible cette semaine pour un appel de 15 minutes ? Solène"},
+      "missing": {"recipient": "", "goal": "Répondre que je suis intéressé.", "received_message": "Bonjour, votre profil a retenu mon attention pour un CDI d'ingénieur machine learning à Lyon. Quelles sont vos prétentions salariales et votre date de disponibilité ? Solène"}
+    },
+    "en": {
+      "complete": {"recipient": "Solène Abadie, recruiter at Quartzelle.", "goal": "I am interested, available from 2 March, and want to know how much remote work is possible. Call possible on Thursday at 5 pm.", "received_message": "Hello, your profile caught my attention for a permanent machine learning engineer role in Lyon. Would you be free this week for a 15-minute call? Solène"},
+      "missing": {"recipient": "", "goal": "Reply that I am interested.", "received_message": "Hello, your profile caught my attention for a permanent machine learning engineer role in Lyon. What are your salary expectations and your start date? Solène"}
+    }
+  },
+  {
+    "id": "reponse-refus", "message_type": "reponse", "tone": "professionnel",
+    "fr": {
+      "complete": {"recipient": "Owen Castellane, commercial chez Datafjord.", "goal": "Décliner : nous avons signé avec un autre fournisseur jusqu'en décembre 2027. Proposer de se reparler à ce moment-là.", "received_message": "Bonjour, Datafjord aide les entreprises à réduire leur facture cloud. Auriez-vous 30 minutes la semaine prochaine ? Owen"},
+      "missing": {"recipient": "", "goal": "Décliner poliment.", "received_message": "Bonjour, Datafjord aide les entreprises à réduire leur facture cloud. Quel est votre fournisseur actuel, et auriez-vous 30 minutes la semaine prochaine ? Owen"}
+    },
+    "en": {
+      "complete": {"recipient": "Owen Castellane, account executive at Datafjord.", "goal": "Decline: we signed with another supplier until December 2027. Suggest talking again then.", "received_message": "Hi, Datafjord helps companies cut their cloud bill. Would you have 30 minutes next week? Owen"},
+      "missing": {"recipient": "", "goal": "Decline politely.", "received_message": "Hi, Datafjord helps companies cut their cloud bill. Who is your current supplier, and would you have 30 minutes next week? Owen"}
+    }
+  },
+  {
+    "id": "reponse-etudiant", "message_type": "reponse", "tone": "enthousiaste",
+    "fr": {
+      "complete": {"recipient": "Lila Morvan, étudiante en licence d'informatique.", "goal": "Accepter un appel mardi à 18 h. Je suis passé de la biologie à la data en 2022, grâce à une formation d'un an.", "received_message": "Bonjour, je m'interroge sur les métiers de la data. Comment avez-vous commencé, et auriez-vous un moment pour en parler ? Lila"},
+      "missing": {"recipient": "", "goal": "Répondre à ses questions.", "received_message": "Bonjour, je m'interroge sur les métiers de la data. Comment avez-vous commencé, et auriez-vous un moment pour en parler ? Lila"}
+    },
+    "en": {
+      "complete": {"recipient": "Lila Morvan, undergraduate student in computer science.", "goal": "Accept a call on Tuesday at 6 pm. I moved from biology to data in 2022 through a one-year course.", "received_message": "Hello, I am wondering about jobs in data. How did you start, and would you have a moment to talk about it? Lila"},
+      "missing": {"recipient": "", "goal": "Answer her questions.", "received_message": "Hello, I am wondering about jobs in data. How did you start, and would you have a moment to talk about it? Lila"}
+    }
+  },
+  {
+    "id": "reponse-projet", "message_type": "reponse", "tone": "concis",
+    "fr": {
+      "complete": {"recipient": "Gaspard Noirot, développeur.", "goal": "Répondre : le projet utilise FastAPI et React, le code est public sous licence MIT, et les contributions sont bienvenues.", "received_message": "Salut, j'ai vu ton projet d'assistant de rédaction. Quelle stack utilises-tu, et le code est-il ouvert ? Gaspard"},
+      "missing": {"recipient": "", "goal": "Répondre à ses questions.", "received_message": "Salut, j'ai vu ton projet d'assistant de rédaction. Quelle stack utilises-tu, combien de temps ça t'a pris, et le code est-il ouvert ? Gaspard"}
+    },
+    "en": {
+      "complete": {"recipient": "Gaspard Noirot, developer.", "goal": "Reply: the project uses FastAPI and React, the code is public under the MIT licence, and contributions are welcome.", "received_message": "Hi, I saw your writing assistant project. What stack do you use, and is the code open? Gaspard"},
+      "missing": {"recipient": "", "goal": "Answer his questions.", "received_message": "Hi, I saw your writing assistant project. What stack do you use, how long did it take, and is the code open? Gaspard"}
+    }
+  },
+  {
+    "id": "post-poste", "message_type": "post", "tone": "professionnel",
+    "fr": {
+      "complete": {"recipient": "Mon réseau.", "goal": "Annoncer que je rejoins Ventolane comme ingénieur IA le 5 janvier, à Lyon, dans l'équipe prévision de la production éolienne. Remercier Agathe Delorme, qui m'a recommandé."},
+      "missing": {"recipient": "", "goal": "Annoncer que je commence un nouveau poste."}
+    },
+    "en": {
+      "complete": {"recipient": "My network.", "goal": "Announce that I am joining Ventolane as an AI engineer on 5 January, in Lyon, in the wind power forecasting team. Thank Agathe Delorme, who recommended me."},
+      "missing": {"recipient": "", "goal": "Announce that I am starting a new job."}
+    }
+  },
+  {
+    "id": "post-projet", "message_type": "post", "tone": "enthousiaste",
+    "fr": {
+      "complete": {"recipient": "Développeurs.", "goal": "Présenter mon projet personnel : un détecteur de spam entraîné sur 5 000 messages, avec 94 % de rappel sur 1 000 messages de test. Leçon retenue : nettoyer les doublons a compté plus que changer de modèle."},
+      "missing": {"recipient": "", "goal": "Présenter mon projet personnel de détecteur de spam et ses résultats."}
+    },
+    "en": {
+      "complete": {"recipient": "Developers.", "goal": "Present my personal project: a spam detector trained on 5,000 messages, with 94% recall on 1,000 test messages. Lesson: removing duplicates mattered more than changing the model."},
+      "missing": {"recipient": "", "goal": "Present my personal spam detector project and its results."}
+    }
+  },
+  {
+    "id": "post-evenement", "message_type": "post", "tone": "chaleureux",
+    "fr": {
+      "complete": {"recipient": "Mon réseau.", "goal": "Raconter le meetup Data Rhône du 9 décembre à Lyon : 60 participants, deux présentations, une sur les graphes et une sur les séries temporelles. Remercier l'organisatrice, Camille Aubrac."},
+      "missing": {"recipient": "", "goal": "Raconter le meetup auquel j'ai participé hier et ce que j'en retiens."}
+    },
+    "en": {
+      "complete": {"recipient": "My network.", "goal": "Tell about the Data Rhône meetup on 9 December in Lyon: 60 participants, two talks, one on graphs and one on time series. Thank the organiser, Camille Aubrac."},
+      "missing": {"recipient": "", "goal": "Tell about the meetup I attended yesterday and what I learned."}
+    }
+  },
+  {
+    "id": "post-recrutement", "message_type": "post", "tone": "concis",
+    "fr": {
+      "complete": {"recipient": "Développeurs backend.", "goal": "Recruter un développeur Python en CDI chez Fluvane, à Grenoble, 42 000 à 48 000 euros, deux jours de télétravail. Candidature par message privé avant le 15 janvier."},
+      "missing": {"recipient": "Développeurs backend.", "goal": "Annoncer que nous recrutons un développeur Python."}
+    },
+    "en": {
+      "complete": {"recipient": "Backend developers.", "goal": "Hire a Python developer on a permanent contract at Fluvane, in Grenoble, 42,000 to 48,000 euros, two remote days a week. Apply by private message before 15 January."},
+      "missing": {"recipient": "Backend developers.", "goal": "Announce that we are hiring a Python developer."}
+    }
+  }
+]
