@@ -1,47 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { Alert, Badge, Button, Card, Form, Spinner } from 'react-bootstrap'
+import { Alert, Button, Card, Form, Spinner } from 'react-bootstrap'
+import Message from './Message.jsx'
 
 const FIRST_DRAFT = 'Rédige une première version.'
-
-function CopyButton({ text }) {
-  const [copied, setCopied] = useState(false)
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1500)
-    } catch {
-      setCopied(false)
-    }
-  }
-  return (
-    <Button variant="link" size="sm" className="p-0" onClick={copy}>
-      {copied ? 'Copié' : 'Copier'}
-    </Button>
-  )
-}
-
-function Message({ message }) {
-  const isUser = message.role === 'user'
-  return (
-    <div className={`d-flex mb-3 ${isUser ? 'justify-content-end' : ''}`}>
-      <div className={`bubble ${isUser ? 'bubble-user' : 'bubble-assistant'}`}>
-        <div className="bubble-text">{message.content}</div>
-        {!isUser && message.meta && (
-          <div className="d-flex align-items-center gap-2 mt-2 small">
-            <Badge bg={message.meta.within_limit ? 'success' : 'danger'}>
-              {message.meta.chars} / {message.meta.max_chars} car.
-            </Badge>
-            <span className="text-muted">{message.meta.model}</span>
-            <span className="ms-auto">
-              <CopyButton text={message.content} />
-            </span>
-          </div>
-        )}
-      </div>
-    </div>
-  )
-}
 
 function ChatPanel({
   messages,

@@ -23,6 +23,7 @@ node_modules/
 dist/
 dist-ssr/
 *.local
+.vercel/
 npm-debug.log*
 
 # Éditeurs et système

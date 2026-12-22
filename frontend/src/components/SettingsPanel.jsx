@@ -2,7 +2,15 @@ import { useState } from 'react'
 import { Button, Card, Form, Spinner } from 'react-bootstrap'
 import { previewPrompt } from '../api.js'
 
-function SettingsPanel({ options, settings, onChange }) {
+// `readOnly` et `loadPrompt` servent à la démo, qui rejoue des réglages
+// enregistrés sans backend.
+function SettingsPanel({
+  options,
+  settings,
+  onChange,
+  readOnly = false,
+  loadPrompt = previewPrompt,
+}) {
   const [prompt, setPrompt] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
@@ -25,7 +33,7 @@ function SettingsPanel({ options, settings, onChange }) {
     setLoading(true)
     setError(null)
     try {
-      const data = await previewPrompt(settings)
+      const data = await loadPrompt(settings)
       setPrompt(data.system_prompt)
     } catch (err) {
       setError(err.message)
@@ -40,7 +48,7 @@ function SettingsPanel({ options, settings, onChange }) {
         Réglages du brouillon
       </Card.Header>
       <Card.Body>
-        <Form>
+        <Form as="fieldset" disabled={readOnly}>
           <Form.Group className="mb-3" controlId="message_type">
             <Form.Label>Type de texte</Form.Label>
             <Form.Select value={settings.message_type} onChange={update('message_type')}>
@@ -131,7 +139,8 @@ function SettingsPanel({ options, settings, onChange }) {
           </Form.Group>
         </Form>
 
-        <Button variant="outline-secondary" size="sm" onClick={togglePrompt} disabled={loading}>
+        <Button
+          data-testid="toggle-prompt" variant="outline-secondary" size="sm" onClick={togglePrompt} disabled={loading}>
           {loading && <Spinner size="sm" className="me-2" />}
           {prompt === null ? 'Voir le prompt système' : 'Masquer le prompt système'}
         </Button>

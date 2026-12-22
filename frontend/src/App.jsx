@@ -75,7 +75,7 @@ function App() {
 
   return (
     <>
-      <Navbar bg="white" className="border-bottom shadow-sm">
+      <Navbar expand={false} bg="white" className="border-bottom shadow-sm">
         <Container fluid="lg">
           <Navbar.Brand className="fw-semibold">
             <span className="brand-mark">in</span> LinkedIn AI Chatbot

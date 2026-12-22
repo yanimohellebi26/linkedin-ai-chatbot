@@ -10,10 +10,10 @@
 //   sortie : docs/screenshot.png par défaut
 // Variable CHROME : chemin du navigateur (google-chrome par défaut).
 
-import { spawn } from 'node:child_process'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { connect, launchChrome, sleep, waitFor } from './cdp.mjs'
 
 const url = process.argv[2] ?? 'http://localhost:5173'
 const output = process.argv[3] ?? 'docs/screenshot.png'
@@ -28,79 +28,6 @@ const FIELDS = {
     'semaine dernière un article sur la prévision de la demande.',
   goal: "Proposer un échange de 20 minutes sur son retour d'expérience.",
 }
-
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
-
-function launchChrome(profileDir) {
-  const chrome = spawn(
-    chromePath,
-    [
-      '--headless=new',
-      '--disable-gpu',
-      '--no-first-run',
-      '--no-default-browser-check',
-      '--hide-scrollbars',
-      `--user-data-dir=${profileDir}`,
-      '--remote-debugging-port=0',
-      `--window-size=${WIDTH},${HEIGHT}`,
-      'about:blank',
-    ],
-    { stdio: ['ignore', 'ignore', 'pipe'] },
-  )
-  const endpoint = new Promise((resolve, reject) => {
-    let log = ''
-    chrome.stderr.on('data', (chunk) => {
-      log += chunk
-      const match = log.match(/DevTools listening on (ws:\/\/\S+)/)
-      if (match) resolve(match[1])
-    })
-    chrome.on('exit', (code) => reject(new Error(`Chrome s'est arrêté (${code}) :\n${log}`)))
-  })
-  return { chrome, endpoint }
-}
-
-function connect(wsUrl) {
-  const ws = new WebSocket(wsUrl)
-  let nextId = 1
-  const pending = new Map()
-  const listeners = new Map()
-  ws.addEventListener('message', (event) => {
-    const msg = JSON.parse(event.data)
-    if (msg.id && pending.has(msg.id)) {
-      const { resolve, reject } = pending.get(msg.id)
-      pending.delete(msg.id)
-      if (msg.error) reject(new Error(msg.error.message))
-      else resolve(msg.result)
-    } else if (msg.method && listeners.has(msg.method)) {
-      listeners.get(msg.method)(msg.params)
-      listeners.delete(msg.method)
-    }
-  })
-  const send = (method, params = {}, sessionId) =>
-    new Promise((resolve, reject) => {
-      const id = nextId++
-      pending.set(id, { resolve, reject })
-      ws.send(JSON.stringify({ id, method, params, sessionId }))
-    })
-  const once = (method) => new Promise((resolve) => listeners.set(method, resolve))
-  const opened = new Promise((resolve, reject) => {
-    ws.addEventListener('open', resolve)
-    ws.addEventListener('error', reject)
-  })
-  return { ws, send, once, opened }
-}
-
-// Exécuté dans la page : attend un sélecteur, renvoie true s'il est présent.
-const waitFor = (selector) => `
-  new Promise((resolve) => {
-    const start = Date.now()
-    const tick = () => {
-      if (document.querySelector(${JSON.stringify(selector)})) return resolve(true)
-      if (Date.now() - start > 10000) return resolve(false)
-      setTimeout(tick, 100)
-    }
-    tick()
-  })`
 
 // Exécuté dans la page : remplit les champs contrôlés par React puis ouvre
 // l'aperçu du prompt système.
@@ -121,7 +48,7 @@ const fillForm = (fields) => `
 
 async function main() {
   const profileDir = mkdtempSync(join(tmpdir(), 'capture-chrome-'))
-  const { chrome, endpoint } = launchChrome(profileDir)
+  const { chrome, endpoint } = launchChrome(chromePath, profileDir, WIDTH, HEIGHT)
   try {
     const cdp = connect(await endpoint)
     await cdp.opened

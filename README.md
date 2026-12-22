@@ -2,6 +2,10 @@
 
 [![CI](https://github.com/yanimohellebi26/linkedin-ai-chatbot/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/linkedin-ai-chatbot/actions/workflows/ci.yml)
 
+**[Démo en ligne](https://linkedin-ai-chatbot-zeta.vercel.app)** : huit scénarios
+fictifs, avec des réponses enregistrées de `google/gemini-3.5-flash` (aucun appel
+à un modèle, aucune clé).
+
 Assistant de rédaction pour LinkedIn. Vous décrivez le destinataire et votre
 objectif, vous choisissez le type de texte et le ton, et un LLM propose un
 brouillon que vous affinez ensuite par la conversation (« plus court »,
@@ -11,10 +15,11 @@ L'outil n'automatise rien sur LinkedIn : il ne se connecte pas au site et ne
 lit aucun profil. Vous collez vous-même les informations utiles et copiez le
 texte final.
 
-![Interface : réglages du brouillon à gauche avec l'aperçu du prompt système, conversation à droite](docs/screenshot.png)
+![Démo : réglages d'une invitation à gauche, premier brouillon puis version affinée à droite](docs/demo.png)
 
-*Réglages remplis et aperçu du prompt système, avant la première génération.
-Capture de l'application réelle, prise avec `scripts/capture.mjs`.*
+*La démo après un brouillon et une demande d'affinage. L'application installée a
+la même interface, avec des réglages modifiables et une zone de saisie :
+[capture avec l'aperçu du prompt système](docs/screenshot.png).*
 
 ## Fonctionnalités
 
@@ -66,7 +71,8 @@ flowchart LR
 │   │   ├── main.py        # routes FastAPI, CORS, chargement de backend/.env
 │   │   ├── prompts.py     # types de textes, tons, construction du prompt (module pur)
 │   │   └── llm.py         # client OpenAI configuré par variables d'environnement
-│   ├── tests/             # pytest : prompts, API (LLM simulé), client LLM
+│   ├── demo/              # scénarios fictifs et enregistrement des réponses de la démo
+│   ├── tests/             # pytest : prompts, API (LLM simulé), client LLM, démo
 │   ├── requirements.txt   # dépendances d'exécution
 │   ├── requirements-dev.txt
 │   └── .env.example
@@ -74,12 +80,14 @@ flowchart LR
 │   ├── src/
 │   │   ├── App.jsx                     # état de la conversation, appels API
 │   │   ├── api.js                      # fonctions fetch vers /api
+│   │   ├── demo/                       # démo publique : relecture de recordings.json
 │   │   └── components/
 │   │       ├── SettingsPanel.jsx       # réglages + aperçu du prompt
-│   │       └── ChatPanel.jsx           # fil de discussion, compteur, copie
+│   │       ├── Message.jsx             # bulle de texte, compteur, copie
+│   │       └── ChatPanel.jsx           # fil de discussion, zone de saisie
 │   └── vite.config.js                  # proxy /api vers le backend en dev
-├── scripts/capture.mjs                 # capture d'écran du README (Chrome headless)
-├── docs/screenshot.png
+├── scripts/                            # capture d'écran et contrôle de la démo (Chrome headless)
+├── docs/                               # captures
 └── .github/workflows/ci.yml            # ruff + pytest, eslint + build
 ```
 
@@ -157,6 +165,18 @@ L'aide de LinkedIn indique 200 caractères au plus par note d'invitation
 Les 300 caractères de certains comptes Premium viennent d'une source tierce,
 l'[aide de Lemlist](https://help.lemlist.com/en/articles/8514157-linkedin-connection-requests-limits-best-practices-avoiding-restrictions).
 Pages consultées le 22/12/2026 ; la limite n'a pas été vérifiée sur un compte.
+
+### Démo publique
+
+```bash
+cd backend && python -m demo.record        # réenregistre les réponses (LLM configuré requis)
+cd ../frontend && npm run build:demo       # build statique, sans backend
+npx vite preview --port 4187               # puis, depuis la racine du dépôt :
+node scripts/check-demo.mjs http://localhost:4187/ docs/demo.png
+```
+
+Les réponses sont gardées au premier essai, sans tri ni retouche. Un test échoue
+si le prompt système change sans nouvel enregistrement.
 
 ### Capture d'écran
 
