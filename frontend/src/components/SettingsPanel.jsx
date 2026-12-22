@@ -2,14 +2,23 @@ import { useState } from 'react'
 import { Button, Card, Form, Spinner } from 'react-bootstrap'
 import { previewPrompt } from '../api.js'
 
-function SettingsPanel({ options, settings, onChange }) {
+// `readOnly` et `loadPrompt` servent à la démo, qui rejoue des réglages
+// enregistrés sans backend.
+function SettingsPanel({
+  options,
+  settings,
+  onChange,
+  readOnly = false,
+  loadPrompt = previewPrompt,
+}) {
   const [prompt, setPrompt] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
 
-  const maxChars = options.message_types.find(
-    (o) => o.value === settings.message_type,
-  )?.max_chars
+  const isInvitation = settings.message_type === 'invitation'
+  const maxChars = isInvitation
+    ? options.accounts.find((o) => o.value === settings.account)?.invitation_max_chars
+    : options.message_types.find((o) => o.value === settings.message_type)?.max_chars
 
   const update = (field) => (event) => {
     onChange({ ...settings, [field]: event.target.value })
@@ -24,7 +33,7 @@ function SettingsPanel({ options, settings, onChange }) {
     setLoading(true)
     setError(null)
     try {
-      const data = await previewPrompt(settings)
+      const data = await loadPrompt(settings)
       setPrompt(data.system_prompt)
     } catch (err) {
       setError(err.message)
@@ -39,7 +48,7 @@ function SettingsPanel({ options, settings, onChange }) {
         Réglages du brouillon
       </Card.Header>
       <Card.Body>
-        <Form>
+        <Form as="fieldset" disabled={readOnly}>
           <Form.Group className="mb-3" controlId="message_type">
             <Form.Label>Type de texte</Form.Label>
             <Form.Select value={settings.message_type} onChange={update('message_type')}>
@@ -53,6 +62,34 @@ function SettingsPanel({ options, settings, onChange }) {
               Longueur visée : {maxChars} caractères au plus.
             </Form.Text>
           </Form.Group>
+
+          {isInvitation && (
+            <Form.Group className="mb-3" controlId="account">
+              <Form.Label>Compte LinkedIn</Form.Label>
+              <Form.Select value={settings.account} onChange={update('account')}>
+                {options.accounts.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label} ({o.invitation_max_chars} caractères)
+                  </option>
+                ))}
+              </Form.Select>
+            </Form.Group>
+          )}
+
+          {settings.message_type === 'reponse' && (
+            <Form.Group className="mb-3" controlId="received_message">
+              <Form.Label>Message reçu</Form.Label>
+              <Form.Control
+                as="textarea"
+                rows={4}
+                maxLength={4000}
+                required
+                placeholder="Collez ici le message auquel vous répondez."
+                value={settings.received_message}
+                onChange={update('received_message')}
+              />
+            </Form.Group>
+          )}
 
           <div className="d-flex gap-2 mb-3">
             <Form.Group className="flex-fill" controlId="tone">
@@ -102,7 +139,8 @@ function SettingsPanel({ options, settings, onChange }) {
           </Form.Group>
         </Form>
 
-        <Button variant="outline-secondary" size="sm" onClick={togglePrompt} disabled={loading}>
+        <Button
+          data-testid="toggle-prompt" variant="outline-secondary" size="sm" onClick={togglePrompt} disabled={loading}>
           {loading && <Spinner size="sm" className="me-2" />}
           {prompt === null ? 'Voir le prompt système' : 'Masquer le prompt système'}
         </Button>

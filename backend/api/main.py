@@ -20,7 +20,6 @@ from .prompts import (
     DraftSettings,
     build_messages,
     build_system_prompt,
-    max_chars_for,
     options,
 )
 
@@ -102,13 +101,18 @@ def chat(request: ChatRequest, llm: Annotated[ChatModel, Depends(get_llm)]):
         raise HTTPException(
             status_code=422, detail="Le dernier message doit venir de l'utilisateur."
         )
+    if request.settings.missing_received_message:
+        raise HTTPException(
+            status_code=422,
+            detail="Collez le message reçu : il est nécessaire pour y répondre.",
+        )
     try:
         reply = llm.complete(build_messages(request.settings, request.messages))
     except LLMError as exc:
         raise HTTPException(
             status_code=502, detail=f"Erreur du service LLM : {exc}"
         ) from exc
-    limit = max_chars_for(request.settings.message_type)
+    limit = request.settings.max_chars
     return ChatResponse(
         reply=reply,
         model=llm.model,

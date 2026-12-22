@@ -1,49 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
-import { Alert, Badge, Button, Card, Form, Spinner } from 'react-bootstrap'
+import { Alert, Button, Card, Form, Spinner } from 'react-bootstrap'
+import Message from './Message.jsx'
 
 const FIRST_DRAFT = 'Rédige une première version.'
 
-function CopyButton({ text }) {
-  const [copied, setCopied] = useState(false)
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1500)
-    } catch {
-      setCopied(false)
-    }
-  }
-  return (
-    <Button variant="link" size="sm" className="p-0" onClick={copy}>
-      {copied ? 'Copié' : 'Copier'}
-    </Button>
-  )
-}
-
-function Message({ message }) {
-  const isUser = message.role === 'user'
-  return (
-    <div className={`d-flex mb-3 ${isUser ? 'justify-content-end' : ''}`}>
-      <div className={`bubble ${isUser ? 'bubble-user' : 'bubble-assistant'}`}>
-        <div className="bubble-text">{message.content}</div>
-        {!isUser && message.meta && (
-          <div className="d-flex align-items-center gap-2 mt-2 small">
-            <Badge bg={message.meta.within_limit ? 'success' : 'danger'}>
-              {message.meta.chars} / {message.meta.max_chars} car.
-            </Badge>
-            <span className="text-muted">{message.meta.model}</span>
-            <span className="ms-auto">
-              <CopyButton text={message.content} />
-            </span>
-          </div>
-        )}
-      </div>
-    </div>
-  )
-}
-
-function ChatPanel({ messages, onSend, onReset, pending, error, llmConfigured }) {
+function ChatPanel({
+  messages,
+  onSend,
+  onReset,
+  pending,
+  error,
+  llmConfigured,
+  missingReceivedMessage,
+}) {
   const [draft, setDraft] = useState('')
   const endRef = useRef(null)
 
@@ -51,11 +20,12 @@ function ChatPanel({ messages, onSend, onReset, pending, error, llmConfigured })
     endRef.current?.scrollIntoView?.({ behavior: 'smooth' })
   }, [messages, pending])
 
-  const submit = (text) => {
+  const submit = async (text) => {
     const content = text.trim()
-    if (!content || pending) return
-    onSend(content)
+    if (!content || pending || missingReceivedMessage) return
     setDraft('')
+    const sent = await onSend(content)
+    if (!sent && content !== FIRST_DRAFT) setDraft((current) => current || content)
   }
 
   const onKeyDown = (event) => {
@@ -95,9 +65,17 @@ function ChatPanel({ messages, onSend, onReset, pending, error, llmConfigured })
               Décrivez le destinataire et l'objectif à gauche, puis demandez un
               brouillon. Vous pourrez ensuite l'affiner en conversant.
             </p>
-            <Button onClick={() => submit(FIRST_DRAFT)} disabled={pending || !llmConfigured}>
+            <Button
+              onClick={() => submit(FIRST_DRAFT)}
+              disabled={pending || !llmConfigured || missingReceivedMessage}
+            >
               Générer un premier brouillon
             </Button>
+            {missingReceivedMessage && (
+              <p className="small mt-2 mb-0">
+                Collez d'abord le message reçu dans les réglages.
+              </p>
+            )}
           </div>
         )}
         {messages.map((m, i) => (
@@ -134,7 +112,7 @@ function ChatPanel({ messages, onSend, onReset, pending, error, llmConfigured })
             onChange={(event) => setDraft(event.target.value)}
             onKeyDown={onKeyDown}
           />
-          <Button type="submit" disabled={pending || !draft.trim()}>
+          <Button type="submit" disabled={pending || !draft.trim() || missingReceivedMessage}>
             Envoyer
           </Button>
         </Form>

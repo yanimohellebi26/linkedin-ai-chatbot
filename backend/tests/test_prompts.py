@@ -23,6 +23,26 @@ def test_system_prompt_reflects_message_type_and_length(message_type):
     assert f"{kind['max_chars']} caractères au maximum" in prompt
 
 
+@pytest.mark.parametrize(("account", "limit"), [("gratuit", 200), ("premium", 300)])
+def test_invitation_length_depends_on_account(account, limit):
+    settings = DraftSettings(message_type="invitation", account=account)
+    assert settings.max_chars == limit
+    assert f"{limit} caractères au maximum" in build_system_prompt(settings)
+    assert DraftSettings(message_type="post", account=account).max_chars == 3000
+
+
+def test_received_message_only_used_for_replies():
+    text = "Seriez-vous disponible jeudi pour en parler ?"
+    reply = DraftSettings(message_type="reponse", received_message=f"  {text} ")
+    assert f"<message_recu>\n{text}\n</message_recu>" in build_system_prompt(reply)
+    assert not reply.missing_received_message
+    assert DraftSettings(message_type="reponse").missing_received_message
+
+    other = DraftSettings(message_type="relance", received_message=text)
+    assert text not in build_system_prompt(other)
+    assert not other.missing_received_message
+
+
 @pytest.mark.parametrize("tone", list(TONES))
 def test_system_prompt_reflects_tone(tone):
     prompt = build_system_prompt(DraftSettings(tone=tone))
@@ -95,6 +115,9 @@ def test_options_are_all_valid_settings():
     for item in opts["message_types"]:
         DraftSettings(message_type=item["value"])
         assert item["max_chars"] == MESSAGE_TYPES[item["value"]]["max_chars"]
+    for item in opts["accounts"]:
+        settings = DraftSettings(account=item["value"])
+        assert item["invitation_max_chars"] == settings.max_chars
     for item in opts["tones"]:
         DraftSettings(tone=item["value"])
     for item in opts["languages"]:

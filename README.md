@@ -2,6 +2,10 @@
 
 [![CI](https://github.com/yanimohellebi26/linkedin-ai-chatbot/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/linkedin-ai-chatbot/actions/workflows/ci.yml)
 
+**[Démo en ligne](https://linkedin-ai-chatbot-zeta.vercel.app)** : huit scénarios
+fictifs, avec des réponses enregistrées de `google/gemini-3.5-flash` (aucun appel
+à un modèle, aucune clé).
+
 Assistant de rédaction pour LinkedIn. Vous décrivez le destinataire et votre
 objectif, vous choisissez le type de texte et le ton, et un LLM propose un
 brouillon que vous affinez ensuite par la conversation (« plus court »,
@@ -11,16 +15,21 @@ L'outil n'automatise rien sur LinkedIn : il ne se connecte pas au site et ne
 lit aucun profil. Vous collez vous-même les informations utiles et copiez le
 texte final.
 
-![Interface : réglages du brouillon à gauche avec l'aperçu du prompt système, conversation à droite](docs/screenshot.png)
+![Démo : réglages d'une invitation à gauche, premier brouillon puis version affinée à droite](docs/demo.png)
 
-*Réglages remplis et aperçu du prompt système, avant la première génération.
-Capture de l'application réelle, prise avec `scripts/capture.mjs`.*
+*La démo après un brouillon et une demande d'affinage. L'application installée a
+la même interface, avec des réglages modifiables et une zone de saisie :
+[capture avec l'aperçu du prompt système](docs/screenshot.png).*
 
 ## Fonctionnalités
 
 - **Quatre types de textes**, chacun avec ses consignes et une longueur cible :
-  demande de connexion (300 caractères), relance (800), réponse à un message
-  (800), publication (3 000).
+  demande de connexion (200 caractères avec un compte gratuit, 300 avec un compte
+  Premium, voir [Longueur des invitations](#longueur-des-invitations)), relance
+  (800), réponse à un message (800), publication (3 000).
+- **Réponse à un message** : le message reçu se colle dans son propre champ,
+  obligatoire pour ce type de texte. Le prompt le présente comme un contenu à
+  traiter, pas comme une consigne.
 - **Quatre tons** (professionnel, chaleureux, enthousiaste, concis) et
   **deux langues** (français, anglais).
 - **Contexte injecté dans le prompt** : ce que l'on sait du destinataire et
@@ -35,7 +44,10 @@ Capture de l'application réelle, prise avec `scripts/capture.mjs`.*
   demande un espace réservé entre crochets (`[nom de l'entreprise]`) quand une
   information manque.
 - **Fournisseur au choix** : API OpenAI par défaut, ou tout service compatible
-  (Mistral, Groq, Ollama en local…) via `OPENAI_BASE_URL`.
+  (Mistral, Groq, Gemini par Vertex AI, Ollama en local…) via `OPENAI_BASE_URL`.
+- **Réponses inexploitables signalées** : une réponse vide, coupée ou filtrée
+  donne une erreur `502` lisible au lieu d'un brouillon vide, et la demande
+  revient dans la zone de saisie.
 - **Sans clé d'API**, l'interface reste utilisable (réglages, aperçu du prompt)
   et l'API répond `503` avec un message explicite au lieu de planter.
 
@@ -59,7 +71,8 @@ flowchart LR
 │   │   ├── main.py        # routes FastAPI, CORS, chargement de backend/.env
 │   │   ├── prompts.py     # types de textes, tons, construction du prompt (module pur)
 │   │   └── llm.py         # client OpenAI configuré par variables d'environnement
-│   ├── tests/             # pytest : prompts, API (LLM simulé), client LLM
+│   ├── demo/              # scénarios fictifs et enregistrement des réponses de la démo
+│   ├── tests/             # pytest : prompts, API (LLM simulé), client LLM, démo
 │   ├── requirements.txt   # dépendances d'exécution
 │   ├── requirements-dev.txt
 │   └── .env.example
@@ -67,12 +80,14 @@ flowchart LR
 │   ├── src/
 │   │   ├── App.jsx                     # état de la conversation, appels API
 │   │   ├── api.js                      # fonctions fetch vers /api
+│   │   ├── demo/                       # démo publique : relecture de recordings.json
 │   │   └── components/
 │   │       ├── SettingsPanel.jsx       # réglages + aperçu du prompt
-│   │       └── ChatPanel.jsx           # fil de discussion, compteur, copie
+│   │       ├── Message.jsx             # bulle de texte, compteur, copie
+│   │       └── ChatPanel.jsx           # fil de discussion, zone de saisie
 │   └── vite.config.js                  # proxy /api vers le backend en dev
-├── scripts/capture.mjs                 # capture d'écran du README (Chrome headless)
-├── docs/screenshot.png
+├── scripts/                            # capture d'écran et contrôle de la démo (Chrome headless)
+├── docs/                               # captures
 └── .github/workflows/ci.yml            # ruff + pytest, eslint + build
 ```
 
@@ -122,11 +137,16 @@ En développement, Vite relaie les appels `/api` vers `http://localhost:8000`
 | `OPENAI_API_KEY` | oui, pour générer | — | Clé d'API |
 | `OPENAI_MODEL` | non | `gpt-4o-mini` | Modèle utilisé |
 | `OPENAI_BASE_URL` | non | API OpenAI | URL d'un service compatible OpenAI |
+| `OPENAI_API_KEY_HEADER` | non | `Authorization: Bearer` | En-tête de la clé, par exemple `x-goog-api-key` |
+| `OPENAI_REASONING_EFFORT` | non | non envoyé | Effort de réflexion, par exemple `minimal` pour Gemini Flash |
 | `CORS_ORIGINS` | non | `http://localhost:5173` | Origines autorisées, séparées par des virgules |
+
+`backend/.env.example` donne un exemple complet pour Gemini par Vertex AI.
 
 ## Utilisation
 
-1. Choisissez le type de texte, le ton et la langue.
+1. Choisissez le type de texte, le ton et la langue. Pour une réponse, collez le
+   message reçu ; pour une invitation, indiquez votre type de compte.
 2. Décrivez le destinataire (poste, entreprise, parcours, intérêts) et
    l'objectif du message.
 3. Cliquez sur **Générer un premier brouillon**.
@@ -138,6 +158,28 @@ En développement, Vite relaie les appels `/api` vers `http://localhost:8000`
 Le bouton **Voir le prompt système** montre ce qui est envoyé au modèle pour
 les réglages en cours.
 
+### Longueur des invitations
+
+L'aide de LinkedIn indique 200 caractères au plus par note d'invitation
+([Personalize invitations to connect](https://www.linkedin.com/help/linkedin/answer/a563153)).
+Les 300 caractères de certains comptes Premium viennent d'une source tierce,
+l'[aide de Lemlist](https://help.lemlist.com/en/articles/8514157-linkedin-connection-requests-limits-best-practices-avoiding-restrictions).
+Pages consultées le 22/12/2026 ; la limite n'a pas été vérifiée sur un compte.
+
+### Démo publique
+
+```bash
+cd backend && python -m demo.record        # réenregistre les réponses (LLM configuré requis)
+cd ../frontend && npm run build:demo       # build statique, sans backend
+npx vite preview --port 4187               # puis, depuis la racine du dépôt :
+node scripts/check-demo.mjs http://localhost:4187/ docs/demo.png
+```
+
+Les réponses sont gardées au premier essai, sans tri ni retouche. Un test échoue
+si le prompt système change sans nouvel enregistrement.
+
+### Capture d'écran
+
 Pour régénérer la capture d'écran, backend et frontend lancés :
 `node scripts/capture.mjs http://localhost:5173 docs/screenshot.png`
 (Node 22+, Chrome ou Chromium ; variable `CHROME` pour un autre chemin).
@@ -147,7 +189,7 @@ Pour régénérer la capture d'écran, backend et frontend lancés :
 ```bash
 cd backend
 pip install -r requirements-dev.txt
-pytest                 # 32 tests
+pytest
 ruff check . && ruff format --check .
 
 cd ../frontend
@@ -164,7 +206,7 @@ pull request.
 
 ## État du projet et limites
 
-Ce qui est vérifié : le backend et le frontend se lancent, les 32 tests
+Ce qui est vérifié : le backend et le frontend se lancent, les tests
 passent, le lint et le build sont propres.
 
 Ce qui ne l'est pas : la qualité des textes produits dépend du modèle choisi

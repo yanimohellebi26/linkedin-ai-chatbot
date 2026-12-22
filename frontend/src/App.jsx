@@ -7,10 +7,12 @@ import './App.css'
 
 const DEFAULT_SETTINGS = {
   message_type: 'invitation',
+  account: 'gratuit',
   tone: 'professionnel',
   language: 'fr',
   recipient: '',
   goal: '',
+  received_message: '',
 }
 
 function App() {
@@ -31,6 +33,8 @@ function App() {
       .catch((err) => setLoadError(err.message))
   }, [])
 
+  // Renvoie true si le brouillon est arrivé. En cas d'échec, la demande est
+  // retirée du fil (ChatPanel la remet dans la zone de saisie).
   const send = async (content) => {
     const history = [...messages, { role: 'user', content }]
     setMessages(history)
@@ -51,8 +55,11 @@ function App() {
           },
         },
       ])
+      return true
     } catch (err) {
+      setMessages(messages)
       setChatError(err.message)
+      return false
     } finally {
       setPending(false)
     }
@@ -63,9 +70,12 @@ function App() {
     setChatError(null)
   }
 
+  const missingReceivedMessage =
+    settings.message_type === 'reponse' && !settings.received_message.trim()
+
   return (
     <>
-      <Navbar bg="white" className="border-bottom shadow-sm">
+      <Navbar expand={false} bg="white" className="border-bottom shadow-sm">
         <Container fluid="lg">
           <Navbar.Brand className="fw-semibold">
             <span className="brand-mark">in</span> LinkedIn AI Chatbot
@@ -103,6 +113,7 @@ function App() {
                 pending={pending}
                 error={chatError}
                 llmConfigured={health?.llm_configured ?? false}
+                missingReceivedMessage={missingReceivedMessage}
               />
             </Col>
           </Row>

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "invitation-conference",
+    "title": "Inviter une conférencière",
+    "settings": {
+      "message_type": "invitation",
+      "account": "gratuit",
+      "tone": "chaleureux",
+      "language": "fr",
+      "recipient": "Inès Valmont, responsable data chez Cartolane (logistique, entreprise fictive). A présenté une conférence sur la prévision de la demande en novembre.",
+      "goal": "Me connecter pour suivre ses travaux. J'étais dans la salle."
+    },
+    "refinements": ["Commence par sa conférence et termine par une question."]
+  },
+  {
+    "id": "invitation-recruteur",
+    "title": "Inviter une recruteuse, en anglais",
+    "settings": {
+      "message_type": "invitation",
+      "account": "premium",
+      "tone": "professionnel",
+      "language": "en",
+      "recipient": "Maren Holt, technical recruiter at Brightwell Robotics (fictional company), hiring for a junior machine learning engineer role in Lyon.",
+      "goal": "Say that I am interested in the role and would like to connect."
+    },
+    "refinements": ["Mention that I have just finished a master's degree in AI."]
+  },
+  {
+    "id": "relance-candidature",
+    "title": "Relancer après un entretien",
+    "settings": {
+      "message_type": "relance",
+      "tone": "professionnel",
+      "language": "fr",
+      "recipient": "Tristan Kerouac, directeur technique chez Mirelune (éditeur de logiciels fictif). Entretien il y a dix jours pour un poste d'ingénieur IA, réponse annoncée sous une semaine.",
+      "goal": "Savoir où en est le recrutement sans paraître insistant."
+    },
+    "refinements": ["Plus court, trois phrases au maximum."]
+  },
+  {
+    "id": "relance-salon",
+    "title": "Relancer un contact de salon, en anglais",
+    "settings": {
+      "message_type": "relance",
+      "tone": "concis",
+      "language": "en",
+      "recipient": "Priya Lindqvist, operations manager at Northmere Foods (fictional company). We met at a trade show in October; she asked for a demo of our stock forecasting tool, then did not answer my first email.",
+      "goal": "Suggest a 20-minute demo and make it easy to decline."
+    },
+    "refinements": ["Offer two time slots: Tuesday at 10 am or Thursday at 2 pm."]
+  },
+  {
+    "id": "reponse-recruteur",
+    "title": "Répondre à une proposition de poste",
+    "settings": {
+      "message_type": "reponse",
+      "tone": "chaleureux",
+      "language": "fr",
+      "recipient": "Solène Abadie, recruteuse chez Quartzelle (cabinet fictif).",
+      "goal": "Je suis intéressé mais seulement disponible à partir de mars, et je veux connaître la part de télétravail.",
+      "received_message": "Bonjour, votre profil a retenu mon attention pour un poste d'ingénieur machine learning à Lyon, en CDI, à pourvoir en janvier. Seriez-vous disponible cette semaine pour un appel de 15 minutes ? Bien à vous, Solène"
+    },
+    "refinements": ["Propose jeudi après 17 h pour l'appel."]
+  },
+  {
+    "id": "reponse-refus",
+    "title": "Décliner une offre commerciale, en anglais",
+    "settings": {
+      "message_type": "reponse",
+      "tone": "professionnel",
+      "language": "en",
+      "recipient": "Owen Castellane, account executive at Datafjord (fictional company).",
+      "goal": "Decline politely: we signed with another supplier for the year. Leave the door open for next year.",
+      "received_message": "Hi, I noticed your team is growing. Datafjord helps companies cut their cloud bill with automated scheduling. Would you have 30 minutes next week for a quick walkthrough? Best, Owen"
+    },
+    "refinements": ["Make it shorter and a little warmer."]
+  },
+  {
+    "id": "post-projet",
+    "title": "Publier sur un projet terminé",
+    "settings": {
+      "message_type": "post",
+      "tone": "enthousiaste",
+      "language": "fr",
+      "recipient": "Développeurs et étudiants en informatique.",
+      "goal": "Présenter mon projet personnel : un assistant de rédaction pour LinkedIn, avec FastAPI et React. Leçon retenue : afficher à l'utilisateur le prompt exact envoyé au modèle aide à comprendre pourquoi un texte est raté."
+    },
+    "refinements": ["Moins enthousiaste, plus factuel, et sans émoji."]
+  },
+  {
+    "id": "post-infos-manquantes",
+    "title": "Publier avec des informations manquantes",
+    "settings": {
+      "message_type": "post",
+      "tone": "professionnel",
+      "language": "fr",
+      "recipient": "",
+      "goal": "Annoncer que je commence un nouveau poste."
+    },
+    "refinements": ["Plus court : 500 caractères au maximum."]
+  }
+]
