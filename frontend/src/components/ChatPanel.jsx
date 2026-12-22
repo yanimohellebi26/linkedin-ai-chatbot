@@ -43,7 +43,15 @@ function Message({ message }) {
   )
 }
 
-function ChatPanel({ messages, onSend, onReset, pending, error, llmConfigured }) {
+function ChatPanel({
+  messages,
+  onSend,
+  onReset,
+  pending,
+  error,
+  llmConfigured,
+  missingReceivedMessage,
+}) {
   const [draft, setDraft] = useState('')
   const endRef = useRef(null)
 
@@ -53,7 +61,7 @@ function ChatPanel({ messages, onSend, onReset, pending, error, llmConfigured })
 
   const submit = async (text) => {
     const content = text.trim()
-    if (!content || pending) return
+    if (!content || pending || missingReceivedMessage) return
     setDraft('')
     const sent = await onSend(content)
     if (!sent && content !== FIRST_DRAFT) setDraft((current) => current || content)
@@ -96,9 +104,17 @@ function ChatPanel({ messages, onSend, onReset, pending, error, llmConfigured })
               Décrivez le destinataire et l'objectif à gauche, puis demandez un
               brouillon. Vous pourrez ensuite l'affiner en conversant.
             </p>
-            <Button onClick={() => submit(FIRST_DRAFT)} disabled={pending || !llmConfigured}>
+            <Button
+              onClick={() => submit(FIRST_DRAFT)}
+              disabled={pending || !llmConfigured || missingReceivedMessage}
+            >
               Générer un premier brouillon
             </Button>
+            {missingReceivedMessage && (
+              <p className="small mt-2 mb-0">
+                Collez d'abord le message reçu dans les réglages.
+              </p>
+            )}
           </div>
         )}
         {messages.map((m, i) => (
@@ -135,7 +151,7 @@ function ChatPanel({ messages, onSend, onReset, pending, error, llmConfigured })
             onChange={(event) => setDraft(event.target.value)}
             onKeyDown={onKeyDown}
           />
-          <Button type="submit" disabled={pending || !draft.trim()}>
+          <Button type="submit" disabled={pending || !draft.trim() || missingReceivedMessage}>
             Envoyer
           </Button>
         </Form>

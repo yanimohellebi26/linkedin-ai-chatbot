@@ -93,7 +93,7 @@ def test_chat_sends_system_prompt_and_history(client):
         "reply": fake.reply,
         "model": "fake-model",
         "chars": len(fake.reply),
-        "max_chars": 300,
+        "max_chars": 200,
         "within_limit": True,
     }
     sent = fake.calls[0]
@@ -102,16 +102,45 @@ def test_chat_sends_system_prompt_and_history(client):
     assert sent[1:] == payload["messages"]
 
 
-def test_chat_flags_reply_over_length_limit(client):
-    use_llm(FakeLLM(reply="x" * 301))
+@pytest.mark.parametrize(
+    ("account", "chars", "limit", "within"),
+    [
+        ("gratuit", 200, 200, True),
+        ("gratuit", 201, 200, False),
+        ("premium", 201, 300, True),
+        ("premium", 301, 300, False),
+    ],
+)
+def test_chat_flags_reply_over_length_limit(client, account, chars, limit, within):
+    use_llm(FakeLLM(reply="x" * chars))
     response = client.post(
         "/api/chat",
-        json={"messages": [{"role": "user", "content": "Vas-y"}]},
+        json={
+            "settings": {"message_type": "invitation", "account": account},
+            "messages": [{"role": "user", "content": "Vas-y"}],
+        },
     )
     body = response.json()
-    assert body["chars"] == 301
-    assert body["max_chars"] == 300
-    assert body["within_limit"] is False
+    assert body["chars"] == chars
+    assert body["max_chars"] == limit
+    assert body["within_limit"] is within
+
+
+def test_reply_requires_received_message(client):
+    fake = use_llm(FakeLLM())
+    settings = {"message_type": "reponse", "received_message": "  "}
+    messages = [{"role": "user", "content": "Rédige une première version."}]
+    payload = {"settings": settings, "messages": messages}
+    refused = client.post("/api/chat", json=payload)
+    assert refused.status_code == 422
+    assert "message reçu" in refused.json()["detail"]
+    assert fake.calls == []
+
+    settings["received_message"] = "Avez-vous dix minutes jeudi ?"
+    assert client.post("/api/chat", json=payload).status_code == 200
+    assert settings["received_message"] in fake.calls[0][0]["content"]
+    preview = client.post("/api/prompt", json={"settings": settings})
+    assert settings["received_message"] in preview.json()["system_prompt"]
 
 
 def test_chat_without_api_key_returns_503(client, no_api_key):

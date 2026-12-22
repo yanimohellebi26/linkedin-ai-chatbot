@@ -13,10 +13,10 @@ Reducing time spent on repetitive professional outreach while maintaining authen
 - **Backend**: Python, FastAPI, Pydantic
 - **Frontend**: React, Vite, React-Bootstrap
 - **AI/ML**: OpenAI API (or any compatible provider), prompt engineering
-- **Quality**: pytest (32 tests, mocked LLM), ruff, ESLint, GitHub Actions
+- **Quality**: pytest (mocked LLM), ruff, ESLint, GitHub Actions
 
 ## Key Features
-- Four text types with their own instructions and target length (connection request 300 chars, follow-up 800, reply 800, post 3,000)
+- Four text types with their own instructions and target length (connection request 200 chars, or 300 with Premium, follow-up 800, reply 800, post 3,000)
 - Four tones and two languages (French, English)
 - Recipient context and goal injected into the system prompt
 - Conversational refinement over a sliding window of the last 20 messages

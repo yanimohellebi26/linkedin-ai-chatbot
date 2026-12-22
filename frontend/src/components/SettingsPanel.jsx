@@ -7,9 +7,10 @@ function SettingsPanel({ options, settings, onChange }) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
 
-  const maxChars = options.message_types.find(
-    (o) => o.value === settings.message_type,
-  )?.max_chars
+  const isInvitation = settings.message_type === 'invitation'
+  const maxChars = isInvitation
+    ? options.accounts.find((o) => o.value === settings.account)?.invitation_max_chars
+    : options.message_types.find((o) => o.value === settings.message_type)?.max_chars
 
   const update = (field) => (event) => {
     onChange({ ...settings, [field]: event.target.value })
@@ -53,6 +54,34 @@ function SettingsPanel({ options, settings, onChange }) {
               Longueur visée : {maxChars} caractères au plus.
             </Form.Text>
           </Form.Group>
+
+          {isInvitation && (
+            <Form.Group className="mb-3" controlId="account">
+              <Form.Label>Compte LinkedIn</Form.Label>
+              <Form.Select value={settings.account} onChange={update('account')}>
+                {options.accounts.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label} ({o.invitation_max_chars} caractères)
+                  </option>
+                ))}
+              </Form.Select>
+            </Form.Group>
+          )}
+
+          {settings.message_type === 'reponse' && (
+            <Form.Group className="mb-3" controlId="received_message">
+              <Form.Label>Message reçu</Form.Label>
+              <Form.Control
+                as="textarea"
+                rows={4}
+                maxLength={4000}
+                required
+                placeholder="Collez ici le message auquel vous répondez."
+                value={settings.received_message}
+                onChange={update('received_message')}
+              />
+            </Form.Group>
+          )}
 
           <div className="d-flex gap-2 mb-3">
             <Form.Group className="flex-fill" controlId="tone">

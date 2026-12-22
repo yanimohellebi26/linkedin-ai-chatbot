@@ -7,10 +7,12 @@ import './App.css'
 
 const DEFAULT_SETTINGS = {
   message_type: 'invitation',
+  account: 'gratuit',
   tone: 'professionnel',
   language: 'fr',
   recipient: '',
   goal: '',
+  received_message: '',
 }
 
 function App() {
@@ -68,6 +70,9 @@ function App() {
     setChatError(null)
   }
 
+  const missingReceivedMessage =
+    settings.message_type === 'reponse' && !settings.received_message.trim()
+
   return (
     <>
       <Navbar bg="white" className="border-bottom shadow-sm">
@@ -108,6 +113,7 @@ function App() {
                 pending={pending}
                 error={chatError}
                 llmConfigured={health?.llm_configured ?? false}
+                missingReceivedMessage={missingReceivedMessage}
               />
             </Col>
           </Row>

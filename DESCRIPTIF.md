@@ -14,7 +14,7 @@ The React frontend sends the drafting settings and the conversation history to a
 
 ## Status
 
-Working prototype: backend and frontend run locally, 32 automated tests (prompt building, API with a mocked LLM, OpenAI client), CI on GitHub Actions. No streaming, no conversation persistence, no authentication (local use).
+Working prototype: backend and frontend run locally, automated tests (prompt building, API with a mocked LLM, OpenAI client), CI on GitHub Actions. No streaming, no conversation persistence, no authentication (local use).
 
 ## Tech Stack
 
