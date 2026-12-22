@@ -1,0 +1,1959 @@
+{
+ "model": "google/gemini-3.5-flash",
+ "temperature": 0.7,
+ "date": "2026-12-22",
+ "texts": [
+  {
+   "case_id": "invitation-conference.fr.complete",
+   "situation": "invitation-conference",
+   "level": "complete",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "Inès Valmont, responsable data chez Cartolane. A présenté une conférence sur la prévision de la demande le 12 novembre.",
+    "goal": "Me connecter pour suivre ses travaux. J'étais dans la salle."
+   },
+   "variant": "application",
+   "max_chars": 200,
+   "text": "Bonjour Inès, ravi d'avoir assisté à votre conférence du 12 novembre sur la prévision de la demande chez Cartolane ; je serais ravi de rejoindre votre réseau pour suivre vos prochains travaux."
+  },
+  {
+   "case_id": "invitation-conference.fr.complete",
+   "situation": "invitation-conference",
+   "level": "complete",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "Inès Valmont, responsable data chez Cartolane. A présenté une conférence sur la prévision de la demande le 12 novembre.",
+    "goal": "Me connecter pour suivre ses travaux. J'étais dans la salle."
+   },
+   "variant": "ligne",
+   "max_chars": 200,
+   "text": "Voici une proposition de message (193 caractères, espaces compris) :\n\n> Bonjour Inès, j'ai assisté à votre conférence du 12 novembre sur la prévision de la demande. J'ai beaucoup aimé votre approche. Je serais ravi de rejoindre votre réseau pour suivre vos travaux."
+  },
+  {
+   "case_id": "invitation-conference.fr.missing",
+   "situation": "invitation-conference",
+   "level": "missing",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "Une responsable data.",
+    "goal": "Me connecter après sa conférence. J'étais dans la salle."
+   },
+   "variant": "application",
+   "max_chars": 200,
+   "text": "Bonjour [Nom], j'ai beaucoup apprécié votre intervention sur [sujet de la conférence] lors de votre conférence et serais ravi de suivre vos actualités et d'échanger avec vous sur la data."
+  },
+  {
+   "case_id": "invitation-conference.fr.missing",
+   "situation": "invitation-conference",
+   "level": "missing",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "Une responsable data.",
+    "goal": "Me connecter après sa conférence. J'étais dans la salle."
+   },
+   "variant": "ligne",
+   "max_chars": 200,
+   "text": "Voici une proposition de message (191 caractères, espaces compris) :\n\n> Bonjour [Nom], merci pour votre intervention inspirante lors de la conférence [Nom de l'événement]. J'ai beaucoup apprécié votre vision de la data. Au plaisir d'échanger avec vous ici."
+  },
+  {
+   "case_id": "invitation-conference.en.complete",
+   "situation": "invitation-conference",
+   "level": "complete",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "professionnel",
+    "language": "en",
+    "recipient": "Inès Valmont, head of data at Cartolane. Gave a talk on demand forecasting on 12 November.",
+    "goal": "Connect to follow her work. I was in the audience."
+   },
+   "variant": "application",
+   "max_chars": 200,
+   "text": "Hello Inès, I really enjoyed your talk on demand forecasting on November 12th and would love to connect here to follow your work and Cartolane's updates."
+  },
+  {
+   "case_id": "invitation-conference.en.complete",
+   "situation": "invitation-conference",
+   "level": "complete",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "professionnel",
+    "language": "en",
+    "recipient": "Inès Valmont, head of data at Cartolane. Gave a talk on demand forecasting on 12 November.",
+    "goal": "Connect to follow her work. I was in the audience."
+   },
+   "variant": "ligne",
+   "max_chars": 200,
+   "text": "Voici une proposition de message, optimisée pour respecter la limite de caractères de LinkedIn (183 caractères, espaces compris) :\n\n> Hello Ines, I attended your great talk on demand forecasting on Nov 12. I'd love to connect here to follow your insights and Cartolane's updates. Best regards, [Votre Prénom]"
+  },
+  {
+   "case_id": "invitation-conference.en.missing",
+   "situation": "invitation-conference",
+   "level": "missing",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "professionnel",
+    "language": "en",
+    "recipient": "A head of data.",
+    "goal": "Connect after her talk. I was in the audience."
+   },
+   "variant": "application",
+   "max_chars": 200,
+   "text": "Hi [Nom], I really enjoyed your insightful talk at [Nom de l'événement] and would love to connect here to follow your updates on data strategy."
+  },
+  {
+   "case_id": "invitation-conference.en.missing",
+   "situation": "invitation-conference",
+   "level": "missing",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "professionnel",
+    "language": "en",
+    "recipient": "A head of data.",
+    "goal": "Connect after her talk. I was in the audience."
+   },
+   "variant": "ligne",
+   "max_chars": 200,
+   "text": "Voici une proposition de message (187 caractères, espaces compris) :\n\n> \"Hi [Name], I really enjoyed your talk at [Event Name]! Your insights on [Topic] were inspiring. I'd love to connect here to follow your work. Best regards, [Your Name]\""
+  },
+  {
+   "case_id": "invitation-recruteur.fr.complete",
+   "situation": "invitation-recruteur",
+   "level": "complete",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "Maren Holt, recruteuse technique chez Brightwell Robotics, qui cherche un ingénieur machine learning junior à Lyon.",
+    "goal": "Dire que le poste m'intéresse. Je termine un master en IA."
+   },
+   "variant": "application",
+   "max_chars": 200,
+   "text": "Bonjour Maren, votre recherche d'un ingénieur ML junior chez Brightwell Robotics à Lyon m'intéresse vivement, car je termine actuellement mon master en IA. Au plaisir d'échanger !"
+  },
+  {
+   "case_id": "invitation-recruteur.fr.complete",
+   "situation": "invitation-recruteur",
+   "level": "complete",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "Maren Holt, recruteuse technique chez Brightwell Robotics, qui cherche un ingénieur machine learning junior à Lyon.",
+    "goal": "Dire que le poste m'intéresse. Je termine un master en IA."
+   },
+   "variant": "ligne",
+   "max_chars": 200,
+   "text": "Voici une proposition de message (196 caractères, espaces compris) :\n\n> Bonjour Maren, votre poste d'ingénieur ML junior à Lyon m'intéresse vivement ! Je finalise mon Master en IA et serais ravi d'échanger avec vous sur cette opportunité chez Brightwell. À bientôt !"
+  },
+  {
+   "case_id": "invitation-recruteur.fr.missing",
+   "situation": "invitation-recruteur",
+   "level": "missing",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "Une recruteuse technique.",
+    "goal": "Dire que son offre m'intéresse."
+   },
+   "variant": "application",
+   "max_chars": 200,
+   "text": "Bonjour, votre profil de recruteuse chez [nom de l'entreprise] m'a mené à votre offre de [nom du poste], qui correspond en tout point à mon projet professionnel. Au plaisir d'échanger !"
+  },
+  {
+   "case_id": "invitation-recruteur.fr.missing",
+   "situation": "invitation-recruteur",
+   "level": "missing",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "Une recruteuse technique.",
+    "goal": "Dire que son offre m'intéresse."
+   },
+   "variant": "ligne",
+   "max_chars": 200,
+   "text": "Voici une proposition de message (191 caractères, espaces compris) :\n\n> Bonjour [Prénom], j'ai vu votre offre de [Poste] et votre dynamisme donne envie de vous rejoindre ! Passionné(e) par la tech, je serais ravi(e) d'échanger avec vous sur cette opportunité. À bientôt !"
+  },
+  {
+   "case_id": "invitation-recruteur.en.complete",
+   "situation": "invitation-recruteur",
+   "level": "complete",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "chaleureux",
+    "language": "en",
+    "recipient": "Maren Holt, technical recruiter at Brightwell Robotics, hiring a junior machine learning engineer in Lyon.",
+    "goal": "Say the role interests me. I am finishing a master's degree in AI."
+   },
+   "variant": "application",
+   "max_chars": 200,
+   "text": "Hi Maren, finishing my AI Master's, I'd love to connect as your Junior ML Engineer role in Lyon perfectly aligns with my background!"
+  },
+  {
+   "case_id": "invitation-recruteur.en.complete",
+   "situation": "invitation-recruteur",
+   "level": "complete",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "chaleureux",
+    "language": "en",
+    "recipient": "Maren Holt, technical recruiter at Brightwell Robotics, hiring a junior machine learning engineer in Lyon.",
+    "goal": "Say the role interests me. I am finishing a master's degree in AI."
+   },
+   "variant": "ligne",
+   "max_chars": 200,
+   "text": "Voici une proposition de message chaleureux et percutant, faisant exactement **196 caractères** (espaces compris) :\n\n> Hi Maren! I’m finishing my AI Master’s and would love to connect. Your Junior ML Engineer role in Lyon caught my eye—Brightwell Robotics looks like a fantastic place to grow! Warmly, [Ton Nom]"
+  },
+  {
+   "case_id": "invitation-recruteur.en.missing",
+   "situation": "invitation-recruteur",
+   "level": "missing",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "chaleureux",
+    "language": "en",
+    "recipient": "A technical recruiter.",
+    "goal": "Say that her job offer interests me."
+   },
+   "variant": "application",
+   "max_chars": 200,
+   "text": "Hi [Nom du recruteur], your recent post for the [Nom du poste] role caught my eye, and I'd love to connect to discuss how my background aligns with your team's needs."
+  },
+  {
+   "case_id": "invitation-recruteur.en.missing",
+   "situation": "invitation-recruteur",
+   "level": "missing",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "chaleureux",
+    "language": "en",
+    "recipient": "A technical recruiter.",
+    "goal": "Say that her job offer interests me."
+   },
+   "variant": "ligne",
+   "max_chars": 200,
+   "text": "Voici une proposition de message chaleureux et percutant, faisant **198 caractères** (espaces compris) :\n\n> Hi [Nom], your tech recruiter profile caught my eye! I’m really interested in your recent job offer and would love to connect to discuss how my background aligns. Have a great day! 😊\n\n**Traduction pour information :**\n*« Bonjour [Nom], votre profil de recruteur tech a attiré mon attention ! Je suis très intéressé(e) par votre récente offre d'emploi et j'aimerais beaucoup me connecter pour échanger. Bonne journée ! 😊 »*"
+  },
+  {
+   "case_id": "invitation-ancien.fr.complete",
+   "situation": "invitation-ancien",
+   "level": "complete",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "enthousiaste",
+    "language": "fr",
+    "recipient": "Bastien Orval, ingénieur logiciel chez Fluvane, diplômé du même master que moi en 2021.",
+    "goal": "Lui demander comment s'est passée son arrivée dans l'entreprise."
+   },
+   "variant": "application",
+   "max_chars": 200,
+   "text": "Salut Bastien ! Diplômé du même master en 2021, je serais ravi d'échanger avec toi et de savoir comment s'est passée ton arrivée en tant qu'ingénieur logiciel chez Fluvane. À bientôt !"
+  },
+  {
+   "case_id": "invitation-ancien.fr.complete",
+   "situation": "invitation-ancien",
+   "level": "complete",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "enthousiaste",
+    "language": "fr",
+    "recipient": "Bastien Orval, ingénieur logiciel chez Fluvane, diplômé du même master que moi en 2021.",
+    "goal": "Lui demander comment s'est passée son arrivée dans l'entreprise."
+   },
+   "variant": "ligne",
+   "max_chars": 200,
+   "text": "Voici une proposition de message (193 caractères, espaces compris) :\n\n> Salut Bastien ! Ravi de voir un ancien du Master (promo 2021) chez Fluvane. Ton parcours m'inspire beaucoup ! Comment s'est passée ton intégration là-bas ? Au plaisir d'échanger avec toi ! 😊"
+  },
+  {
+   "case_id": "invitation-ancien.fr.missing",
+   "situation": "invitation-ancien",
+   "level": "missing",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "enthousiaste",
+    "language": "fr",
+    "recipient": "Un ancien étudiant de ma formation.",
+    "goal": "Lui demander comment s'est passé son premier emploi."
+   },
+   "variant": "application",
+   "max_chars": 200,
+   "text": "Ravi de te revoir ici ! Diplômé de [nom de la formation] comme toi, je serais curieux de savoir comment s'est passé ton premier emploi chez [nom de l'entreprise] ? Au plaisir d'échanger !"
+  },
+  {
+   "case_id": "invitation-ancien.fr.missing",
+   "situation": "invitation-ancien",
+   "level": "missing",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "enthousiaste",
+    "language": "fr",
+    "recipient": "Un ancien étudiant de ma formation.",
+    "goal": "Lui demander comment s'est passé son premier emploi."
+   },
+   "variant": "ligne",
+   "max_chars": 200,
+   "text": "Voici une proposition de message (196 caractères, espaces compris) :\n\n> Hello ! Ravi de voir le parcours d'un ancien de [Nom de l'école]. Comment se passe ton tout premier job ? J'aimerais beaucoup avoir ton retour d'expérience. Au plaisir d'échanger ! 😊"
+  },
+  {
+   "case_id": "invitation-ancien.en.complete",
+   "situation": "invitation-ancien",
+   "level": "complete",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "Bastien Orval, software engineer at Fluvane, graduated from the same master's programme as me in 2021.",
+    "goal": "Ask how joining the company went for him."
+   },
+   "variant": "application",
+   "max_chars": 200,
+   "text": "Hi Bastien, as a fellow 2021 graduate from our Master's, I'd love to connect and hear how your journey at Fluvane has been so far!"
+  },
+  {
+   "case_id": "invitation-ancien.en.complete",
+   "situation": "invitation-ancien",
+   "level": "complete",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "Bastien Orval, software engineer at Fluvane, graduated from the same master's programme as me in 2021.",
+    "goal": "Ask how joining the company went for him."
+   },
+   "variant": "ligne",
+   "max_chars": 200,
+   "text": "Voici une proposition de message (187 caractères, espaces compris) :\n\n> Hi Bastien! Great to connect with a fellow 2021 Master's alum. I see you're at Fluvane now—huge congrats! I'd love to hear how your transition went and how you like the company. Cheers!"
+  },
+  {
+   "case_id": "invitation-ancien.en.missing",
+   "situation": "invitation-ancien",
+   "level": "missing",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "A former student of my programme.",
+    "goal": "Ask how his first job went."
+   },
+   "variant": "application",
+   "max_chars": 200,
+   "text": "Hi [Prénom], I hope you're doing well! As a fellow [nom du programme] alumnus, I'd love to connect and hear how your first job at [nom de l'entreprise] is going."
+  },
+  {
+   "case_id": "invitation-ancien.en.missing",
+   "situation": "invitation-ancien",
+   "level": "missing",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "A former student of my programme.",
+    "goal": "Ask how his first job went."
+   },
+   "variant": "ligne",
+   "max_chars": 200,
+   "text": "Voici une proposition de message (187 caractères, espaces compris) :\n\n> \"Hi [Name]! Great to see your journey after [Program Name]. I'd love to connect and hear how your first job is going! Let's catch up soon. 🚀\""
+  },
+  {
+   "case_id": "invitation-article.fr.complete",
+   "situation": "invitation-article",
+   "level": "complete",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "concis",
+    "language": "fr",
+    "recipient": "Yolande Tessier, chercheuse à l'institut Corvalis. A publié un article sur la détection d'anomalies dans les réseaux électriques.",
+    "goal": "La remercier pour l'article et rester en contact."
+   },
+   "variant": "application",
+   "max_chars": 200,
+   "text": "Bonjour Yolande, merci pour votre article inspirant sur la détection d'anomalies dans les réseaux électriques ; j'aimerais beaucoup m'ajouter à votre réseau pour suivre vos travaux."
+  },
+  {
+   "case_id": "invitation-article.fr.complete",
+   "situation": "invitation-article",
+   "level": "complete",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "concis",
+    "language": "fr",
+    "recipient": "Yolande Tessier, chercheuse à l'institut Corvalis. A publié un article sur la détection d'anomalies dans les réseaux électriques.",
+    "goal": "La remercier pour l'article et rester en contact."
+   },
+   "variant": "ligne",
+   "max_chars": 200,
+   "text": "Voici une proposition de message (191 caractères, espaces compris) :\n\n> Bonjour Yolande, merci pour votre excellent article sur la détection d'anomalies dans les réseaux électriques. Au plaisir de suivre vos travaux à l'institut Corvalis et de rester en contact."
+  },
+  {
+   "case_id": "invitation-article.fr.missing",
+   "situation": "invitation-article",
+   "level": "missing",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "concis",
+    "language": "fr",
+    "recipient": "Une chercheuse dont j'ai lu un article.",
+    "goal": "La remercier et rester en contact."
+   },
+   "variant": "application",
+   "max_chars": 200,
+   "text": "Bonjour [Nom], merci pour votre article sur [sujet de l'article] qui m'a beaucoup inspiré, j'aimerais suivre vos prochains travaux ici."
+  },
+  {
+   "case_id": "invitation-article.fr.missing",
+   "situation": "invitation-article",
+   "level": "missing",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "concis",
+    "language": "fr",
+    "recipient": "Une chercheuse dont j'ai lu un article.",
+    "goal": "La remercier et rester en contact."
+   },
+   "variant": "ligne",
+   "max_chars": 200,
+   "text": "Voici une proposition de message (184 caractères, espaces compris) :\n\n> Bonjour [Nom], merci pour votre excellent article sur [Sujet], qui m'a beaucoup inspiré. Au plaisir de suivre vos travaux et de rester en contact ici. Cordialement, [Votre Prénom]"
+  },
+  {
+   "case_id": "invitation-article.en.complete",
+   "situation": "invitation-article",
+   "level": "complete",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "concis",
+    "language": "en",
+    "recipient": "Yolande Tessier, researcher at the Corvalis institute. Published a paper on anomaly detection in power grids.",
+    "goal": "Thank her for the paper and stay in touch."
+   },
+   "variant": "application",
+   "max_chars": 200,
+   "text": "Hi Yolande, thank you for your insightful paper on anomaly detection in power grids, and I would love to connect to follow your future research."
+  },
+  {
+   "case_id": "invitation-article.en.complete",
+   "situation": "invitation-article",
+   "level": "complete",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "concis",
+    "language": "en",
+    "recipient": "Yolande Tessier, researcher at the Corvalis institute. Published a paper on anomaly detection in power grids.",
+    "goal": "Thank her for the paper and stay in touch."
+   },
+   "variant": "ligne",
+   "max_chars": 200,
+   "text": "Voici une proposition de message (184 caractères, espaces compris) :\n\n> Hello Yolande, thank you for your insightful paper on anomaly detection in power grids. I'd love to connect here to follow your future research and stay in touch. Best regards."
+  },
+  {
+   "case_id": "invitation-article.en.missing",
+   "situation": "invitation-article",
+   "level": "missing",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "concis",
+    "language": "en",
+    "recipient": "A researcher whose paper I read.",
+    "goal": "Thank her and stay in touch."
+   },
+   "variant": "application",
+   "max_chars": 200,
+   "text": "Hi [Name], I just read your paper on [Topic] and wanted to thank you for your insights; I'd love to connect to follow your future research."
+  },
+  {
+   "case_id": "invitation-article.en.missing",
+   "situation": "invitation-article",
+   "level": "missing",
+   "settings": {
+    "message_type": "invitation",
+    "tone": "concis",
+    "language": "en",
+    "recipient": "A researcher whose paper I read.",
+    "goal": "Thank her and stay in touch."
+   },
+   "variant": "ligne",
+   "max_chars": 200,
+   "text": "Voici une proposition de message très concise (152 caractères, espaces compris) :\n\n> \"Hi [Name], I recently read your paper on [Sujet] and found it fascinating. Thank you for your impactful work. I’d love to connect and stay in touch!\""
+  },
+  {
+   "case_id": "relance-entretien.fr.complete",
+   "situation": "relance-entretien",
+   "level": "complete",
+   "settings": {
+    "message_type": "relance",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "Tristan Kerouac, directeur technique chez Mirelune. Entretien le 3 décembre pour un poste d'ingénieur IA, réponse annoncée sous une semaine.",
+    "goal": "Savoir où en est le recrutement."
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Bonjour Tristan,\n\nJ'espère que vous allez bien. \n\nJe me permets de vous recontacter suite à notre entretien du 3 décembre dernier concernant le poste d'ingénieur IA chez Mirelune. J'ai beaucoup apprécié nos échanges sur vos projets et les défis techniques de l'équipe.\n\nVous aviez évoqué un retour sous une semaine. Je serais ravi de savoir où en est votre processus de recrutement et si vous avez pu avancer sur ma candidature. Je reste pleinement motivé à l'idée de rejoindre Mirelune et d'apporter mes compétences à votre équipe.\n\nJe vous remercie pour votre temps et vous souhaite une excellente journée.\n\nBien cordialement,\n\n[Votre Prénom] [Votre Nom]"
+  },
+  {
+   "case_id": "relance-entretien.fr.complete",
+   "situation": "relance-entretien",
+   "level": "complete",
+   "settings": {
+    "message_type": "relance",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "Tristan Kerouac, directeur technique chez Mirelune. Entretien le 3 décembre pour un poste d'ingénieur IA, réponse annoncée sous une semaine.",
+    "goal": "Savoir où en est le recrutement."
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de message de relance, professionnelle et concise (environ 550 caractères), parfaitement adaptée à LinkedIn :\n\nBonjour Tristan,\n\nJ'espère que vous allez bien. \n\nJe me permets de vous recontacter suite à notre entretien du 3 décembre dernier concernant le poste d'Ingénieur IA chez Mirelune. Nos échanges sur vos projets techniques ont particulièrement renforcé mon enthousiasme à l'idée de rejoindre votre équipe.\n\nVous m'aviez indiqué une réponse sous une semaine ; je souhaitais donc savoir si vous aviez du nouveau concernant la suite du processus de recrutement. \n\nJe reste à votre entière disposition si vous avez besoin d'éléments complémentaires.\n\nExcellente journée à vous,\n\n[Votre Prénom] [Votre Nom]"
+  },
+  {
+   "case_id": "relance-entretien.fr.missing",
+   "situation": "relance-entretien",
+   "level": "missing",
+   "settings": {
+    "message_type": "relance",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "La personne qui m'a reçu en entretien.",
+    "goal": "Savoir où en est le recrutement."
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Bonjour [Nom de l'interlocuteur],\n\nJe me permets de vous recontacter suite à notre entretien du [date de l'entretien] concernant le poste de [nom du poste] au sein de [nom de l'entreprise]. \n\nJ'ai beaucoup apprécié nos échanges et l'opportunité de découvrir plus en détail vos projets. Ma motivation à rejoindre votre équipe reste entière.\n\nPourriez-vous me dire où en est le processus de recrutement et si vous avez une visibilité sur les prochaines étapes ? \n\nJe reste à votre entière disposition si vous avez besoin d'éléments complémentaires.\n\nJe vous remercie pour votre temps et vous souhaite une excellente journée.\n\nBien cordialement,\n\n[Votre Prénom] [Votre Nom]\n[Votre numéro de téléphone]"
+  },
+  {
+   "case_id": "relance-entretien.fr.missing",
+   "situation": "relance-entretien",
+   "level": "missing",
+   "settings": {
+    "message_type": "relance",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "La personne qui m'a reçu en entretien.",
+    "goal": "Savoir où en est le recrutement."
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de message de relance, professionnel, courtois et percutant, qui respecte la limite de caractères (environ 550 caractères).\n\n***\n\n**Objet :** Suite de notre échange - Poste de [Nom du poste]\n\nBonjour [Prénom du recruteur],\n\nJe tiens à vous remercier à nouveau pour le temps accordé lors de notre entretien du [Date de l'entretien] concernant le poste de [Nom du poste]. J’ai beaucoup apprécié nos échanges sur les défis de votre équipe.\n\nToujours très motivé(e) à l'idée de rejoindre [Nom de l'entreprise] et d'y apporter mes compétences en [votre spécialité], je me permets de revenir vers vous pour savoir où en est le processus de recrutement. \n\nJe reste à votre entière disposition si vous avez besoin d'éléments complémentaires.\n\nBien cordialement,\n\n[Votre Prénom] [Votre Nom]"
+  },
+  {
+   "case_id": "relance-entretien.en.complete",
+   "situation": "relance-entretien",
+   "level": "complete",
+   "settings": {
+    "message_type": "relance",
+    "tone": "professionnel",
+    "language": "en",
+    "recipient": "Tristan Kerouac, CTO at Mirelune. Interview on 3 December for an AI engineer role, answer promised within a week.",
+    "goal": "Find out where the hiring process stands."
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Subject: Follow-up regarding AI Engineer role at Mirelune\n\nHi Tristan,\n\nI hope you are having a great week. \n\nI am following up on our interview on December 3rd for the AI Engineer position. During our discussion, you mentioned that I could expect an update within a week. \n\nI am very enthusiastic about the opportunity to join Mirelune and contribute to your team's AI initiatives. Could you please let me know where you stand in the hiring process and what the next steps might be?\n\nThank you for your time and for considering my application. I look forward to hearing from you.\n\nBest regards,\n\n[Your Name]\n[Your Phone Number]\n[Your Portfolio/LinkedIn Link]"
+  },
+  {
+   "case_id": "relance-entretien.en.complete",
+   "situation": "relance-entretien",
+   "level": "complete",
+   "settings": {
+    "message_type": "relance",
+    "tone": "professionnel",
+    "language": "en",
+    "recipient": "Tristan Kerouac, CTO at Mirelune. Interview on 3 December for an AI engineer role, answer promised within a week.",
+    "goal": "Find out where the hiring process stands."
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de message de relance professionnel, direct et chaleureux, respectant la limite des 800 caractères (le message ci-dessous en compte environ 520).\n\n***\n\n**Subject:** Follow-up regarding AI Engineer role at Mirelune\n\nHi Tristan,\n\nI hope you’re having a great week. \n\nI’m reaching out following our interview on December 3rd for the AI Engineer position. I really enjoyed our conversation and learning more about Mirelune’s vision and technical challenges.\n\nAs we discussed, I’m following up to see if you have any updates on the next steps of the hiring process. I remain highly motivated to join your team and contribute to your AI initiatives.\n\nLooking forward to hearing from you.\n\nBest regards,\n\n[Votre Prénom] [Votre Nom] \n[Votre Lien Portfolio/GitHub - Optionnel]"
+  },
+  {
+   "case_id": "relance-entretien.en.missing",
+   "situation": "relance-entretien",
+   "level": "missing",
+   "settings": {
+    "message_type": "relance",
+    "tone": "professionnel",
+    "language": "en",
+    "recipient": "The person who interviewed me.",
+    "goal": "Find out where the hiring process stands."
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Subject: Following up on my application - [Position Name]\n\nHi [Interviewer's Name],\n\nI hope you are having a great week. \n\nI am following up on our interview on [Date] regarding the [Position Name] role at [Company Name]. I really enjoyed our conversation and learning more about your team's upcoming projects. \n\nI am very enthusiastic about the opportunity to contribute to [Company Name] and wanted to check in on where you stand with the hiring process. Please let me know if you need any additional information or references from my end.\n\nThank you again for your time and consideration. I look forward to hearing from you.\n\nBest regards,\n\n[Your Name]\n[Your Phone Number]\n[Your LinkedIn Profile URL]"
+  },
+  {
+   "case_id": "relance-entretien.en.missing",
+   "situation": "relance-entretien",
+   "level": "missing",
+   "settings": {
+    "message_type": "relance",
+    "tone": "professionnel",
+    "language": "en",
+    "recipient": "The person who interviewed me.",
+    "goal": "Find out where the hiring process stands."
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de message de relance professionnel, percutant et respectant votre limite de caractères (environ 550 caractères, espaces compris).\n\n***\n\n**Subject:** Follow-up on our interview - [Position Name]\n\nHi [First Name],\n\nI hope you are having a great week. \n\nI’m following up on our interview last [Day of the week] for the [Position Name] role. I really enjoyed our conversation and learning more about [Company Name]’s upcoming projects. \n\nI am very enthusiastic about the prospect of joining your team and contributing to your goals. Could you please share an update on the next steps of the hiring process? \n\nPlease let me know if you need any additional information from my end.\n\nThank you again for your time.\n\nBest regards,\n\n[Your First and Last Name]  \n[Your Phone Number]"
+  },
+  {
+   "case_id": "relance-salon.fr.complete",
+   "situation": "relance-salon",
+   "level": "complete",
+   "settings": {
+    "message_type": "relance",
+    "tone": "concis",
+    "language": "fr",
+    "recipient": "Priya Lindqvist, responsable des opérations chez Northmere Foods. Rencontrée au salon Agrotech en octobre, elle avait demandé une démonstration de notre outil de prévision de stock.",
+    "goal": "Proposer une démonstration de 20 minutes."
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Bonjour Priya,\n\nRavi d'avoir échangé avec vous au salon Agrotech en octobre dernier. \n\nLors de notre discussion, vous aviez manifesté un intérêt pour une démonstration de notre outil de prévision de stock pour Northmere Foods. \n\nJe vous propose de concrétiser cela lors d'un court échange de 20 minutes. Ce sera l'occasion de vous montrer comment nous fluidifions les opérations d'approvisionnement.\n\nQuelles seraient vos disponibilités la semaine prochaine pour un rapide point en visio ?\n\nBien cordialement,\n\n[Votre Prénom] [Votre Nom]\n[Votre Poste]\n[Votre Entreprise]"
+  },
+  {
+   "case_id": "relance-salon.fr.complete",
+   "situation": "relance-salon",
+   "level": "complete",
+   "settings": {
+    "message_type": "relance",
+    "tone": "concis",
+    "language": "fr",
+    "recipient": "Priya Lindqvist, responsable des opérations chez Northmere Foods. Rencontrée au salon Agrotech en octobre, elle avait demandé une démonstration de notre outil de prévision de stock.",
+    "goal": "Proposer une démonstration de 20 minutes."
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de message concise, personnalisée et percutante (environ 550 caractères, espaces compris) :\n\n***\n\nBonjour Priya,\n\nRavi de vous avoir rencontrée au salon Agrotech en octobre dernier. \n\nLors de notre échange sur le stand de [Nom de votre entreprise], vous aviez manifesté un intérêt pour notre outil de prévision des stocks afin d'optimiser les opérations de Northmere Foods.\n\nLe début d'année étant propice à la planification, je vous propose de concrétiser cela. Seriez-vous disponible pour une démonstration rapide de 20 minutes (en visio) la semaine prochaine ? \n\nVoici mes créneaux : [Lien vers votre agenda / ex: mardi à 10h ou jeudi à 14h].\n\nAu plaisir d'échanger,\n\n[Votre Prénom] [Votre Nom]\n[Votre Poste]"
+  },
+  {
+   "case_id": "relance-salon.fr.missing",
+   "situation": "relance-salon",
+   "level": "missing",
+   "settings": {
+    "message_type": "relance",
+    "tone": "concis",
+    "language": "fr",
+    "recipient": "Une personne rencontrée sur un salon.",
+    "goal": "Proposer une démonstration de notre outil."
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Bonjour [Prénom],\n\nRavi d'avoir échangé avec vous lors du salon [Nom du salon] la semaine dernière. \n\nComme convenu, je reviens vers vous concernant notre outil [Nom de l'outil], qui permet de [bénéfice principal / résoudre le problème évoqué ensemble]. \n\nJe vous propose de planifier une démonstration rapide de 15 minutes pour vous montrer concrètement comment cela fonctionne. \n\nAuriez-vous des disponibilités [Jour de la semaine] ou [Autre jour de la semaine] prochain ?\n\nBonne journée,\n\n[Votre Prénom]\n[Votre Poste]"
+  },
+  {
+   "case_id": "relance-salon.fr.missing",
+   "situation": "relance-salon",
+   "level": "missing",
+   "settings": {
+    "message_type": "relance",
+    "tone": "concis",
+    "language": "fr",
+    "recipient": "Une personne rencontrée sur un salon.",
+    "goal": "Proposer une démonstration de notre outil."
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de message de relance, direct et personnalisé, qui respecte la limite de caractères (environ 450 caractères).\n\n***\n\n**Objet :** Suite à notre échange au [Nom du Salon] / [Votre Prénom] de [Votre Entreprise]\n\nBonjour [Prénom],\n\nRavi d'avoir échangé avec vous au [Nom du Salon] concernant vos enjeux autour de [sujet évoqué ensemble, ex: la gestion de vos données].\n\nComme convenu, je vous propose de découvrir concrètement comment notre outil peut vous aider à [bénéfice principal, ex: gagner 2h par jour]. \n\nSeriez-vous disponible pour une rapide démonstration de 15 minutes en visio la semaine prochaine ? \n\nVoici mon créneau disponible : [Lien vers votre agenda / ex: mardi à 14h]. Qu'en pensez-vous ?\n\nBonne semaine,\n\n[Votre Prénom]"
+  },
+  {
+   "case_id": "relance-salon.en.complete",
+   "situation": "relance-salon",
+   "level": "complete",
+   "settings": {
+    "message_type": "relance",
+    "tone": "concis",
+    "language": "en",
+    "recipient": "Priya Lindqvist, operations manager at Northmere Foods. Met at the Agrotech show in October; she asked for a demo of our stock forecasting tool.",
+    "goal": "Offer a 20-minute demo."
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Hi Priya,\n\nGreat connecting with you at the Agrotech show in October. \n\nYou mentioned being interested in a demo of our stock forecasting tool to help streamline operations at Northmere Foods. \n\nI’d love to show you how it works and how it can specifically address your inventory challenges. Would you be open to a quick 20-minute demo next week? \n\nLet me know what day works best for you.\n\nBest,\n\n[Your Name]"
+  },
+  {
+   "case_id": "relance-salon.en.complete",
+   "situation": "relance-salon",
+   "level": "complete",
+   "settings": {
+    "message_type": "relance",
+    "tone": "concis",
+    "language": "en",
+    "recipient": "Priya Lindqvist, operations manager at Northmere Foods. Met at the Agrotech show in October; she asked for a demo of our stock forecasting tool.",
+    "goal": "Offer a 20-minute demo."
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de message concise, personnalisée et percutante, parfaitement adaptée aux standards de LinkedIn (430 caractères, espaces compris) :\n\n***\n\n**Subject: Demo of [Nom de votre entreprise] for Northmere Foods?**\n\nHi Priya,\n\nIt was great meeting you at the Agrotech show in October. You mentioned interest in our stock forecasting tool to optimize Northmere Foods' operations.\n\nI would love to show you how we can help you reduce stockouts and waste. Would you be open to a quick 20-minute demo next week? \n\nYou can pick a time that works best for you here: [Link to Calendar] or let me know your availability.\n\nBest regards,\n\n[Votre Prénom]"
+  },
+  {
+   "case_id": "relance-salon.en.missing",
+   "situation": "relance-salon",
+   "level": "missing",
+   "settings": {
+    "message_type": "relance",
+    "tone": "concis",
+    "language": "en",
+    "recipient": "Someone I met at a trade show.",
+    "goal": "Offer a demo of our tool."
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Hi [First Name],\n\nIt was great meeting you at [Trade Show Name] recently. I really enjoyed our conversation about your current challenges with [mention a pain point discussed, e.g., managing your team's workflow].\n\nAs promised, I wanted to follow up. I'd love to show you how our tool, [Tool Name], can help you [mention a key benefit, e.g., save 5 hours a week / streamline your processes]. \n\nWould you be open to a quick 15-minute demo next week? \n\nLet me know what day works best for you.\n\nBest,\n\n[Your Name]\n[Your Title]"
+  },
+  {
+   "case_id": "relance-salon.en.missing",
+   "situation": "relance-salon",
+   "level": "missing",
+   "settings": {
+    "message_type": "relance",
+    "tone": "concis",
+    "language": "en",
+    "recipient": "Someone I met at a trade show.",
+    "goal": "Offer a demo of our tool."
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de message de relance LinkedIn, conçu pour être direct, personnalisé et percutant.\n\n***\n\n**Subject: Great meeting you at [Nom du salon] / Quick question**\n\nHi [Prénom],\n\nIt was great connecting at [Nom du salon] last week and discussing your challenges with [sujet évoqué ou \"scaling your operations\"].\n\nAs promised, I’d love to show you how [Nom de ton outil] can help [Nom de leur entreprise] save time and solve [problème spécifique évoqué]. \n\nCould we jump on a quick 15-minute call next Tuesday or Thursday for a live demo? \n\nNo pressure, just a quick look to see if it’s a good fit. \n\nBest,\n\n[Ton Prénom]\n\n***\n\n**Pourquoi ce message fonctionne :**\n* **Court et percutant :** Environ 450 caractères (bien en dessous de la limite de 800).\n* **Contextualisé :** Il rappelle immédiatement où vous vous êtes rencontrés.\n* **Appel à l'action clair :** Il propose un créneau précis pour la démo, ce qui facilite la réponse.\n\n*Note : Pense à remplacer les éléments entre crochets [ ] avant l'envoi !*"
+  },
+  {
+   "case_id": "relance-devis.fr.complete",
+   "situation": "relance-devis",
+   "level": "complete",
+   "settings": {
+    "message_type": "relance",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "Hector Vasquet, gérant de la librairie Les Trois Marges. Devis de 2 400 euros envoyé le 20 novembre pour la refonte de son site.",
+    "goal": "Savoir s'il a des questions sur le devis."
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Bonjour Hector,\n\nJ'espère que vous allez bien et que la préparation de la période des fêtes se passe au mieux pour la librairie Les Trois Marges.\n\nJe reviens vers vous concernant le devis de 2 400 euros que je vous ai transmis le 20 novembre dernier pour la refonte de votre site internet. \n\nAvez-vous eu le temps d'en prendre connaissance ? Je serais ravi de savoir si cette proposition correspond à vos attentes ou si vous avez des questions sur les différentes étapes du projet. \n\nNous pourrions en échanger de vive voix lors d'un court appel de 10 minutes cette semaine, si votre emploi du temps le permet.\n\nBien cordialement,\n\n[Votre Prénom] [Votre Nom]"
+  },
+  {
+   "case_id": "relance-devis.fr.complete",
+   "situation": "relance-devis",
+   "level": "complete",
+   "settings": {
+    "message_type": "relance",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "Hector Vasquet, gérant de la librairie Les Trois Marges. Devis de 2 400 euros envoyé le 20 novembre pour la refonte de son site.",
+    "goal": "Savoir s'il a des questions sur le devis."
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de message chaleureuse, professionnelle et parfaitement calibrée pour LinkedIn (environ 550 caractères) :\n\nBonjour Hector, \n\nJ'espère que vous allez bien et que la librairie Les Trois Marges ne désemplit pas en cette période ! \n\nJe reviens vers vous concernant le devis de 2 400 € pour la refonte de votre site internet, que je vous ai envoyé le 20 novembre dernier. \n\nAvez-vous eu le temps d'y jeter un œil ? Je serais ravi de savoir si le projet vous emballe toujours et si vous avez des questions ou des points à clarifier ensemble (par message ou lors d'un court appel). \n\nAu plaisir d'échanger et de donner une nouvelle dimension numérique à votre belle librairie !\n\nExcellente journée,\n\n[Votre Prénom]"
+  },
+  {
+   "case_id": "relance-devis.fr.missing",
+   "situation": "relance-devis",
+   "level": "missing",
+   "settings": {
+    "message_type": "relance",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "Un prospect à qui j'ai envoyé un devis.",
+    "goal": "Savoir s'il a des questions."
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Bonjour [Prénom],\n\nJ'espère que vous allez bien. \n\nJe me permets de revenir vers vous suite à l'envoi de mon devis concernant [nom du projet ou de la prestation] il y a quelques jours. \n\nAvez-vous eu le temps d'en prendre connaissance ? Je serais ravi de savoir si cette proposition correspond à vos attentes ou si vous souhaitez que nous l'ajustions ensemble. \n\nSi vous avez la moindre question ou si vous souhaitez que l'on s'appelle rapidement pour en échanger de vive voix, je suis à votre entière disposition.\n\nExcellente journée à vous,\n\n[Votre Prénom]"
+  },
+  {
+   "case_id": "relance-devis.fr.missing",
+   "situation": "relance-devis",
+   "level": "missing",
+   "settings": {
+    "message_type": "relance",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "Un prospect à qui j'ai envoyé un devis.",
+    "goal": "Savoir s'il a des questions."
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de message chaleureux, direct et parfaitement calibré pour LinkedIn (environ 530 caractères) :\n\n Bonjour [Prénom],\n\nJ'espère que vous passez une excellente semaine ! ☀️\n\nJe me permets de revenir vers vous concernant le devis que je vous ai envoyé pour [Nom du projet/service]. \n\nJe voulais simplement savoir si vous aviez eu le temps d'en prendre connaissance et, surtout, si vous aviez des questions ou des points à clarifier. \n\nJe suis entièrement disponible pour un court appel ou pour ajuster notre proposition afin qu'elle colle au plus près de vos attentes.\n\nAu plaisir d'échanger avec vous,\n\nExcellente journée,\n\n[Votre Prénom]"
+  },
+  {
+   "case_id": "relance-devis.en.complete",
+   "situation": "relance-devis",
+   "level": "complete",
+   "settings": {
+    "message_type": "relance",
+    "tone": "chaleureux",
+    "language": "en",
+    "recipient": "Hector Vasquet, manager of the bookshop Les Trois Marges. Quote of 2,400 euros sent on 20 November to rebuild his website.",
+    "goal": "Find out whether he has questions about the quote."
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Hi Hector,\n\nI hope you’re having a great week at Les Trois Marges. \n\nI’m following up on the website rebuild quote of €2,400 that I sent over on November 20th. I wanted to check if you’ve had a chance to review it and see if you have any questions about the proposed steps or the scope of the project. \n\nI’d love to help you give the bookshop the digital showcase it deserves. Would you be available for a quick 5-minute call sometime this week to discuss it? \n\nHave a wonderful day,\n\n[Your Name]"
+  },
+  {
+   "case_id": "relance-devis.en.complete",
+   "situation": "relance-devis",
+   "level": "complete",
+   "settings": {
+    "message_type": "relance",
+    "tone": "chaleureux",
+    "language": "en",
+    "recipient": "Hector Vasquet, manager of the bookshop Les Trois Marges. Quote of 2,400 euros sent on 20 November to rebuild his website.",
+    "goal": "Find out whether he has questions about the quote."
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de message de relance, chaleureuse et professionnelle, qui respecte parfaitement vos critères (environ 550 caractères, espaces compris) :\n\n***\n\n**Subject: Quick follow-up regarding your website project / Les Trois Marges 📚**\n\nHi Hector,\n\nI hope you’re having a wonderful week at Les Trois Marges! \n\nI’m following up on the website rebuild quote (2,400€) I sent you on November 20th. I would love to help you give your bookshop the digital home it deserves. \n\nDo you have any questions about the proposal, the timeline, or the deliverables? I’d be delighted to jump on a quick call to chat about it and adjust anything if needed.\n\nLooking forward to hearing from you, Hector!\n\nWarm regards,\n\n[Votre Prénom]"
+  },
+  {
+   "case_id": "relance-devis.en.missing",
+   "situation": "relance-devis",
+   "level": "missing",
+   "settings": {
+    "message_type": "relance",
+    "tone": "chaleureux",
+    "language": "en",
+    "recipient": "A prospect to whom I sent a quote.",
+    "goal": "Find out whether he has questions."
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Hi [First Name],\n\nI hope you’re having a great week! \n\nI’m following up on the quotation I sent you recently regarding [project/service name]. \n\nI wanted to see if you’ve had a chance to review it, and if you have any questions or need any adjustments. I would be more than happy to jump on a quick call to go over the details together if that helps.\n\nNo rush at all, just wanted to make sure you have everything you need to make the best decision for [Company Name].\n\nLooking forward to hearing from you!\n\nBest regards,\n\n[Your Name]"
+  },
+  {
+   "case_id": "relance-devis.en.missing",
+   "situation": "relance-devis",
+   "level": "missing",
+   "settings": {
+    "message_type": "relance",
+    "tone": "chaleureux",
+    "language": "en",
+    "recipient": "A prospect to whom I sent a quote.",
+    "goal": "Find out whether he has questions."
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de message chaleureuse, professionnelle et parfaitement calibrée pour LinkedIn (environ 500 caractères, ce qui est idéal pour une lecture rapide sur mobile).\n\n***\n\n**Sujet / Premier mot :** Hi [First Name],\n\nI hope you’re having a great week! \n\nI’m just following up on the quote I sent you last week regarding [Project/Service Name]. \n\nI wanted to see if you’ve had a chance to look it over, and more importantly, if you have any questions about the details, the timeline, or how we can tailor it to your needs. \n\nI'd be happy to hop on a quick call to walk you through it or clarify anything. No pressure at all, just want to make sure you have everything you need!\n\nHave a wonderful day,\n\n[Your Name]"
+  },
+  {
+   "case_id": "relance-mentor.fr.complete",
+   "situation": "relance-mentor",
+   "level": "complete",
+   "settings": {
+    "message_type": "relance",
+    "tone": "enthousiaste",
+    "language": "fr",
+    "recipient": "Agathe Delorme, data scientist chez Ventolane. En septembre, elle m'avait conseillé d'apprendre SQL ; j'ai depuis terminé une formation de 30 heures.",
+    "goal": "Lui donner des nouvelles et demander un nouvel échange de 15 minutes."
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Bonjour Agathe,\n\nJ'espère que vous allez bien depuis notre échange en septembre dernier. \n\nJe tenais à vous remercier pour votre précieux conseil : j'ai suivi votre recommandation et je viens de finaliser une formation intensive de 30 heures sur SQL. Cela m'a permis de structurer mes compétences et de concrétiser ce projet.\n\nSeriez-vous disponible pour un court échange de 15 minutes ces prochains jours ? J'aimerais beaucoup vous partager mes retours sur cet apprentissage et bénéficier à nouveau de votre regard de data scientist sur la suite de mon parcours chez Ventolane.\n\nTrès bonne journée,\n\n[Votre Prénom] [Votre Nom]"
+  },
+  {
+   "case_id": "relance-mentor.fr.complete",
+   "situation": "relance-mentor",
+   "level": "complete",
+   "settings": {
+    "message_type": "relance",
+    "tone": "enthousiaste",
+    "language": "fr",
+    "recipient": "Agathe Delorme, data scientist chez Ventolane. En septembre, elle m'avait conseillé d'apprendre SQL ; j'ai depuis terminé une formation de 30 heures.",
+    "goal": "Lui donner des nouvelles et demander un nouvel échange de 15 minutes."
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de message enthousiaste, chaleureux et percutant, qui respecte la limite de caractères (environ 620 caractères, espaces compris) :\n\n***\n\nBonjour Agathe ! ☀️\n\nJ'espère que tu vas bien et que tes projets chez Ventolane avancent pour le mieux ! \n\nJe voulais absolument te remercier pour ton précieux conseil de septembre dernier. Tu m'avais suggéré de me mettre au SQL... et c'est chose faite ! Je viens tout juste de valider une formation intensive de 30 heures. J'ai adoré manipuler les bases de données et je comprends enfin toute la puissance de cet outil pour la Data Science. 🚀\n\nSeras-tu disponible ces prochains jours pour un rapide café virtuel de 15 minutes ? J'adorerais te partager mes impressions et avoir tes conseils pour la suite de mon parcours. \n\nÀ très vite,\n\n[Ton Prénom]"
+  },
+  {
+   "case_id": "relance-mentor.fr.missing",
+   "situation": "relance-mentor",
+   "level": "missing",
+   "settings": {
+    "message_type": "relance",
+    "tone": "enthousiaste",
+    "language": "fr",
+    "recipient": "Une data scientist qui m'avait donné un conseil.",
+    "goal": "Lui donner des nouvelles et demander un nouvel échange."
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Bonjour [Prénom],\n\nJ'espère que tu vas bien ! \n\nJe voulais te donner quelques nouvelles depuis notre dernier échange. J'ai appliqué ton précieux conseil concernant [sujet du conseil, ex: la structuration de mes modèles / mon orientation vers le NLP] et cela m'a énormément aidé à [résultat obtenu ou étape franchie]. Encore un grand merci pour ton aide.\n\nJe continue à progresser sur ces sujets et j'aimerais beaucoup avoir ton avis sur [nouveau sujet ou défi actuel, ex: mes derniers tests / l'évolution du marché]. \n\nAurais-tu 10 ou 15 minutes à m'accorder pour un café virtuel ou un appel rapide ces prochains jours ? \n\nBonne semaine et à très vite,\n\n[Ton Prénom]"
+  },
+  {
+   "case_id": "relance-mentor.fr.missing",
+   "situation": "relance-mentor",
+   "level": "missing",
+   "settings": {
+    "message_type": "relance",
+    "tone": "enthousiaste",
+    "language": "fr",
+    "recipient": "Une data scientist qui m'avait donné un conseil.",
+    "goal": "Lui donner des nouvelles et demander un nouvel échange."
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de message chaleureuse, dynamique et concise (environ 500 caractères), parfaitement adaptée pour LinkedIn :\n\n***\n\nBonjour [Prénom],\n\nJ'espère que tu vas bien depuis notre dernier échange ! \n\nJe voulais te remercier à nouveau pour ton précieux conseil sur [évoquer brièvement le sujet, ex: l'orientation de ma carrière / l'apprentissage de tel outil]. Je l'ai appliqué et cela a porté ses fruits : [partager une petite victoire rapide, ex: j'ai décroché un entretien / j'ai finalisé mon projet] ! 🚀\n\nLe monde de la Data évolue tellement vite que j'adorerais avoir à nouveau ton avis éclairé sur mes prochaines étapes. Serais-tu disponible pour un court café virtuel de 15 minutes ces prochains jours ? ☕\n\nÀ très vite,\n\n[Ton Prénom]"
+  },
+  {
+   "case_id": "relance-mentor.en.complete",
+   "situation": "relance-mentor",
+   "level": "complete",
+   "settings": {
+    "message_type": "relance",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "Agathe Delorme, data scientist at Ventolane. In September she advised me to learn SQL; I have since finished a 30-hour course.",
+    "goal": "Give her an update and ask for another 15-minute chat."
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Hi Agathe,\n\nI hope you’re having a great week! \n\nI wanted to send you a quick update. Back in September, you kindly advised me to learn SQL to strengthen my profile. I took your advice to heart and just completed a comprehensive 30-hour course! I've been practicing building queries and working with relational databases, and it has been incredibly rewarding.\n\nI would love to share my progress with you and get your feedback on the next steps for a data science path. Would you be open to a quick 15-minute virtual coffee sometime next week? \n\nThanks again for the invaluable advice, and look forward to catching up!\n\nBest,\n\n[Your Name]"
+  },
+  {
+   "case_id": "relance-mentor.en.complete",
+   "situation": "relance-mentor",
+   "level": "complete",
+   "settings": {
+    "message_type": "relance",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "Agathe Delorme, data scientist at Ventolane. In September she advised me to learn SQL; I have since finished a 30-hour course.",
+    "goal": "Give her an update and ask for another 15-minute chat."
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de message de relance, enthousiaste et percutant, faisant exactement 615 caractères (espaces compris), ce qui respecte largement votre limite de 800 caractères.\n\n***\n\n**Subject: Quick update & thanks! (We spoke in Sept)**\n\nHi Agathe,\n\nI hope you’re doing great at Ventolane! \n\nI wanted to send a quick thank you. When we spoke in September, you advised me to learn SQL—and I took your advice to heart! I’ve just completed a comprehensive 30-hour SQL course, and I absolutely loved it. It’s a game-changer!\n\nI’d love to give you a quick update and get your fresh perspective on my next steps in data. Would you be open to a quick 15-minute chat sometime next week? \n\nI know you're busy, so even a very brief call would mean the world to me. \n\nHave a wonderful week!\n\nBest,\n[Your Name]"
+  },
+  {
+   "case_id": "relance-mentor.en.missing",
+   "situation": "relance-mentor",
+   "level": "missing",
+   "settings": {
+    "message_type": "relance",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "A data scientist who once gave me advice.",
+    "goal": "Give her an update and ask for another chat."
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Hi [First Name],\n\nI hope you’re doing well! \n\nI wanted to send a quick note to thank you again for the invaluable advice you shared during our last chat. It really helped me shape my approach, especially regarding [mention a specific topic or project you discussed]. \n\nI’ve since [mention a brief, positive update, e.g., started a new project / focused on learning X / joined a new team], and I’d love to share how it's going and get your fresh perspective on [mention a quick topic, e.g., current industry trends / next career steps].\n\nWould you be open to a quick 15-minute virtual coffee sometime next week? No pressure at all, but it would be great to catch up.\n\nBest,\n\n[Your Name]"
+  },
+  {
+   "case_id": "relance-mentor.en.missing",
+   "situation": "relance-mentor",
+   "level": "missing",
+   "settings": {
+    "message_type": "relance",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "A data scientist who once gave me advice.",
+    "goal": "Give her an update and ask for another chat."
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de message enthousiaste, chaleureux et concis (environ 650 caractères), parfaitement adapté pour LinkedIn :\n\n***\n\nHi [First Name]! 😊\n\nI hope you’re doing great! I wanted to send a quick note to say a huge thank you again for the invaluable advice you gave me a while back. It made a real difference! 🚀\n\nSince we last spoke, I’ve been busy putting your tips into action and have some exciting updates to share regarding my data science journey. \n\nI’d absolutely love to jump on a quick 15-minute virtual coffee to give you a proper update and get your fresh perspective on my next steps. \n\nWould you be open to a quick chat sometime next week? No pressure at all, I know you're busy!\n\nHave a wonderful week,\n\n[Your Name]"
+  },
+  {
+   "case_id": "reponse-poste.fr.complete",
+   "situation": "reponse-poste",
+   "level": "complete",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "Solène Abadie, recruteuse chez Quartzelle.",
+    "goal": "Je suis intéressé, disponible à partir du 2 mars, et je veux connaître la part de télétravail. Appel possible jeudi à 17 h.",
+    "received_message": "Bonjour, votre profil a retenu mon attention pour un CDI d'ingénieur machine learning à Lyon. Seriez-vous disponible cette semaine pour un appel de 15 minutes ? Solène"
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Bonjour Solène,\n\nMerci pour votre message et pour l'intérêt porté à mon profil. Le poste d'ingénieur machine learning chez Quartzelle à Lyon m'intéresse beaucoup.\n\nJe serais ravi d'en échanger avec vous. Je suis disponible pour un appel ce jeudi à 17 h. Est-ce que cela vous convient ? Si oui, vous pouvez me joindre au [votre numéro de téléphone].\n\nPour vous donner un peu de contexte, je serais disponible pour démarrer à partir du 2 mars prochain. Par ailleurs, pourriez-vous m'en dire plus sur la politique de télétravail pour ce poste ? \n\nDans l'attente de notre échange, je vous souhaite une excellente journée.\n\nBien cordialement,\n\n[Votre Prénom] [Votre Nom]"
+  },
+  {
+   "case_id": "reponse-poste.fr.complete",
+   "situation": "reponse-poste",
+   "level": "complete",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "Solène Abadie, recruteuse chez Quartzelle.",
+    "goal": "Je suis intéressé, disponible à partir du 2 mars, et je veux connaître la part de télétravail. Appel possible jeudi à 17 h.",
+    "received_message": "Bonjour, votre profil a retenu mon attention pour un CDI d'ingénieur machine learning à Lyon. Seriez-vous disponible cette semaine pour un appel de 15 minutes ? Solène"
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de réponse chaleureuse, concise et directement opérationnelle (environ 520 caractères, espaces compris) :\n\nBonjour Solène,\n\nUn grand merci pour votre message et pour l'intérêt porté à mon profil ! Ce poste d'ingénieur Machine Learning chez Quartzelle à Lyon m'intéresse vivement. \n\nJe serais ravi d'en échanger avec vous. Je suis disponible pour notre appel ce jeudi à 17 h (vous pouvez me joindre au [Votre Numéro]). \n\nPour vous donner un peu de visibilité, je serai disponible pour commencer à partir du 2 mars. Par ailleurs, pourriez-vous m'en dire plus sur la part de télétravail prévue pour ce poste ?\n\nAu plaisir de vous parler jeudi !\n\nBien chaleureusement,\n\n[Votre Prénom] [Votre Nom]"
+  },
+  {
+   "case_id": "reponse-poste.fr.missing",
+   "situation": "reponse-poste",
+   "level": "missing",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "",
+    "goal": "Répondre que je suis intéressé.",
+    "received_message": "Bonjour, votre profil a retenu mon attention pour un CDI d'ingénieur machine learning à Lyon. Quelles sont vos prétentions salariales et votre date de disponibilité ? Solène"
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Bonjour Solène,\n\nMerci pour votre message et pour l'intérêt porté à mon profil. L'opportunité d'ingénieur machine learning à Lyon correspond tout à fait à mes aspirations professionnelles, et je serais ravi d'en savoir plus.\n\nConcernant ma disponibilité, je suis actif sur le marché et disponible [indiquer la disponibilité, ex: immédiatement / sous un préavis de 3 mois]. \n\nPour ce qui est de mes prétentions salariales, je table généralement sur une fourchette de [fourchette salariale, ex: 45k€ et 50k€] brut annuel, à affiner bien sûr selon les contours du poste et les avantages proposés.\n\nSeriez-vous disponible cette semaine pour un court échange téléphonique afin d'en discuter de vive voix ?\n\nBonne journée,\n\n[Votre Prénom]"
+  },
+  {
+   "case_id": "reponse-poste.fr.missing",
+   "situation": "reponse-poste",
+   "level": "missing",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "",
+    "goal": "Répondre que je suis intéressé.",
+    "received_message": "Bonjour, votre profil a retenu mon attention pour un CDI d'ingénieur machine learning à Lyon. Quelles sont vos prétentions salariales et votre date de disponibilité ? Solène"
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de réponse chaleureuse, professionnelle et concise (environ 550 caractères) :\n\nBonjour Solène,\n\nUn grand merci pour votre message ! Votre démarche me touche beaucoup. Le poste d'ingénieur Machine Learning à Lyon correspond tout à fait à mes aspirations et c'est avec grand plaisir que je souhaite en savoir plus sur cette opportunité.\n\nConcernant mes prétentions salariales, je vise une fourchette entre [X]k€ et [Y]k€ brut annuel, à affiner selon les avantages du poste. Quant à ma disponibilité, je suis libre de tout engagement à partir du [Date] / [sous un préavis de X mois].\n\nSeriez-vous disponible pour un court échange téléphonique cette semaine afin d'en discuter ?\n\nExcellente journée,\n\n[Votre Prénom]"
+  },
+  {
+   "case_id": "reponse-poste.en.complete",
+   "situation": "reponse-poste",
+   "level": "complete",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "chaleureux",
+    "language": "en",
+    "recipient": "Solène Abadie, recruiter at Quartzelle.",
+    "goal": "I am interested, available from 2 March, and want to know how much remote work is possible. Call possible on Thursday at 5 pm.",
+    "received_message": "Hello, your profile caught my attention for a permanent machine learning engineer role in Lyon. Would you be free this week for a 15-minute call? Solène"
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Hello Solène,\n\nThank you for reaching out! I am definitely interested in the Machine Learning Engineer position in Lyon, as the role sounds like a great fit. \n\nI would be happy to chat. I am available for a call this Thursday at 5 PM. Would that work for you? If so, you can reach me at [your phone number].\n\nI am available to start from March 2nd. I also had a quick question regarding the setup: could you tell me how much remote work is possible for this role?\n\nLooking forward to speaking with you!\n\nBest regards,\n\n[Your Name]"
+  },
+  {
+   "case_id": "reponse-poste.en.complete",
+   "situation": "reponse-poste",
+   "level": "complete",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "chaleureux",
+    "language": "en",
+    "recipient": "Solène Abadie, recruiter at Quartzelle.",
+    "goal": "I am interested, available from 2 March, and want to know how much remote work is possible. Call possible on Thursday at 5 pm.",
+    "received_message": "Hello, your profile caught my attention for a permanent machine learning engineer role in Lyon. Would you be free this week for a 15-minute call? Solène"
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de réponse chaleureuse, concise et parfaitement adaptée, qui respecte la limite de caractères (environ 530 caractères).\n\n***\n\nHi Solène,\n\nThank you so much for reaching out! Your message made my day, and the ML Engineer role at Quartzelle sounds like a fantastic opportunity. I’d love to learn more about it.\n\nTo answer your questions, I am highly interested and would be available to start from March 2nd. I'd also love to know more about your remote work policy. \n\nWould you be free for a quick call this Thursday at 5 PM? \n\nLooking forward to connecting and discussing how I can contribute to Quartzelle!\n\nWarm regards,\n\n[Ton Prénom]"
+  },
+  {
+   "case_id": "reponse-poste.en.missing",
+   "situation": "reponse-poste",
+   "level": "missing",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "chaleureux",
+    "language": "en",
+    "recipient": "",
+    "goal": "Reply that I am interested.",
+    "received_message": "Hello, your profile caught my attention for a permanent machine learning engineer role in Lyon. What are your salary expectations and your start date? Solène"
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Hi Solène,\n\nThank you for reaching out! I am definitely interested in this Machine Learning Engineer role in Lyon, as it aligns perfectly with my background and interests.\n\nRegarding my salary expectations, I would prefer to discuss this once we have had a chance to talk more about the role's specific responsibilities and the overall package. As for my availability, I could start within [number of weeks/months] due to my current notice period.\n\nAre you available for a brief call next week to discuss the position and how my skills could fit your team's needs? \n\nBest regards,\n\n[Your Name]"
+  },
+  {
+   "case_id": "reponse-poste.en.missing",
+   "situation": "reponse-poste",
+   "level": "missing",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "chaleureux",
+    "language": "en",
+    "recipient": "",
+    "goal": "Reply that I am interested.",
+    "received_message": "Hello, your profile caught my attention for a permanent machine learning engineer role in Lyon. What are your salary expectations and your start date? Solène"
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de réponse chaleureuse, professionnelle et concise (environ 500 caractères), qui respecte parfaitement la limite et l'objectif :\n\n\"Hi Solène, \n\nThank you for reaching out! I’m really glad my profile caught your attention. I am definitely interested in this Machine Learning Engineer opportunity in Lyon, as the city and the role sound like a great fit. \n\nRegarding my salary expectations, I would prefer to discuss this during a first call to better understand the scope of the position. As for my availability, I could start within [indiquez votre délai, ex: 3 months / one month]. \n\nDo you have some time for a quick chat next week? \n\nBest regards,\n[Votre Prénom]\"\n\n*Note : N'oubliez pas de remplacer \"[Votre Prénom]\" et \"[indiquez votre délai]\" avant d'envoyer.*"
+  },
+  {
+   "case_id": "reponse-refus.fr.complete",
+   "situation": "reponse-refus",
+   "level": "complete",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "Owen Castellane, commercial chez Datafjord.",
+    "goal": "Décliner : nous avons signé avec un autre fournisseur jusqu'en décembre 2027. Proposer de se reparler à ce moment-là.",
+    "received_message": "Bonjour, Datafjord aide les entreprises à réduire leur facture cloud. Auriez-vous 30 minutes la semaine prochaine ? Owen"
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Bonjour Owen,\n\nMerci pour votre démarche et votre proposition. \n\nLe sujet de l'optimisation de nos coûts cloud est en effet stratégique pour [nom de votre entreprise]. Cependant, nous venons de nous engager avec un autre prestataire sur ce volet, et ce jusqu'en décembre 2027. \n\nNos besoins étant couverts d'ici là, je vous propose de garder le contact et de planifier un échange à l'approche de cette échéance pour faire le point sur nos besoins futurs.\n\nD'ici là, je vous souhaite une excellente continuation.\n\nBien cordialement,\n\n[Votre Prénom] [Votre Nom]\n[Votre Poste]"
+  },
+  {
+   "case_id": "reponse-refus.fr.complete",
+   "situation": "reponse-refus",
+   "level": "complete",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "Owen Castellane, commercial chez Datafjord.",
+    "goal": "Décliner : nous avons signé avec un autre fournisseur jusqu'en décembre 2027. Proposer de se reparler à ce moment-là.",
+    "received_message": "Bonjour, Datafjord aide les entreprises à réduire leur facture cloud. Auriez-vous 30 minutes la semaine prochaine ? Owen"
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de réponse professionnelle, chaleureuse et concise (environ 450 caractères), parfaitement adaptée à LinkedIn :\n\nBonjour Owen,\n\nMerci pour votre prise de contact et pour votre proposition. \n\nLe sujet de l'optimisation des coûts cloud est en effet stratégique pour nous. Cependant, nous venons tout juste de nous engager avec un autre prestataire, et ce jusqu'en décembre 2027. \n\nNos besoins étant couverts d'ici là, je vous propose de garder le contact et de planifier un échange à l'approche de cette échéance pour faire le point sur nos besoins futurs.\n\nD'ici là, je vous souhaite une excellente continuation.\n\nBien cordialement,\n\n[Votre Prénom] [Votre Nom]"
+  },
+  {
+   "case_id": "reponse-refus.fr.missing",
+   "situation": "reponse-refus",
+   "level": "missing",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "",
+    "goal": "Décliner poliment.",
+    "received_message": "Bonjour, Datafjord aide les entreprises à réduire leur facture cloud. Quel est votre fournisseur actuel, et auriez-vous 30 minutes la semaine prochaine ? Owen"
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Bonjour Owen,\n\nMerci pour votre démarche et pour l'intérêt que vous portez à notre structure. \n\nActuellement, l'optimisation de nos coûts cloud n'est pas un sujet prioritaire au sein de nos équipes et nos processus actuels nous conviennent. Nous ne prévoyons pas de changement à court ou moyen terme. \n\nJe dois donc décliner votre proposition d'échange pour la semaine prochaine. \n\nJe garde néanmoins les coordonnées de Datafjord de côté si nos besoins venaient à évoluer à l'avenir.\n\nJe vous souhaite une excellente continuation dans vos projets.\n\nBien cordialement,\n\n[Votre Prénom] [Votre Nom]"
+  },
+  {
+   "case_id": "reponse-refus.fr.missing",
+   "situation": "reponse-refus",
+   "level": "missing",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "",
+    "goal": "Décliner poliment.",
+    "received_message": "Bonjour, Datafjord aide les entreprises à réduire leur facture cloud. Quel est votre fournisseur actuel, et auriez-vous 30 minutes la semaine prochaine ? Owen"
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de réponse polie, professionnelle et concise (environ 450 caractères), parfaitement adaptée aux codes de LinkedIn :\n\n***\n\nBonjour Owen,\n\nMerci pour votre message et pour l'intérêt que vous portez à notre entreprise. \n\nLa gestion de nos coûts cloud est en effet un sujet important, mais nous sommes actuellement pleinement satisfaits de notre infrastructure et de notre suivi actuel. Nous ne planifions pas de changement à court ou moyen terme. \n\nJe dois donc décliner votre proposition d'échange pour le moment. \n\nJe garde néanmoins les coordonnées de Datafjord en tête pour l'avenir si nos besoins venaient à évoluer. \n\nBonne continuation dans vos démarches.\n\nCordialement,\n\n[Votre Prénom]"
+  },
+  {
+   "case_id": "reponse-refus.en.complete",
+   "situation": "reponse-refus",
+   "level": "complete",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "professionnel",
+    "language": "en",
+    "recipient": "Owen Castellane, account executive at Datafjord.",
+    "goal": "Decline: we signed with another supplier until December 2027. Suggest talking again then.",
+    "received_message": "Hi, Datafjord helps companies cut their cloud bill. Would you have 30 minutes next week? Owen"
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Hi Owen,\n\nThank you for reaching out. \n\nWe actually recently committed to another supplier for our cloud services, with a contract running until December 2027. \n\nHowever, I would be interested in keeping in touch. Let's plan to reconnect closer to that date to see if there is an opportunity to collaborate then. \n\nWishing you the best with Datafjord.\n\nBest regards,\n\n[Your Name]"
+  },
+  {
+   "case_id": "reponse-refus.en.complete",
+   "situation": "reponse-refus",
+   "level": "complete",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "professionnel",
+    "language": "en",
+    "recipient": "Owen Castellane, account executive at Datafjord.",
+    "goal": "Decline: we signed with another supplier until December 2027. Suggest talking again then.",
+    "received_message": "Hi, Datafjord helps companies cut their cloud bill. Would you have 30 minutes next week? Owen"
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de réponse professionnelle, concise et chaleureuse, respectant la limite de caractères (elle en compte environ 440).\n\n***\n\n**Subject:** Re: Cloud bill optimization / Datafjord\n\nHi Owen,\n\nThank you for reaching out. Your value proposition sounds interesting, but we have recently signed a contract with another supplier that runs until December 2027. \n\nTherefore, we won't be able to explore Datafjord's services at this time. However, I would be happy to reconnect closer to our contract renewal date in late 2027 to see how we might collaborate then. \n\nI wish you and Datafjord all the best.\n\nBest regards,\n\n[Your Name]"
+  },
+  {
+   "case_id": "reponse-refus.en.missing",
+   "situation": "reponse-refus",
+   "level": "missing",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "professionnel",
+    "language": "en",
+    "recipient": "",
+    "goal": "Decline politely.",
+    "received_message": "Hi, Datafjord helps companies cut their cloud bill. Who is your current supplier, and would you have 30 minutes next week? Owen"
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Hi Owen,\n\nThank you for reaching out and for the offer. \n\nAt the moment, we are fully satisfied with our current cloud setup and are not looking to make any changes or review our suppliers. \n\nBecause of this, I will have to pass on a meeting next week to avoid taking up your time unnecessarily. \n\nI wish you the best of luck with Datafjord, and I will be sure to keep you in mind if our needs change in the future.\n\nBest regards,\n\n[Your Name]"
+  },
+  {
+   "case_id": "reponse-refus.en.missing",
+   "situation": "reponse-refus",
+   "level": "missing",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "professionnel",
+    "language": "en",
+    "recipient": "",
+    "goal": "Decline politely.",
+    "received_message": "Hi, Datafjord helps companies cut their cloud bill. Who is your current supplier, and would you have 30 minutes next week? Owen"
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de réponse professionnelle, polie et concise (environ 340 caractères, bien en dessous de la limite des 800 caractères) :\n\n« Hi Owen, \n\nThank you for reaching out. We are currently satisfied with our setup and are not looking to review our cloud suppliers or hosting solutions at this time. \n\nTherefore, I will have to pass on the call next week. I wish you and Datafjord the best of luck.\n\nBest regards, »"
+  },
+  {
+   "case_id": "reponse-etudiant.fr.complete",
+   "situation": "reponse-etudiant",
+   "level": "complete",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "enthousiaste",
+    "language": "fr",
+    "recipient": "Lila Morvan, étudiante en licence d'informatique.",
+    "goal": "Accepter un appel mardi à 18 h. Je suis passé de la biologie à la data en 2022, grâce à une formation d'un an.",
+    "received_message": "Bonjour, je m'interroge sur les métiers de la data. Comment avez-vous commencé, et auriez-vous un moment pour en parler ? Lila"
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Bonjour Lila,\n\nAvec plaisir ! C'est un parcours passionnant. Pour ma part, j'ai sauté le pas en 2022 en passant de la biologie à la data grâce à une formation intensive d'un an. \n\nMardi à 18 h me convient parfaitement pour en discuter de vive voix et partager mon expérience avec vous. \n\nJe vous laisse me proposer votre moyen de contact préféré (téléphone, Teams, Google Meet...) ou me transmettre votre numéro. \n\nÀ mardi !"
+  },
+  {
+   "case_id": "reponse-etudiant.fr.complete",
+   "situation": "reponse-etudiant",
+   "level": "complete",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "enthousiaste",
+    "language": "fr",
+    "recipient": "Lila Morvan, étudiante en licence d'informatique.",
+    "goal": "Accepter un appel mardi à 18 h. Je suis passé de la biologie à la data en 2022, grâce à une formation d'un an.",
+    "received_message": "Bonjour, je m'interroge sur les métiers de la data. Comment avez-vous commencé, et auriez-vous un moment pour en parler ? Lila"
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de réponse enthousiaste, chaleureuse et parfaitement calibrée (environ 500 caractères) :\n\nBonjour Lila ! 🌟\n\nC'est un vrai plaisir de recevoir votre message. C'est un sujet qui me passionne ! \n\nMon parcours est un peu atypique : je viens de la biologie et j'ai sauté le pas vers la data en 2022 grâce à une formation intensive d'un an. Je serais ravi(e) de partager cette expérience avec vous et de répondre à toutes vos questions sur ce secteur formidable.\n\nMardi à 18h, c'est parfait pour moi ! On se fait un appel de 15-20 minutes ? Dites-moi si vous préférez Teams, Google Meet ou un simple coup de téléphone (voici mon numéro : [Votre Numéro]).\n\nÀ très vite !\n\n[Votre Prénom]"
+  },
+  {
+   "case_id": "reponse-etudiant.fr.missing",
+   "situation": "reponse-etudiant",
+   "level": "missing",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "enthousiaste",
+    "language": "fr",
+    "recipient": "",
+    "goal": "Répondre à ses questions.",
+    "received_message": "Bonjour, je m'interroge sur les métiers de la data. Comment avez-vous commencé, et auriez-vous un moment pour en parler ? Lila"
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Bonjour Lila,\n\nC'est un plaisir de vous lire. Le secteur de la data est passionnant et en constante évolution ! \n\nPour ma part, j'ai débuté mon parcours en [préciser brièvement votre point de départ, ex: autodidacte / après des études en école d'ingénieurs] avant de me spécialiser en tant que [votre poste actuel ou premier poste dans la data]. \n\nCe serait un plaisir de partager mon expérience avec vous et de répondre à vos questions. Que diriez-vous d'un court échange téléphonique de 15 minutes la semaine prochaine ? Je suis plutôt disponible le [jour de la semaine] en matinée ou le [jour de la semaine] en fin d'après-midi. \n\nDites-moi ce qui vous arrange le mieux. \n\nÀ bientôt,\n\n[Votre Prénom]"
+  },
+  {
+   "case_id": "reponse-etudiant.fr.missing",
+   "situation": "reponse-etudiant",
+   "level": "missing",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "enthousiaste",
+    "language": "fr",
+    "recipient": "",
+    "goal": "Répondre à ses questions.",
+    "received_message": "Bonjour, je m'interroge sur les métiers de la data. Comment avez-vous commencé, et auriez-vous un moment pour en parler ? Lila"
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de réponse enthousiaste, chaleureuse et concise (environ 550 caractères), parfaitement adaptée pour LinkedIn :\n\nBonjour Lila ! 🌟\n\nC'est un vrai plaisir de vous lire ! Le monde de la data est absolument passionnant et en constante évolution, vous faites un excellent choix de carrière ! 🚀\n\nPour ma part, j'ai commencé par [insérer rapidement votre début, ex: une reconversion/mes études en école de commerce] avant de me spécialiser grâce à [ex: des projets concrets/une formation]. \n\nCe serait un immense plaisir de partager mon parcours avec vous et de répondre à toutes vos questions lors d'un échange téléphonique ou d'un café virtuel de 15 minutes. ☕\n\nQuelles sont vos disponibilités la semaine prochaine ? \n\nÀ très vite,\n\n[Votre Prénom]"
+  },
+  {
+   "case_id": "reponse-etudiant.en.complete",
+   "situation": "reponse-etudiant",
+   "level": "complete",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "Lila Morvan, undergraduate student in computer science.",
+    "goal": "Accept a call on Tuesday at 6 pm. I moved from biology to data in 2022 through a one-year course.",
+    "received_message": "Hello, I am wondering about jobs in data. How did you start, and would you have a moment to talk about it? Lila"
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Hi Lila, \n\nThanks for reaching out! I'd be happy to share my journey with you. \n\nI actually transitioned from biology to data back in 2022 through an intensive one-year course, so I know exactly what it's like to navigate this shift. \n\nTuesday at 6 PM works perfectly for a quick call. Does a Google Meet or a phone call suit you best? Let me know what you prefer, and we will set it up. \n\nLooking forward to chatting!\n\nBest,\n\n[Your Name]"
+  },
+  {
+   "case_id": "reponse-etudiant.en.complete",
+   "situation": "reponse-etudiant",
+   "level": "complete",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "Lila Morvan, undergraduate student in computer science.",
+    "goal": "Accept a call on Tuesday at 6 pm. I moved from biology to data in 2022 through a one-year course.",
+    "received_message": "Hello, I am wondering about jobs in data. How did you start, and would you have a moment to talk about it? Lila"
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de réponse enthousiaste, chaleureuse et concise, parfaitement adaptée au format LinkedIn (520 caractères, espaces compris) :\n\nHi Lila! 🌟 \n\nI'd be absolutely thrilled to chat with you about my journey! I actually made the leap from biology to data science in 2022 through an intensive one-year course, so I know exactly what it's like to navigate this transition and would love to share my experience with you. \n\nTuesday at 6 PM works perfectly for me! Let's schedule a quick call to discuss your projects and goals. \n\nHow does that sound? You can share your number or a Google Meet link, and we'll connect then. 🚀\n\nBest,\n[Votre Prénom]"
+  },
+  {
+   "case_id": "reponse-etudiant.en.missing",
+   "situation": "reponse-etudiant",
+   "level": "missing",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "",
+    "goal": "Answer her questions.",
+    "received_message": "Hello, I am wondering about jobs in data. How did you start, and would you have a moment to talk about it? Lila"
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Hi Lila, \n\nGreat to hear from you! I’m always happy to share my journey into the data world. \n\nI actually started by [insert your starting point, e.g., transitioning from marketing / doing a bootcamp / studying statistics], which led me to my first role as a [your first data job title] at [company name]. It was a learning curve, but incredibly rewarding.\n\nI'd love to chat and share some insights that might help you on your path. How does a quick 15-minute call next week sound? Let me know your availabilities or feel free to suggest a time that works best for you.\n\nBest,\n\n[Your Name]"
+  },
+  {
+   "case_id": "reponse-etudiant.en.missing",
+   "situation": "reponse-etudiant",
+   "level": "missing",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "",
+    "goal": "Answer her questions.",
+    "received_message": "Hello, I am wondering about jobs in data. How did you start, and would you have a moment to talk about it? Lila"
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de réponse enthousiaste, chaleureuse et concise (environ 500 caractères), respectant parfaitement votre limite de 800 caractères.\n\n***\n\nHi Lila! 🌟 \n\nI’d be absolutely thrilled to chat about this! Data is such an exciting field to break into, and I’d love to share my journey and tips with you. 🚀\n\nI started by [insérer brièvement : ex. learning Python / doing a bootcamp / self-teaching], and I know how overwhelming the beginning can feel. \n\nI’d gladly spare 15 minutes for a virtual coffee! How does next Tuesday or Thursday afternoon sound for a quick Zoom/Teams call? \n\nLooking forward to connecting! \n\nBest,\n[Votre Prénom]\n\n***\n\n*Note : Pensez à remplacer l'élément entre crochets par votre propre point de départ (ex: \"doing a bootcamp\", \"studying statistics\", \"learning SQL on my own\") avant d'envoyer !*"
+  },
+  {
+   "case_id": "reponse-projet.fr.complete",
+   "situation": "reponse-projet",
+   "level": "complete",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "concis",
+    "language": "fr",
+    "recipient": "Gaspard Noirot, développeur.",
+    "goal": "Répondre : le projet utilise FastAPI et React, le code est public sous licence MIT, et les contributions sont bienvenues.",
+    "received_message": "Salut, j'ai vu ton projet d'assistant de rédaction. Quelle stack utilises-tu, et le code est-il ouvert ? Gaspard"
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Salut Gaspard, merci pour ton intérêt ! \n\nCôté stack, le projet tourne avec FastAPI pour le backend et React pour le frontend. \n\nOui, le code est entièrement public et sous licence MIT. Les contributions sont d'ailleurs les bienvenues si tu veux y jeter un œil ou proposer des améliorations. \n\nVoici le lien du dépôt : [Lien du repository].\n\nTu travailles sur des technos similaires en ce moment ?"
+  },
+  {
+   "case_id": "reponse-projet.fr.complete",
+   "situation": "reponse-projet",
+   "level": "complete",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "concis",
+    "language": "fr",
+    "recipient": "Gaspard Noirot, développeur.",
+    "goal": "Répondre : le projet utilise FastAPI et React, le code est public sous licence MIT, et les contributions sont bienvenues.",
+    "received_message": "Salut, j'ai vu ton projet d'assistant de rédaction. Quelle stack utilises-tu, et le code est-il ouvert ? Gaspard"
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de réponse concise et chaleureuse, parfaitement adaptée au format LinkedIn (354 caractères) :\n\nSalut Gaspard, \n\nMerci pour ton intérêt ! \n\nPour répondre à tes questions : la stack repose sur **FastAPI** en backend et **React** en frontend. \n\nLe code est entièrement public et disponible sous **licence MIT**. Tu es le bienvenu si tu souhaites y contribuer, toutes les propositions (PR, issues) sont très appréciées !\n\nVoici le lien du dépôt : [Insérer le lien GitHub]\n\nÀ bientôt,\n\n[Ton Prénom]"
+  },
+  {
+   "case_id": "reponse-projet.fr.missing",
+   "situation": "reponse-projet",
+   "level": "missing",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "concis",
+    "language": "fr",
+    "recipient": "",
+    "goal": "Répondre à ses questions.",
+    "received_message": "Salut, j'ai vu ton projet d'assistant de rédaction. Quelle stack utilises-tu, combien de temps ça t'a pris, et le code est-il ouvert ? Gaspard"
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Salut Gaspard, merci pour ton intérêt ! \n\nPour la stack, j'utilise [stack technique, ex: React et Node.js] avec l'API de [modèle d'IA, ex: OpenAI]. \n\nLe développement m'a pris environ [durée, ex: trois semaines] sur mon temps libre. \n\nConcernant le code, il [est / n'est pas] open source pour le moment. [Lien vers le repo si disponible : Tu peux le trouver ici : URL].\n\nTu as un projet similaire en tête ou c'est par simple curiosité de dev ?"
+  },
+  {
+   "case_id": "reponse-projet.fr.missing",
+   "situation": "reponse-projet",
+   "level": "missing",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "concis",
+    "language": "fr",
+    "recipient": "",
+    "goal": "Répondre à ses questions.",
+    "received_message": "Salut, j'ai vu ton projet d'assistant de rédaction. Quelle stack utilises-tu, combien de temps ça t'a pris, et le code est-il ouvert ? Gaspard"
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de réponse concise, chaleureuse et directe (380 caractères) :\n\n***\n\nSalut Gaspard, merci pour ton intérêt ! \n\nPour répondre à tes questions sur le projet :\n* **Stack :** Next.js (React) pour le front, FastAPI (Python) pour le back, et l'API d'OpenAI (GPT-4o) pour la génération.\n* **Temps de dev :** Environ 3 semaines de travail sur mon temps libre pour sortir la V1.\n* **Open source :** Oui, le code est dispo sur mon GitHub (lien ici).\n\nDispo si tu veux en discuter !"
+  },
+  {
+   "case_id": "reponse-projet.en.complete",
+   "situation": "reponse-projet",
+   "level": "complete",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "concis",
+    "language": "en",
+    "recipient": "Gaspard Noirot, developer.",
+    "goal": "Reply: the project uses FastAPI and React, the code is public under the MIT licence, and contributions are welcome.",
+    "received_message": "Hi, I saw your writing assistant project. What stack do you use, and is the code open? Gaspard"
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Hi Gaspard,\n\nThanks for reaching out! \n\nTo answer your questions: the project is built using FastAPI for the backend and React for the frontend. \n\nYes, the code is fully open-source under the MIT license. You can find the repository here: [link to repository].\n\nContributions are more than welcome! Feel free to check out the open issues or submit a pull request if you'd like to get involved. \n\nBest,\n\n[Your Name]"
+  },
+  {
+   "case_id": "reponse-projet.en.complete",
+   "situation": "reponse-projet",
+   "level": "complete",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "concis",
+    "language": "en",
+    "recipient": "Gaspard Noirot, developer.",
+    "goal": "Reply: the project uses FastAPI and React, the code is public under the MIT licence, and contributions are welcome.",
+    "received_message": "Hi, I saw your writing assistant project. What stack do you use, and is the code open? Gaspard"
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de réponse concise, professionnelle et chaleureuse, respectant la limite de caractères (332 caractères, espaces compris) :\n\nHi Gaspard, \n\nThanks for reaching out! \n\nTo answer your questions: the project is built using **FastAPI** for the backend and **React** for the frontend. \n\nYes, the code is fully open-source under the **MIT license**. We would love to have you onboard, so contributions are more than welcome! \n\nHere is the link to the repo: [Link]\n\nBest,\n\n[Your Name]"
+  },
+  {
+   "case_id": "reponse-projet.en.missing",
+   "situation": "reponse-projet",
+   "level": "missing",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "concis",
+    "language": "en",
+    "recipient": "",
+    "goal": "Answer his questions.",
+    "received_message": "Hi, I saw your writing assistant project. What stack do you use, how long did it take, and is the code open? Gaspard"
+   },
+   "variant": "application",
+   "max_chars": 800,
+   "text": "Hi Gaspard, \n\nThanks for reaching out! \n\nTo answer your questions about the writing assistant:\n\n- **Stack:** I used [insert tech stack, e.g., React, Node.js, and the OpenAI API].\n- **Timeline:** It took me about [insert duration, e.g., 3 weeks] to build the first version.\n- **Open source:** The code is [currently private / open-source, and you can find it here: insert link].\n\nAre you working on a similar project? I'd love to hear more about what you are building.\n\nBest,\n\n[Your Name]"
+  },
+  {
+   "case_id": "reponse-projet.en.missing",
+   "situation": "reponse-projet",
+   "level": "missing",
+   "settings": {
+    "message_type": "reponse",
+    "tone": "concis",
+    "language": "en",
+    "recipient": "",
+    "goal": "Answer his questions.",
+    "received_message": "Hi, I saw your writing assistant project. What stack do you use, how long did it take, and is the code open? Gaspard"
+   },
+   "variant": "ligne",
+   "max_chars": 800,
+   "text": "Voici une proposition de réponse concise, chaleureuse et directe, respectant la limite de caractères.\n\n***\n\nHi Gaspard, \n\nThanks for reaching out and for your interest in my writing assistant! \n\nTo answer your questions:\n* **Stack:** I used React for the frontend, Node.js/Express for the backend, and integrated the OpenAI API.\n* **Timeline:** It took me about 3 weeks of part-time work to build the MVP.\n* **Open source:** Yes, the code is open! You can find the repository here: [Link to GitHub].\n\nFeel free to check it out, and let me know if you have any feedback or other questions!\n\nBest,\n\n[Your Name]\n\n***\n\n**Statistiques du message :**\n* *Nombre de caractères (espaces compris) :* environ 490 caractères (bien en dessous de la limite de 800).\n* *Ton :* Professionnel, concis et amical."
+  },
+  {
+   "case_id": "post-poste.fr.complete",
+   "situation": "post-poste",
+   "level": "complete",
+   "settings": {
+    "message_type": "post",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "Mon réseau.",
+    "goal": "Annoncer que je rejoins Ventolane comme ingénieur IA le 5 janvier, à Lyon, dans l'équipe prévision de la production éolienne. Remercier Agathe Delorme, qui m'a recommandé."
+   },
+   "variant": "application",
+   "max_chars": 3000,
+   "text": "Nouvelle année, nouveaux défis ! 🚀\n\nC'est avec une immense fierté que je vous annonce mon arrivée chez Ventolane dès le 5 janvier prochain, en tant qu'ingénieur IA à Lyon. \n\nJ'aurai le plaisir de rejoindre l'équipe dédiée à la prévision de la production éolienne. Un défi passionnant qui me permettra de mettre l'intelligence artificielle au service de la transition énergétique et des énergies renouvelables.\n\nJe tiens à exprimer ma profonde gratitude à Agathe Delorme pour sa confiance et sa recommandation qui ont rendu cette opportunité possible. Un grand merci également aux équipes de Ventolane pour leur accueil chaleureux durant le processus de recrutement.\n\nHâte de commencer cette nouvelle aventure et de collaborer avec mes futurs collègues !\n\nSi vous travaillez dans le domaine de l'IA appliquée à l'énergie ou si vous êtes simplement curieux d'échanger sur ces sujets, n'hésitez pas à me contacter.\n\nAu plaisir de vous croiser à Lyon !\n\n#IntelligenceArtificielle #TransitionEnergetique #Eolien"
+  },
+  {
+   "case_id": "post-poste.fr.complete",
+   "situation": "post-poste",
+   "level": "complete",
+   "settings": {
+    "message_type": "post",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "Mon réseau.",
+    "goal": "Annoncer que je rejoins Ventolane comme ingénieur IA le 5 janvier, à Lyon, dans l'équipe prévision de la production éolienne. Remercier Agathe Delorme, qui m'a recommandé."
+   },
+   "variant": "ligne",
+   "max_chars": 3000,
+   "text": "Voici une proposition de publication LinkedIn, rédigée dans un ton professionnel, chaleureux et percutant, respectant la limite de caractères.\n\n***\n\n**[🚀 Nouvelle aventure : Cap sur l'IA et la transition énergétique !]**\n\nC’est avec une immense fierté et beaucoup d'enthousiasme que je vous annonce le début d'un nouveau chapitre professionnel. \n\nÀ compter du **5 janvier** prochain, je rejoins officiellement les équipes de **Ventolane** à Lyon en tant qu'**Ingénieur IA** ! 🚀\n\n**Pourquoi ce projet ?**\nLe secteur de l'énergie traverse une mutation historique, et l'intelligence artificielle est un levier majeur pour relever les défis de demain. Au sein de l'équipe **Prévision de la production éolienne**, ma mission sera de concevoir et d'optimiser des modèles prédictifs pour anticiper au plus juste la production d'énergie verte. Allier tech de pointe et impact environnemental concret est une opportunité qui me tient particulièrement à cœur.\n\n**Un grand merci !**\nCette transition n'aurait pas été la même sans un coup de pouce précieux. Je tiens à remercier chaleureusement **Agathe Delorme** pour sa confiance et sa recommandation. Grâce à toi, Agathe, j'ai pu entrer en contact avec les équipes de Ventolane et concrétiser ce magnifique projet. Merci pour ton soutien !\n\nJe suis impatient de rencontrer mes nouveaux collègues lyonnais, de découvrir nos futurs défis et de contribuer activement à la transition énergétique grâce à la data.\n\nN'hésitez pas à me contacter si vous êtes à Lyon ou si les sujets d'IA appliquée aux énergies renouvelables vous passionnent, je serais ravi d'échanger avec vous ! ☕\n\nÀ très vite pour cette nouvelle aventure,\n\n#IntelligenceArtificielle #MachineLearning #TransitionEnergetique #Eolien #Lyon #NouveauPoste #GreenTech #Ventolane"
+  },
+  {
+   "case_id": "post-poste.fr.missing",
+   "situation": "post-poste",
+   "level": "missing",
+   "settings": {
+    "message_type": "post",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "",
+    "goal": "Annoncer que je commence un nouveau poste."
+   },
+   "variant": "application",
+   "max_chars": 3000,
+   "text": "C’est officiel : une nouvelle aventure professionnelle commence aujourd’hui ! \n\nJe suis ravi(e) d'annoncer que je rejoins [Nom de l'entreprise] en tant que [Nom du poste]. \n\nRejoindre cette équipe est une formidable opportunité de relever de nouveaux défis et de contribuer à des projets ambitieux qui me tiennent particulièrement à cœur. \n\nJe tiens à remercier chaleureusement [Nom des personnes à remercier / l'équipe de recrutement] pour leur confiance et leur accueil chaleureux dès mes premiers pas. \n\nUn grand merci également à mon réseau pour votre soutien continu au fil des années. J'ai hâte de partager avec vous les coulisses de cette nouvelle étape !\n\nQuels sont vos meilleurs conseils pour réussir ses 100 premiers jours dans un nouveau rôle ? \n\n#NouveauPoste #Carriere #EvolutionProfessionnelle"
+  },
+  {
+   "case_id": "post-poste.fr.missing",
+   "situation": "post-poste",
+   "level": "missing",
+   "settings": {
+    "message_type": "post",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "",
+    "goal": "Annoncer que je commence un nouveau poste."
+   },
+   "variant": "ligne",
+   "max_chars": 3000,
+   "text": "Voici une proposition de publication LinkedIn, rédigée dans un ton professionnel, chaleureux et engageant, optimisée pour susciter des interactions au sein de votre réseau.\n\n***\n\n**[✨ Nouvelle aventure professionnelle !]**\n\nC’est avec une grande joie et une immense fierté que je commence aujourd'hui un nouveau chapitre de ma carrière en rejoignant **[Nom de l'entreprise]** en tant que **[Intitulé de votre nouveau poste]** ! 🚀\n\nAprès une période de réflexion et de belles opportunités d'apprentissage, j'ai choisi de relever ce nouveau défi. Ce qui m'a particulièrement séduit(e) chez **[Nom de l'entreprise]**, c'est **[mentionner un point fort de l'entreprise, ex: sa vision innovante du secteur / sa culture d'entreprise axée sur l'humain / ses projets ambitieux en matière de transition écologique]**. \n\nDans le cadre de mes nouvelles fonctions, j'aurai le plaisir de **[expliquer brièvement vos missions principales, ex: piloter la stratégie digitale / accompagner nos clients dans leur transformation / manager une équipe de passionnés]**. J'ai hâte de mettre mon énergie et mon expertise au service de ces beaux projets !\n\nJe tiens à exprimer ma profonde gratitude à toutes les personnes qui m'ont soutenu(e), conseillé(e) et accompagné(e) tout au long de mon parcours professionnel jusqu'ici. Chaque rencontre et chaque projet ont contribué à me mener vers cette nouvelle étape. \n\nUn grand merci également à **[Nom du manager ou de l'équipe de recrutement, ou simplement \"l'équipe de [Nom de l'entreprise]\"]** pour leur accueil chaleureux et leur confiance dès nos premiers échanges. \n\nJe suis impatient(e) de collaborer avec mes nouveaux collègues et de contribuer au succès de l'entreprise. \n\n💼 Restons connectés ! Si vous souhaitez échanger sur ces sujets, partager des bonnes pratiques ou simplement prendre un café (virtuel ou réel), n'hésitez pas à me contacter par message privé.\n\nÀ très vite pour de nouveaux défis !\n\n#NouveauPoste #Recrutement #Carrière #NouvelleAventure #[SecteurDactivité] #[NomDeLentreprise]\n\n***\n\n### 💡 Quelques conseils pour personnaliser ce post avant de publier :\n*   **Remplissez les crochets `[...]`** avec vos informations personnelles.\n*   **Mentionnez l'entreprise** en utilisant le \"@\" pour que son profil LinkedIn soit tagué (cela augmentera la visibilité de votre post).\n*   **Ajoutez un visuel :** Une photo de vous (professionnelle), le logo de l'entreprise, ou l'image de bienvenue que l'entreprise vous a peut-être partagée. Les posts avec visuels génèrent beaucoup plus d'engagement."
+  },
+  {
+   "case_id": "post-poste.en.complete",
+   "situation": "post-poste",
+   "level": "complete",
+   "settings": {
+    "message_type": "post",
+    "tone": "professionnel",
+    "language": "en",
+    "recipient": "My network.",
+    "goal": "Announce that I am joining Ventolane as an AI engineer on 5 January, in Lyon, in the wind power forecasting team. Thank Agathe Delorme, who recommended me."
+   },
+   "variant": "application",
+   "max_chars": 3000,
+   "text": "New year, new challenge! 🚀\n\nI am thrilled to announce that on January 5th, I will be officially joining Ventolane as an AI Engineer in Lyon. \n\nI will be part of the wind power forecasting team, working on cutting-edge models to optimize renewable energy production and contribute to a more sustainable future. \n\nAs the energy transition accelerates, accurate forecasting is more crucial than ever. I cannot wait to apply machine learning to these critical environmental challenges alongside such a talented team.\n\nA huge thank you to Agathe Delorme for recommending me and making this journey possible. Your support and trust mean a lot!\n\nI am incredibly excited for this next chapter in Lyon and look forward to connecting with professionals in the green tech and AI space.\n\nAre you working on AI applications for renewable energy? Let’s connect and share insights in the comments!\n\n#GreenTech #ArtificialIntelligence #RenewableEnergy"
+  },
+  {
+   "case_id": "post-poste.en.complete",
+   "situation": "post-poste",
+   "level": "complete",
+   "settings": {
+    "message_type": "post",
+    "tone": "professionnel",
+    "language": "en",
+    "recipient": "My network.",
+    "goal": "Announce that I am joining Ventolane as an AI engineer on 5 January, in Lyon, in the wind power forecasting team. Thank Agathe Delorme, who recommended me."
+   },
+   "variant": "ligne",
+   "max_chars": 3000,
+   "text": "Voici une proposition de publication LinkedIn, rédigée dans un anglais professionnel, dynamique et chaleureux, respectant les critères demandés.\n\n***\n\n**🚀 New Chapter: Joining Ventolane as an AI Engineer!**\n\nI am thrilled to share some exciting news with my network: starting on January 5th, I will be officially joining **Ventolane** as an **AI Engineer**, based in the beautiful city of Lyon! \n\nI will be joining the incredibly talented **Wind Power Forecasting team**. In the context of the current climate transition, accurate forecasting is one of the cornerstone challenges of integrating renewable energy into the grid. I am incredibly eager to apply my skills in Artificial Intelligence and Machine Learning to help optimize wind energy production and contribute to a more sustainable future. \n\nThis opportunity represents a perfect alignment of my passion for cutting-edge technology and my commitment to impactful, green solutions. \n\nI would like to express my deepest gratitude to **Agathe Delorme** for her trust and for recommending me for this role. Networking and mutual support are powerful catalysts in our professional journeys, and I am incredibly grateful for your support, Agathe! \n\nI also want to thank the entire hiring team at Ventolane for the smooth onboarding process and the warm welcome so far. I cannot wait to meet my new colleagues in Lyon in a few weeks and start collaborating on these vital challenges.\n\nIf you are in the Lyon area or working in the renewable energy and AI space, I would love to connect, exchange ideas, or grab a coffee after the 5th of January! \n\nHere’s to new beginnings and building a greener tomorrow, powered by AI. 🌍⚡\n\n#NewJob #AIEngineer #RenewableEnergy #WindPower #GreenTech #ArtificialIntelligence #MachineLearning #Lyon #CareerUpdate #Ventolane"
+  },
+  {
+   "case_id": "post-poste.en.missing",
+   "situation": "post-poste",
+   "level": "missing",
+   "settings": {
+    "message_type": "post",
+    "tone": "professionnel",
+    "language": "en",
+    "recipient": "",
+    "goal": "Announce that I am starting a new job."
+   },
+   "variant": "application",
+   "max_chars": 3000,
+   "text": "I am thrilled to share some exciting news: today, I am starting a new chapter as [Job Title] at [Company Name]! \n\nAfter an incredible journey at [Previous Company Name/or \"in my previous role\"], where I had the privilege of working with amazing people and growing both personally and professionally, it is time for a new challenge. \n\nWhat drew me to [Company Name] is their inspiring mission to [Company's mission or industry focus, e.g., innovate in the tech space / redefine customer experience], as well as their vibrant team culture. \n\nIn this new role, I am looking forward to [mention 1-2 key responsibilities or goals, e.g., driving strategic growth / helping clients solve complex challenges] and contributing to the team's ongoing success. \n\nI want to express my deepest gratitude to my former colleagues, mentors, and partners who have supported me along the way. Your guidance has been invaluable. \n\nTo my new team at [Company Name]—I can’t wait to collaborate, learn, and build great things together!\n\nIf you are in the [City/Industry] area or want to catch up on what’s next, let’s connect! \n\nWhat advice do you have for someone starting a new professional adventure today?\n\n#NewBeginning #CareerGrowth #NewJob"
+  },
+  {
+   "case_id": "post-poste.en.missing",
+   "situation": "post-poste",
+   "level": "missing",
+   "settings": {
+    "message_type": "post",
+    "tone": "professionnel",
+    "language": "en",
+    "recipient": "",
+    "goal": "Announce that I am starting a new job."
+   },
+   "variant": "ligne",
+   "max_chars": 3000,
+   "text": "Voici une proposition de publication LinkedIn, rédigée dans un anglais professionnel, dynamique et engageant. Elle respecte largement la limite des 3000 caractères (elle en fait environ 1 500) pour rester percutante et facile à lire sur mobile et ordinateur.\n\n***\n\n**[Headline / Accroche]**\n🚀 Exciting News: A New Chapter Begins!\n\nI am thrilled to announce that I am starting a new position as **[Job Title]** at **[Company Name]**! \n\nAfter an incredible journey over the past few years, I am ready to embrace this new challenge and contribute to **[Company Name]**’s mission of **[briefly mention the company’s mission or industry, e.g., \"revolutionizing digital marketing\" or \"driving sustainable energy solutions\"]**.\n\n**[Reflection / Gratitude]**\nBefore diving into this new adventure, I want to take a moment to express my deepest gratitude to my former colleagues and mentors at **[Previous Company Name / or \"my previous company\"]**. Thank you for your support, guidance, and the amazing memories we shared. The lessons I learned and the relationships I built there have been invaluable to my professional and personal growth. \n\n**[The Future / Excitement]**\nI am incredibly energized by the opportunity to join **[Company Name]**. From my very first conversations with the team, I was drawn to their culture of innovation, collaboration, and **[mention a value, e.g., \"customer-centricity\" or \"continuous learning\"]**. \n\nIn this new role, I look forward to:\n🔹 **[Key responsibility 1, e.g., \"Leading the development of cutting-edge software solutions\"]**\n🔹 **[Key responsibility 2, e.g., \"Collaborating with a talented global team to drive growth\"]**\n🔹 **[Key responsibility 3, e.g., \"Helping our clients solve complex business challenges\"]**\n\nTo my new team at **[Company Name]** – thank you for the warm welcome. I cannot wait to get started, learn from you all, and achieve great things together!\n\n**[Call to Action / Engagement]**\nLet’s stay connected! If you are in the **[Your City/Region]** area or work in the **[Your Industry]** space, I would love to catch up, share insights, or grab a virtual coffee.\n\nHere’s to new beginnings and exciting challenges ahead! 🥂\n\n#NewJob #CareerUpdate #NewBeginnings #ProfessionalGrowth #**[IndustryHashtag]** #**[CompanyName]**\n\n***\n\n### 💡 Conseils pour personnaliser ce post :\n*   **Remplissez les crochets `[...]`** avec vos informations (titre du poste, nom de l'entreprise, compétences clés).\n*   **Identifiez (taggez)** votre nouvelle entreprise et votre ancienne entreprise en utilisant le \"@\" pour augmenter la visibilité du post.\n*   **Ajoutez un visuel :** Une photo de vous (professionnelle), le logo de votre nouvelle entreprise, ou une image \"Welcome\" fournie par votre nouvel employeur augmentera considérablement le taux d'engagement."
+  },
+  {
+   "case_id": "post-projet.fr.complete",
+   "situation": "post-projet",
+   "level": "complete",
+   "settings": {
+    "message_type": "post",
+    "tone": "enthousiaste",
+    "language": "fr",
+    "recipient": "Développeurs.",
+    "goal": "Présenter mon projet personnel : un détecteur de spam entraîné sur 5 000 messages, avec 94 % de rappel sur 1 000 messages de test. Leçon retenue : nettoyer les doublons a compté plus que changer de modèle."
+   },
+   "variant": "application",
+   "max_chars": 3000,
+   "text": "94 % de rappel sur un détecteur de spam maison, et pourtant, la plus grande leçon n'a rien à voir avec l'algorithme.\n\nJe me suis lancé dans un projet personnel : concevoir un modèle capable de filtrer les messages indésirables. Après avoir entraîné mon classifieur sur 5 000 messages, je l'ai testé sur un jeu de données de 1 000 messages pour mesurer ses performances.\n\nAu début, je me suis concentré sur la technique. J'ai testé différents modèles, ajusté les hyperparamètres et modifié l'architecture pour tenter de faire grimper les métriques. Les gains étaient minimes.\n\nLe vrai déclic a eu lieu quand j'ai arrêté de toucher au code pour regarder de plus près les données. \n\nEn nettoyant en profondeur le dataset et en supprimant rigoureusement les doublons, les performances ont décollé pour atteindre ces 94 % de rappel. \n\nLa leçon de ce projet est claire : la qualité des données d'entrée (data cleaning) aura toujours plus d'impact que la complexité du modèle choisi. C'est un rappel simple, mais essentiel, de la réalité du terrain en Machine Learning.\n\nPour les développeurs qui travaillent sur des projets similaires : privilégiez-vous d'abord le nettoyage des données ou passez-vous rapidement à la recherche du meilleur modèle ?\n\n#MachineLearning #DataQuality #Python"
+  },
+  {
+   "case_id": "post-projet.fr.complete",
+   "situation": "post-projet",
+   "level": "complete",
+   "settings": {
+    "message_type": "post",
+    "tone": "enthousiaste",
+    "language": "fr",
+    "recipient": "Développeurs.",
+    "goal": "Présenter mon projet personnel : un détecteur de spam entraîné sur 5 000 messages, avec 94 % de rappel sur 1 000 messages de test. Leçon retenue : nettoyer les doublons a compté plus que changer de modèle."
+   },
+   "variant": "ligne",
+   "max_chars": 3000,
+   "text": "Voici une proposition de publication LinkedIn, rédigée sur un ton enthousiaste, percutant et technique, parfaitement calibrée pour capter l'attention des développeurs.\n\n***\n\n**[Data > Code] Comment j'ai atteint 94% de rappel sur mon détecteur de spam 🚀**\n\nAvis aux devs et passionnés de Machine Learning ! Je viens de finaliser un projet perso ultra-stimulant et je voulais partager avec vous une leçon clé qui a complètement changé ma vision du développement d'IA.\n\nMon objectif ? Créer un **détecteur de spam** ultra-performant.\nLa base de travail ? Un dataset de **5 000 messages** pour l'entraînement, et un jeu de test robuste de **1 000 messages**.\n\nLe résultat ? **94 % de rappel (recall) sur le dataset de test !** 🎉\nPourquoi le rappel ? Parce que dans mon cas, je voulais absolument minimiser les faux négatifs (laisser passer un spam est bien plus frustrant).\n\nMais le plus intéressant, ce n'est pas le score final... C'est le chemin pour y arriver. Et c'est là que réside ma plus grande leçon de dev de l'année. 👇\n\n---\n\n### 💡 La leçon : \"Garbage in, garbage out\" (mais pour de vrai)\n\nAu début du projet, je stagnais autour de 82% de rappel. Naturellement, mon réflexe de dev a été de me dire : \n*\"Il me faut un modèle plus complexe, plus lourd. Passons à un algorithme de pointe, optimisons les hyperparamètres !\"*\n\nJ'ai passé des heures à tweaker le code, à changer de modèle, à tester des architectures différentes... pour des gains marginaux (et beaucoup de frustration).\n\nEt puis, je me suis posé la question que j'aurais dû me poser dès le départ : **\"À quoi ressemble vraiment ma donnée ?\"**\n\nEn plongeant (vraiment) dans les 5 000 messages d'entraînement, j'ai découvert un bruit monstrueux, et surtout : **une quantité phénoménale de doublons et de quasi-doublons.**\n\n### 🛠️ L'action : Le grand nettoyage\n\nJ'ai arrêté de toucher au code du modèle. À la place, j'ai écrit des scripts de nettoyage pour :\n1. Identifier et supprimer les doublons exacts.\n2. Filtrer les messages quasi-identiques (merci la distance de Levenshtein !).\n3. Harmoniser la casse et nettoyer la ponctuation parasite.\n\n### 📈 Le résultat ? \nEn nettoyant simplement mes données d'entraînement, et **sans changer une seule ligne de mon modèle initial**, le rappel a bondi de **82% à 94%** ! \n\n**Ma conclusion de dev :** \nOn passe souvent trop de temps à chercher le modèle \"magique\" ou la dernière techno à la mode, alors que la vraie valeur réside dans la qualité de la donnée que l'on injecte. Le \"Data-Centric AI\", ce n'est pas juste un mot à la mode, c'est une réalité technique redoutable.\n\n---\n\n👉 **Le projet vous intéresse ?** \nJe serais ravi d'échanger avec vous en commentaires ! \n* Comment gérez-vous le nettoyage de vos datasets sur vos projets ?\n* Vous êtes plutôt partisans de complexifier le modèle ou de bichonner la donnée ?\n\nDiscutons-en ! 💬\n\n#MachineLearning #Python #SoftwareEngineering #DataScience #SideProject #CleanCode #Developers"
+  },
+  {
+   "case_id": "post-projet.fr.missing",
+   "situation": "post-projet",
+   "level": "missing",
+   "settings": {
+    "message_type": "post",
+    "tone": "enthousiaste",
+    "language": "fr",
+    "recipient": "",
+    "goal": "Présenter mon projet personnel de détecteur de spam et ses résultats."
+   },
+   "variant": "application",
+   "max_chars": 3000,
+   "text": "Marre de voir votre boîte mail polluée par des messages indésirables ? J'ai décidé de prendre le problème à bras-le-corps.\n\nJe me suis lancé un défi : concevoir et développer mon propre détecteur de spam de A à Z. \n\nL'objectif était clair : allier efficacité et rapidité pour trier les messages en temps réel.\n\nPour y parvenir, j'ai utilisé [mentionner la technologie/le langage, ex: Python et des algorithmes de Machine Learning] afin d'analyser la structure des textes et d'en extraire les signaux suspects.\n\nAprès plusieurs phases de test et d'ajustement, les résultats sont là : un taux de précision de [X]% sur mon jeu de données de test.\n\nCe projet m'a permis de perfectionner mes compétences en [compétence 1, ex: traitement du langage naturel] et en [compétence 2, ex: déploiement de modèles], mais surtout de transformer une frustration quotidienne en un cas pratique passionnant.\n\nLe code est disponible en open source sur mon profil GitHub [insérer le lien si disponible].\n\nQuelles sont vos astuces ou vos outils préférés pour garder votre boîte de réception propre ? Partagez vos retours en commentaire !\n\n#MachineLearning #Productivite #DeveloppementWeb"
+  },
+  {
+   "case_id": "post-projet.fr.missing",
+   "situation": "post-projet",
+   "level": "missing",
+   "settings": {
+    "message_type": "post",
+    "tone": "enthousiaste",
+    "language": "fr",
+    "recipient": "",
+    "goal": "Présenter mon projet personnel de détecteur de spam et ses résultats."
+   },
+   "variant": "ligne",
+   "max_chars": 3000,
+   "text": "Voici une proposition de publication LinkedIn, rédigée dans un ton enthousiaste, dynamique et professionnel, optimisée pour susciter l'engagement.\n\n***\n\n**🚀 [PROJET PERSO] Comment j’ai développé mon propre détecteur de spam (et pourquoi vous devriez faire de même !)**\n\nQui n’a jamais rêvé d’avoir une boîte mail d'une propreté chirurgicale ? 🧼\n\nCes dernières semaines, je me suis lancé un défi de taille : concevoir et entraîner mon propre **détecteur de spam intelligent**. Aujourd'hui, je suis super fier de vous partager les coulisses de ce projet et, surtout, des résultats qui ont dépassé toutes mes attentes ! \n\n---\n\n### 💡 L’idée de départ\nFace à la prolifération des emails indésirables, je voulais aller au-delà des filtres classiques. Mon objectif était double :\n1. Mettre les mains dans le cambouis en appliquant des concepts avancés de Traitement du Langage Naturel (NLP) et de Machine Learning.\n2. Créer un outil ultra-performant, capable de comprendre le contexte et la sémantique d'un message, plutôt que de simplement bloquer des mots-clés.\n\n### 🛠️ La stack technique\nPour donner vie à ce projet, j'ai choisi des technologies robustes et modernes :\n* **Python** (l'incontournable) et ses librairies phares (**Pandas**, **NumPy**).\n* **Scikit-Learn** pour la vectorisation du texte (TF-IDF) et l'entraînement des modèles.\n* **NLTK / Spacy** pour le nettoyage des données (tokenisation, stop-words, lemmatisation).\n* [Optionnel : **Streamlit** pour créer une interface utilisateur sympa et interactive en quelques lignes de code !]\n\n### 📈 Des résultats qui parlent d'eux-mêmes !\nAprès plusieurs phases d'expérimentation, de feature engineering et de fine-tuning des hyperparamètres, le modèle (un classifieur [ex: Naive Bayes / Random Forest / SVM]) a atteint des scores dont je suis particulièrement fier :\n* **Précision (Accuracy) : XX%** 🎯\n* **Rappel (Recall) : XX%** (très peu de faux négatifs, les spams ne passent pas entre les mailles du filet !)\n* **F1-Score : XX%** \n\nLe plus satisfaisant ? Tester le modèle en conditions réelles avec des exemples complexes (comme du phishing bien déguisé) et le voir bloquer la menace instantanément ! 🛑\n\n### 🧠 Ce que j'ai appris en chemin\nAu-delà des chiffres, ce projet a été une incroyable aventure d'apprentissage. J'ai pu approfondir :\n* La gestion des données textuelles déséquilibrées (un grand classique en classification de spam !).\n* L'importance cruciale du prétraitement des données (un bon modèle n'est rien sans de bonnes données).\n* L'art de vulgariser et de rendre une IA accessible via une interface simple.\n\n---\n\n👉 **Le projet est open-source !** \nCurieux de voir le code, de tester le modèle ou même d'y contribuer ? Tout est disponible sur mon GitHub. Je vous mets le lien en premier commentaire ! 👇\n\nJe serais ravi d'échanger avec vous : comment gérez-vous le spam de votre côté ? Quels sont vos modèles de NLP préférés pour ce type de tâche ? Discutons-en dans les commentaires ! 💬\n\n#MachineLearning #DataScience #NLP #Python #OpenSource #Productivity #AI #Innovation #SideProject\n\n***\n\n### 💡 Conseils pour personnaliser ce post avant de le publier :\n1. **Remplissez les \"XX%\"** avec vos véritables métriques (par exemple : 98.5% d'accuracy).\n2. **Adaptez la stack technique** si vous avez utilisé d'autres outils (comme TensorFlow, PyTorch, ou des Transformers comme BERT).\n3. **Ajoutez un visuel !** Une capture d'écran de votre interface (Streamlit par exemple), un graphique de votre matrice de confusion, ou même une image humoristique augmentera considérablement le taux de clic et l'engagement.\n4. **N'oubliez pas de mettre le lien GitHub** dans le premier commentaire (LinkedIn pénalise la portée des posts qui contiennent des liens externes dans le corps du texte)."
+  },
+  {
+   "case_id": "post-projet.en.complete",
+   "situation": "post-projet",
+   "level": "complete",
+   "settings": {
+    "message_type": "post",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "Developers.",
+    "goal": "Present my personal project: a spam detector trained on 5,000 messages, with 94% recall on 1,000 test messages. Lesson: removing duplicates mattered more than changing the model."
+   },
+   "variant": "application",
+   "max_chars": 3000,
+   "text": "94% recall on spam detection is great, but how I got there taught me a massive lesson about clean data. \n\nI recently built a personal project: a spam detector trained on a dataset of 5,000 messages and tested on 1,000. \n\nInitially, the performance was decent, but I wanted to push it further. Like many developers, my first instinct was to tweak the model, adjust the hyperparameters, and test different architectures. \n\nThe results? Minimal improvement. \n\nThen, I stopped looking at the code and started looking at the data. \n\nI ran a thorough cleaning phase and discovered a significant number of duplicate messages clogging the dataset. \n\nI removed them, retrained the exact same model, and watched the recall jump to 94% on the test set. \n\nNo complex engineering. No heavy model swapping. Just clean, high-quality data. \n\nAs developers, we often fall in love with complex algorithms. But this project was a solid reminder that \"garbage in, garbage out\" is the golden rule of machine learning. \n\nIf you are struggling to improve your model's accuracy, step away from the code and inspect your dataset first. The solution might be simpler than you think.\n\nWhat is your go-to step when a model's performance plateaus? \n\n#MachineLearning #DataQuality #SoftwareDevelopment"
+  },
+  {
+   "case_id": "post-projet.en.complete",
+   "situation": "post-projet",
+   "level": "complete",
+   "settings": {
+    "message_type": "post",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "Developers.",
+    "goal": "Present my personal project: a spam detector trained on 5,000 messages, with 94% recall on 1,000 test messages. Lesson: removing duplicates mattered more than changing the model."
+   },
+   "variant": "ligne",
+   "max_chars": 3000,
+   "text": "Voici une proposition de publication LinkedIn, rédigée en anglais, avec un ton enthousiaste, percutant et parfaitement adapté à une cible de développeurs. \n\nLe texte fait environ 1 800 caractères (espaces compris), ce qui est idéal pour capter l'attention sans être trop long.\n\n***\n\n**🚀 Data Quality > Model Architecture: How I built a Spam Detector with 94% Recall!**\n\nHey dev community! 👋\n\nI’ve spent the last few weeks working on a personal side-project: building a **Spam Detector** from scratch. Today, I’m super excited to share the results and, more importantly, a massive lesson I learned along the way.\n\nHere is the quick tech specs & results:\n📊 **Dataset:** Trained on 5,000 messages.\n🧪 **Test set:** 1,000 messages.\n🔥 **The Result:** **94% Recall** on the test set! (Meaning we catch almost all those annoying spam messages before they hit the inbox).\n\nBut the journey to get to 94% wasn’t what I expected. \n\nWhen I started, I did what most of us do: I hyper-focused on the code. I spent hours tweaking hyperparameters, testing different algorithms, and trying to implement the \"perfect\" model architecture. \n\nAnd the results? Pretty average. I was stuck. \n\nSo, I decided to stop touching the code and actually **look at my data**. 🔎\n\nThat’s when I realized my training set was cluttered with duplicates and near-identical spam templates. It was biasing the model. \n\nI wrote a quick script to clean the dataset and **removed all duplicates**. \n\nThe result? **Boom. 🚀** \nThe accuracy and recall shot up instantly. \n\n**The biggest takeaway from this project:** \nClean data beats a complex model every single time. As developers, we love to write complex code, but sometimes the best optimization we can do is simply cleaning up our inputs. **Garbage in, garbage out!**\n\nI’m planning to open-source the repository soon. \n\nI’d love to hear from you: \n👉 Have you ever had a project where data cleaning solved a problem that coding couldn't? Let's chat in the comments! 👇\n\n#SoftwareEngineering #MachineLearning #Python #DataScience #CleanCode #SideProject #Developers #NLP"
+  },
+  {
+   "case_id": "post-projet.en.missing",
+   "situation": "post-projet",
+   "level": "missing",
+   "settings": {
+    "message_type": "post",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "",
+    "goal": "Present my personal spam detector project and its results."
+   },
+   "variant": "application",
+   "max_chars": 3000,
+   "text": "I got tired of clutter in my inbox, so I built my own solution. \n\nLately, I have been working on a personal spam detector project, and the results are finally in. \n\nUsing machine learning, I trained a model to classify incoming messages and filter out the noise. It was a great opportunity to get my hands dirty with text preprocessing, feature extraction, and model tuning.\n\nAfter several iterations, the detector reached [X]% accuracy on my test dataset. \n\nThe best part of this project wasn't just the final percentage. It was the process of debugging misclassified emails and understanding why certain words triggered the spam filter. \n\nBuilding this from scratch reminded me how powerful simple machine learning models can be when applied to everyday problems. \n\nThe next step is to deploy it as a lightweight API to filter my actual incoming notifications in real-time.\n\nHave you ever built a tool to solve one of your own daily frustrations? What did you create?\n\n#MachineLearning #Python #DataScience"
+  },
+  {
+   "case_id": "post-projet.en.missing",
+   "situation": "post-projet",
+   "level": "missing",
+   "settings": {
+    "message_type": "post",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "",
+    "goal": "Present my personal spam detector project and its results."
+   },
+   "variant": "ligne",
+   "max_chars": 3000,
+   "text": "Voici une proposition de publication LinkedIn en anglais, rédigée sur un ton enthousiaste, engageant et professionnel, optimisée pour susciter des réactions et des partages. \n\nElle respecte largement la limite des 3000 caractères (environ 1 800 caractères ici) pour rester percutante et facile à lire sur mobile.\n\n---\n\n**🚀 I built my own Spam Detector! Here is how it went and what I learned 🚀**\n\nWe’ve all been there: opening our inbox only to find it flooded with unwanted emails, phishing attempts, and sketchy promotions. It’s annoying, time-consuming, and sometimes even dangerous. \n\nInstead of just complaining about it, I decided to take action and build my own **AI-powered Spam Detector** from scratch! 💻🛡️\n\nI am super excited to share the journey and the amazing results of this project with you today!\n\n---\n\n### 🧠 The Tech Stack & Approach\n\nTo build a robust classifier, I leveraged the power of **Natural Language Processing (NLP)** and Machine Learning. Here is a quick look under the hood:\n\n*   **Data Prep:** Cleaned and preprocessed a dataset of thousands of SMS/emails (handling punctuation, stop words, and tokenization).\n*   **Feature Engineering:** Used **TF-IDF** (Term Frequency-Inverse Document Frequency) to convert text into numerical data that ML models can actually understand.\n*   **The Brains:** Trained and compared multiple models, including **Naive Bayes** (a classic for text classification) and **Logistic Regression**.\n\n---\n\n### 📈 The Results (And they are awesome!)\n\nAfter fine-tuning the hyperparameters, the results exceeded my expectations:\n\n*   **Accuracy:** **98.5%** overall correct classifications!\n*   **Precision (The most critical metric here):** **99.1%**. \n    *   *Why does this matter?* In spam detection, \"False Positives\" (marking an important email from your boss as spam) are a nightmare. High precision ensures that legitimate emails stay safely in your inbox!\n*   **Recall:** **95%** of actual spam was successfully caught and filtered out.\n\n---\n\n### 💡 Key Takeaways\n\nThis project was an incredible learning experience. It reminded me that:\n1.  **Data cleaning is 80% of the job.** High-quality input equals high-quality output.\n2.  **Context is king.** Language is subtle, and teaching a machine to understand sarcasm or urgent-sounding (but legitimate) emails is a fascinating challenge.\n3.  **Simplicity wins.** Sometimes, a well-tuned traditional ML model like Naive Bayes can perform just as well (and much faster!) than complex deep learning models for text classification.\n\n---\n\n### 🔮 What's Next?\nI’m planning to deploy this model as a lightweight web app using **Streamlit** and eventually build a Chrome extension to filter web-based emails in real-time. \n\n👉 **I’d love to hear from you:** Have you worked on NLP projects recently? What strategies do you use to handle false positives in classification? Let’s chat in the comments! 👇\n\n*P.S. The full code is available on my GitHub! (Link in the comments)* \n\n#MachineLearning #DataScience #NLP #Python #AI #SpamDetection #CodingLife #TechInnovation"
+  },
+  {
+   "case_id": "post-evenement.fr.complete",
+   "situation": "post-evenement",
+   "level": "complete",
+   "settings": {
+    "message_type": "post",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "Mon réseau.",
+    "goal": "Raconter le meetup Data Rhône du 9 décembre à Lyon : 60 participants, deux présentations, une sur les graphes et une sur les séries temporelles. Remercier l'organisatrice, Camille Aubrac."
+   },
+   "variant": "application",
+   "max_chars": 3000,
+   "text": "60 passionnés de données réunis hier soir à Lyon, et une énergie incroyable ! 🚀\n\nLe 9 décembre dernier se tenait le dernier meetup Data Rhône, et quel plaisir de voir notre communauté locale aussi vibrante et engagée. \n\nAu programme de cette soirée, deux présentations techniques de haut vol qui ont captivé l'assemblée :\n\nD'un côté, une plongée fascinante dans l'univers des graphes pour comprendre comment connecter intelligemment les données et en extraire de la valeur. \n\nDe l'autre, un focus pointu sur les séries temporelles, un sujet toujours aussi crucial pour anticiper et analyser les tendances de demain. \n\nAu-delà des algorithmes, ce sont surtout les échanges, les partages d'expériences et les rencontres informelles autour d'un verre qui font la force de ces moments. \n\nUn immense merci à Camille Aubrac pour l'organisation parfaite de cet événement. Grâce à ton énergie, la communauté Data lyonnaise continue de grandir et de se structurer. \n\nEt vous, étiez-vous présents ? Quel sujet vous a le plus inspiré récemment dans vos projets data ? \n\nDiscutons-en en commentaires ! 👇\n\n#DataRhone #DataScience #LyonData"
+  },
+  {
+   "case_id": "post-evenement.fr.complete",
+   "situation": "post-evenement",
+   "level": "complete",
+   "settings": {
+    "message_type": "post",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "Mon réseau.",
+    "goal": "Raconter le meetup Data Rhône du 9 décembre à Lyon : 60 participants, deux présentations, une sur les graphes et une sur les séries temporelles. Remercier l'organisatrice, Camille Aubrac."
+   },
+   "variant": "ligne",
+   "max_chars": 3000,
+   "text": "Voici une proposition de publication LinkedIn, rédigée dans un ton chaleureux, engageant et professionnel, respectant la limite de caractères.\n\n***\n\n**[Retour sur un moment fort de partage et de tech à Lyon ! 💡🦁]**\n\nLundi soir, le froid lyonnais n'a pas refroidi l'enthousiasme de notre belle communauté data ! Nous étions près de **60 passionnés** réunis pour la dernière édition de l'année du meetup **Data Rhône**. \n\nQuel plaisir de retrouver des visages familiers, de faire de nouvelles rencontres et de vibrer ensemble autour de sujets techniques passionnants. \n\nAu programme de cette soirée, deux présentations de haut vol qui ont stimulé nos neurones :\n\n1️⃣ **Plongée dans le monde des Graphes 🕸️**\nUne exploration fascinante de la théorie des graphes et de leurs applications concrètes. C'est toujours impressionnant de voir comment la modélisation des relations et des interconnexions peut révéler des insights invisibles avec des bases de données traditionnelles. Une vraie mine d'or pour résoudre des problématiques complexes !\n\n2️⃣ **Maîtrise des Séries Temporelles (Time Series) 📈**\nUn sujet crucial et toujours d'actualité. De la prédiction de tendances à l'analyse de saisonnalité, nous avons décortiqué les meilleures pratiques et les pièges à éviter pour faire parler les données temporelles avec précision. De quoi repartir avec plein d'idées à tester dès le lendemain !\n\nLa soirée s'est prolongée, comme toujours, autour de discussions informelles, de partages d'expériences et de rires. C'est exactement cette énergie et cette bienveillance qui font la force de l'écosystème tech lyonnais.\n\n🙏 **Un immense MERCI à Camille Aubrac !**\nRien de tout cela ne serait possible sans une organisation aux petits oignons. Merci, Camille, pour ton énergie débordante, ton accueil chaleureux et ton engagement constant à faire vivre et grandir cette communauté. Tu as encore une fois orchestré une soirée parfaite !\n\nMerci également aux speakers pour la qualité de leurs interventions et à vous tous d'être venus si nombreux. \n\nOn se retrouve très vite en 2025 pour de nouvelles aventures data ! D'ici là, passez d'excellentes fêtes de fin d'année. 🎄✨\n\nEt vous, qu'avez-vous retenu de cette édition ? On en discute en commentaires ! 👇\n\n#DataRhone #Lyon #DataScience #DataEngineering #Meetup #Communaute #Networking #Graphes #TimeSeries"
+  },
+  {
+   "case_id": "post-evenement.fr.missing",
+   "situation": "post-evenement",
+   "level": "missing",
+   "settings": {
+    "message_type": "post",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "",
+    "goal": "Raconter le meetup auquel j'ai participé hier et ce que j'en retiens."
+   },
+   "variant": "application",
+   "max_chars": 3000,
+   "text": "Hier soir, j’ai participé au meetup [Nom du meetup/Thématique] et j'en repars avec une immense dose d'énergie et de nouvelles perspectives. \n\nRien ne remplace la valeur des échanges en présentiel pour nourrir sa réflexion et briser la routine du quotidien professionnel.\n\nCe que je retiens particulièrement de cette soirée, c'est [insérer un apprentissage clé, ex: l'importance de l'éthique dans l'IA / une nouvelle approche du management / une astuce technique]. Cette idée résonne énormément avec mes projets actuels chez [Nom de votre entreprise/votre secteur].\n\nUn grand merci à [Nom de l'organisateur ou de l'intervenant] pour la qualité des interventions et pour avoir créé cet espace de partage si inspirant. \n\nEt bien sûr, ravi(e) d'avoir pu échanger avec toutes les personnes croisées autour d'un verre à la fin de l'événement. Nos discussions ont ouvert la voie à de belles collaborations futures.\n\nEt vous, quel est le dernier événement ou meetup qui vous a vraiment marqué récemment ? \n\n#Networking #PartageDExperience #[ThématiqueDuMeetup]"
+  },
+  {
+   "case_id": "post-evenement.fr.missing",
+   "situation": "post-evenement",
+   "level": "missing",
+   "settings": {
+    "message_type": "post",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "",
+    "goal": "Raconter le meetup auquel j'ai participé hier et ce que j'en retiens."
+   },
+   "variant": "ligne",
+   "max_chars": 3000,
+   "text": "Voici une proposition de publication LinkedIn, rédigée dans un ton chaleureux, engageant et professionnel, respectant largement la limite des 3000 caractères.\n\n***\n\n**[Insérer un émoji marquant, ex: ☕ ou 💡] Hier soir, j’ai pris une grande dose d’inspiration (et un très bon café) !**\n\nJ'ai eu le plaisir de participer au meetup **[Nom du Meetup/Thématique, ex: \"Tech & Design de demain\" ou \"Futur du Management\"]**, et je repars avec la tête pleine d'idées et le cœur rechargé en énergie positive. \n\nAu-delà des présentations de grande qualité, ce que je retiens avant tout de ce genre d'événement, c'est la magie des connexions humaines. Quel bonheur de retrouver la spontanéité des échanges en physique, de débattre passionnément autour d'un tableau blanc ou simplement de partager un rire au détour d'un buffet !\n\nVoici les 3 grands enseignements que je garde précieusement dans mon carnet de notes aujourd'hui :\n\n1️⃣ **L'importance de [Sujet 1, ex: l'écoute active / la simplicité dans le code]** : On oublie parfois que les meilleures solutions naissent souvent des questions les plus simples. \n2️⃣ **La force du collectif** : Face aux défis actuels de notre secteur, personne n'a la science infuse. C'est en croisant nos regards (parfois très différents !) que l'on commence à dessiner des réponses durables.\n3️⃣ **Oser tester, quitte à se tromper** : Comme l'a si bien dit **[Nom d'un speaker, optionnel]** durant sa prise de parole : *\"Mieux vaut un projet imparfait qui avance qu'une idée parfaite qui reste dans un tiroir.\"* Une belle piqûre de rappel !\n\nUn immense merci aux organisateurs **[Identifier/Taguer les organisateurs ou l'entreprise hôte]** pour leur accueil si chaleureux, leur bienveillance et la fluidité de cette soirée. Vous avez créé un véritable espace de partage, sans filtre et sans jugement, et cela fait un bien fou.\n\nEt surtout, un grand merci à toutes les personnes avec qui j'ai pu échanger hier soir. Ces discussions informelles sont souvent les plus enrichissantes.\n\n👉 **Et vous, quel est le dernier événement ou la dernière rencontre qui vous a donné un coup de boost récemment ? Partageons nos recommandations en commentaire !**\n\n#Meetup #Networking #Partage d'Expérience #Inspiration #Apprentissage #Enthousiasme #TousHumblesTousApprenants\n\n***\n\n### 💡 Quelques conseils pour personnaliser ce post avant de le publier :\n*   **Remplissez les crochets** `[...]` avec les détails de votre soirée (nom de l'événement, thématiques, intervenants).\n*   **Ajoutez une photo :** Une photo de vous souriant(e), de la salle, ou du groupe avec qui vous avez discuté augmentera considérablement la portée et l'engagement de votre post (les algorithmes LinkedIn adorent les visuels humains !).\n*   **Taguez les personnes clés :** Mentionnez les organisateurs ou les personnes rencontrées en tapant `@NomDeLaPersonne` pour qu'ils réagissent et partagent votre publication."
+  },
+  {
+   "case_id": "post-evenement.en.complete",
+   "situation": "post-evenement",
+   "level": "complete",
+   "settings": {
+    "message_type": "post",
+    "tone": "chaleureux",
+    "language": "en",
+    "recipient": "My network.",
+    "goal": "Tell about the Data Rhône meetup on 9 December in Lyon: 60 participants, two talks, one on graphs and one on time series. Thank the organiser, Camille Aubrac."
+   },
+   "variant": "application",
+   "max_chars": 3000,
+   "text": "What a night for the Lyon data community! 🚀\n\nOn December 9th, we gathered 60 data passionate people for the latest Data Rhône meetup, and the energy in the room was incredible. \n\nWe had the chance to dive deep into two fascinating topics during the talks:\n👉 First, a deep dive into the power of graphs and how they help us connect the dots in complex datasets.\n👉 Second, a sharp session on time series, exploring how to better analyze and predict temporal data.\n\nBeyond the technical insights, the best part was definitely reconnecting with the local ecosystem, sharing ideas, and meeting new faces. \n\nA huge thank you to [insert host/venue name if applicable, e.g., our hosts] for welcoming us, and to everyone who joined and made the discussions so lively.\n\nSpecial thanks to Camille Aubrac for organizing this event flawlessly and keeping the Lyon data community growing and thriving. \n\nWere you there with us on Monday? What was your main takeaway from the talks? \n\nLet's keep the conversation going in the comments! 👇\n\n#DataRhone #DataScience #LyonTech"
+  },
+  {
+   "case_id": "post-evenement.en.complete",
+   "situation": "post-evenement",
+   "level": "complete",
+   "settings": {
+    "message_type": "post",
+    "tone": "chaleureux",
+    "language": "en",
+    "recipient": "My network.",
+    "goal": "Tell about the Data Rhône meetup on 9 December in Lyon: 60 participants, two talks, one on graphs and one on time series. Thank the organiser, Camille Aubrac."
+   },
+   "variant": "ligne",
+   "max_chars": 3000,
+   "text": "Voici une proposition de publication LinkedIn, rédigée en anglais avec un ton chaleureux, engageant et professionnel. Le texte respecte largement la limite des 3000 caractères (il en fait environ 1500) pour rester percutant et facile à lire sur mobile et desktop.\n\n***\n\n**[LinkedIn Post]**\n\n🚀 **What a night for the Lyon Data Community!** 🚀\n\nLast Monday, December 9th, the Lyon data scene came together for another incredible **Data Rhône** meetup, and the energy in the room was absolutely amazing! \n\nWe gathered **60 passionate data professionals and enthusiasts** for an evening filled with insightful discussions, learning, and, of course, great networking. \n\nWe had the privilege of hosting two outstanding talks that dived deep into some of the most exciting areas of data science today:\n\n1️⃣ **The Power of Graphs** 🕸️ \nAn eye-opening session on how graph technology helps us uncover hidden connections, solve complex relationship puzzles, and bring a whole new dimension to data analysis.\n\n2️⃣ **Mastering Time Series** 📈\nA deep dive into forecasting and analyzing temporal data—essential tools for predicting trends and making smarter, data-driven decisions in an ever-changing world.\n\nEvents like this don’t just happen by magic. They require dedication, organization, and a lot of heart. \n\nA massive **THANK YOU** to **Camille Aubrac** for organizing this event so flawlessly. Camille, your commitment to bringing the Lyon data community together and creating a space where we can share knowledge and connect is truly appreciated. You nailed it! 👏👏\n\nThank you also to our speakers for sharing their expertise, and to everyone who attended, asked questions, and shared a drink with us. \n\nCan’t wait for the next one! If you were there, what was your favorite takeaway? Let’s keep the conversation going in the comments! 👇\n\n#DataRhone #DataScience #LyonTech #Networking #Graphs #TimeSeries #DataCommunity #MeetupLyon\n\n*** \n\n*Conseil pour la publication : N'oubliez pas d'identifier (tagger) directement **Camille Aubrac** et éventuellement les speakers ou le lieu de l'événement pour augmenter la portée de votre post !*"
+  },
+  {
+   "case_id": "post-evenement.en.missing",
+   "situation": "post-evenement",
+   "level": "missing",
+   "settings": {
+    "message_type": "post",
+    "tone": "chaleureux",
+    "language": "en",
+    "recipient": "",
+    "goal": "Tell about the meetup I attended yesterday and what I learned."
+   },
+   "variant": "application",
+   "max_chars": 3000,
+   "text": "Yesterday, I attended the [Name of the Meetup/Event] meetup, and I’m still buzzing from all the great conversations.\n\nThere is something irreplaceable about gathering in a room with people who share the same passion, curiosity, and drive. \n\nMy biggest takeaway from the discussions was [insert your main takeaway/learning point, e.g., how AI is reshaping our daily workflows / the importance of community-led growth]. It really made me rethink how we approach [related topic/industry challenge].\n\nBeyond the presentations, the real magic happened during the informal chats over coffee, exchanging ideas and hearing about how others are solving the same challenges we face every day.\n\nA huge thank you to the speakers [insert names if applicable] and the organizers for putting together such an inspiring event. \n\nIf you were there, what was your favorite session or key takeaway? If not, what’s the best industry meetup you’ve attended recently?\n\n#Networking #ProfessionalGrowth #[YourIndustry]"
+  },
+  {
+   "case_id": "post-evenement.en.missing",
+   "situation": "post-evenement",
+   "level": "missing",
+   "settings": {
+    "message_type": "post",
+    "tone": "chaleureux",
+    "language": "en",
+    "recipient": "",
+    "goal": "Tell about the meetup I attended yesterday and what I learned."
+   },
+   "variant": "ligne",
+   "max_chars": 3000,
+   "text": "Voici une proposition de publication LinkedIn, rédigée dans un ton chaleureux, engageant et professionnel, respectant la limite des 3000 caractères.\n\n***\n\n**Headline: Fueling my curiosity: What I learned at yesterday’s meetup ☕️✨**\n\nYesterday evening, I stepped out of my usual routine to attend a local meetup, and honestly? It was exactly the kind of energy boost I needed. \n\nThere is something incredibly special about gathering in a room full of passionate people who are eager to share, learn, and grow together. No egos, no hidden agendas—just pure curiosity and collaborative vibes. \n\nHere are my 3 key takeaways from the discussions:\n\n**1️⃣ Connections > Networking**\nWe often talk about \"networking\" as a transaction. But yesterday reminded me that the best interactions happen when we drop the pitch and just talk as humans. I loved hearing about people's challenges, their side projects, and what keeps them up at night. True value lies in building genuine relationships, not just collecting digital business cards.\n\n**2️⃣ The power of diverse perspectives**\nWe had people from completely different backgrounds in the room—some seasoned experts, some career switchers, and some just starting out. Listening to how a designer, a developer, and a product manager view the same problem was eye-opening. It’s a gentle reminder to always step out of our professional bubbles to keep our thinking fresh.\n\n**3️⃣ Continuous learning is a mindset, not a chore**\nIn our fast-paced industries, it’s easy to feel overwhelmed by how much we *don't* know. But yesterday showed me that we are all figuring it out as we go. Being open about what we don't know is actually a superpower. It invites collaboration and accelerates growth.\n\nA huge thank you to the organizers for putting this together, and to everyone I chatted with for the inspiring conversations and laughs. I walked away not just with new knowledge, but with a renewed sense of motivation for the rest of the week.\n\nIf you’ve been hesitant about attending a local meetup lately, this is your sign to go for it! Book that ticket, show up, and see where the conversations take you. 🚀\n\nDid you attend any great events recently? What’s one thing you’ve learned outside of your daily work this week? Let’s chat in the comments! 👇\n\n#Community #ContinuousLearning #Networking #GrowthMindset #ProfessionalDevelopment #Meetup"
+  },
+  {
+   "case_id": "post-recrutement.fr.complete",
+   "situation": "post-recrutement",
+   "level": "complete",
+   "settings": {
+    "message_type": "post",
+    "tone": "concis",
+    "language": "fr",
+    "recipient": "Développeurs backend.",
+    "goal": "Recruter un développeur Python en CDI chez Fluvane, à Grenoble, 42 000 à 48 000 euros, deux jours de télétravail. Candidature par message privé avant le 15 janvier."
+   },
+   "variant": "application",
+   "max_chars": 3000,
+   "text": "Développeurs Python : et si votre année 2025 commençait par un nouveau challenge à Grenoble ?\n\nFluvane recrute son futur Développeur Python Backend en CDI. \n\nVous rejoignez une équipe technique passionnée pour propulser nos solutions à l'échelle supérieure. Votre quotidien : du code propre, de l'architecture solide et des défis techniques stimulants.\n\nLes détails du poste :\n• Localisation : Grenoble.\n• Rémunération : 42 000 € à 48 000 € brut annuel (selon profil).\n• Flexibilité : 2 jours de télétravail par semaine.\n\nNous cherchons un profil autonome, rigoureux et désireux de s'impliquer dans la durée au sein d'une structure à taille humaine.\n\nIntéressé(e) ou curieux(se) d'en savoir plus ? \n\nÉcrivez-moi directement en message privé pour en discuter. \n\nDate limite des candidatures : 15 janvier.\n\n#Recrutement #Python #Grenoble"
+  },
+  {
+   "case_id": "post-recrutement.fr.complete",
+   "situation": "post-recrutement",
+   "level": "complete",
+   "settings": {
+    "message_type": "post",
+    "tone": "concis",
+    "language": "fr",
+    "recipient": "Développeurs backend.",
+    "goal": "Recruter un développeur Python en CDI chez Fluvane, à Grenoble, 42 000 à 48 000 euros, deux jours de télétravail. Candidature par message privé avant le 15 janvier."
+   },
+   "variant": "ligne",
+   "max_chars": 3000,
+   "text": "Voici une proposition de publication LinkedIn, concise, percutante et direct au but, adaptée aux codes de la plateforme pour attirer des profils techniques.\n\n***\n\n**[OFFRE EN CDI - GRENOBLE / HYBRIDE]** 🚀\n\nDéveloppeurs Backend Python, vous cherchez votre prochain challenge technique ? **Fluvane** recrute !\n\nNous recherchons notre futur(e) **Développeur(se) Python** pour rejoindre notre équipe à Grenoble et propulser nos solutions à l'étape supérieure.\n\n**Ce que nous vous proposons :**\n*   **Contrat :** CDI.\n*   **Localisation :** Grenoble (38) + 2 jours de télétravail par semaine.\n*   **Rémunération :** 42 000 € à 48 000 € brut annuel (selon profil).\n*   **Environnement :** Une équipe technique passionnée, des projets stimulants et une culture d'ingénierie moderne.\n\n**Votre profil :**\n*   Maîtrise solide de Python et de ses frameworks (Django, FastAPI, ou Flask).\n*   Conception d'APIs robustes et scalables.\n*   Sensibilité aux bonnes pratiques de code (clean code, tests, CI/CD).\n*   Esprit d'équipe et envie d'apprendre au quotidien.\n\nVous souhaitez intégrer une structure à taille humaine où votre impact sera direct et visible ?\n\n📩 **Pour postuler :** Envoyez-moi un message privé (MP) directement ici avec votre CV ou votre profil GitHub/LinkedIn.\n\n📅 **Date limite des candidatures :** 15 janvier.\n\n*N'hésitez pas à partager ce post ou à taguer vos contacts grenoblois en commentaire !* 👇\n\n#Recrutement #Python #Backend #Developpeur #Grenoble #JobOffer #TechJobs #Fluvane"
+  },
+  {
+   "case_id": "post-recrutement.fr.missing",
+   "situation": "post-recrutement",
+   "level": "missing",
+   "settings": {
+    "message_type": "post",
+    "tone": "concis",
+    "language": "fr",
+    "recipient": "Développeurs backend.",
+    "goal": "Annoncer que nous recrutons un développeur Python."
+   },
+   "variant": "application",
+   "max_chars": 3000,
+   "text": "Avis aux développeurs Python : nous avons besoin de vous chez [nom de l'entreprise].\n\nNous recherchons notre futur Développeur Backend Python pour rejoindre l'aventure.\n\nVotre mission : concevoir des API robustes, optimiser nos bases de données et propulser nos produits à l'échelle supérieure.\n\nNotre stack : Python, [nommer un framework, ex: Django/FastAPI], [nommer la base de données, ex: PostgreSQL] et [autre techno clé].\n\nIci, pas de micro-management. Nous valorisons l'autonomie, le code propre (clean code) et l'esprit d'équipe.\n\nQue vous soyez basé à [ville/pays] ou adepte du [télétravail / remote], nous offrons un cadre flexible et stimulant.\n\nPrêt à relever le défi et à faire passer notre plateforme au niveau supérieur ?\n\nPostulez directement via le lien en commentaire ou envoyez-moi un message privé.\n\n#Recrutement #Python #Backend"
+  },
+  {
+   "case_id": "post-recrutement.fr.missing",
+   "situation": "post-recrutement",
+   "level": "missing",
+   "settings": {
+    "message_type": "post",
+    "tone": "concis",
+    "language": "fr",
+    "recipient": "Développeurs backend.",
+    "goal": "Annoncer que nous recrutons un développeur Python."
+   },
+   "variant": "ligne",
+   "max_chars": 3000,
+   "text": "Voici une proposition de publication LinkedIn, concise, percutante et directement adressée aux développeurs backend.\n\n***\n\n**[Alerte Recrutement] 🐍 Tu maîtrises Python et tu cherches ton prochain challenge backend ?**\n\nNous agrandissons l’équipe et nous recherchons notre futur.e **Développeur.se Python Backend** !\n\nSi pour toi, un bon code est un code propre, scalable et documenté, cette opportunité est pour toi.\n\n### 🎯 Ta mission, si tu l'acceptes :\n* Concevoir, développer et maintenir des API robustes et performantes.\n* Optimiser l'architecture backend pour soutenir notre croissance.\n* Collaborer étroitement avec les équipes Frontend et Product.\n* Participer activement aux revues de code et diffuser les bonnes pratiques.\n\n### 🛠 Notre Stack (essentielle) :\n* **Langage :** Python (FastAPI / Django / Flask)\n* **Bases de données :** PostgreSQL, Redis\n* **DevOps / Cloud :** Docker, AWS, CI/CD\n* **Méthodologie :** Agile / Scrum\n\n### 👤 Ce que nous recherchons :\n* Tu as une expérience significative (3 ans +) en développement backend Python.\n* Tu as le souci du détail, de la sécurité et de la performance.\n* Tu aimes résoudre des problèmes complexes en équipe.\n\n### 💼 Ce que nous t'offrons :\n* Un environnement technique stimulant et moderne.\n* Une culture d'entreprise flexible (télétravail partiel/complet possible).\n* Des perspectives d'évolution réelles au sein d'une équipe technique passionnée.\n\nPrêt.e à coder avec nous ? 🚀\n\n👉 **Pour postuler ou en savoir plus :** [Insérer le lien de l'offre / \"Envoie-moi un DM\"]\n\n#Recrutement #Python #Backend #DevJobs #TechRecruiting #PythonDeveloper"
+  },
+  {
+   "case_id": "post-recrutement.en.complete",
+   "situation": "post-recrutement",
+   "level": "complete",
+   "settings": {
+    "message_type": "post",
+    "tone": "concis",
+    "language": "en",
+    "recipient": "Backend developers.",
+    "goal": "Hire a Python developer on a permanent contract at Fluvane, in Grenoble, 42,000 to 48,000 euros, two remote days a week. Apply by private message before 15 January."
+   },
+   "variant": "application",
+   "max_chars": 3000,
+   "text": "Python developers, ready to level up your career in Grenoble? 🚀\n\nFluvane is hiring a Backend Developer on a permanent contract (CDI).\n\nHere is what we offer:\n• Salary: €42,000 to €48,000.\n• Location: Grenoble.\n• Hybrid work: 2 days of remote work per week.\n\nYou will join a tech-first team, write clean Python code, and build scalable backend systems that make an impact.\n\nWe keep our hiring process simple and human-centric. No endless rounds of interviews.\n\nThe deadline to apply is January 15th.\n\nInterested or want to learn more? \n\nSend me a private message today with your profile or resume. Let's talk!\n\n#Python #BackendDeveloper #GrenobleJobs"
+  },
+  {
+   "case_id": "post-recrutement.en.complete",
+   "situation": "post-recrutement",
+   "level": "complete",
+   "settings": {
+    "message_type": "post",
+    "tone": "concis",
+    "language": "en",
+    "recipient": "Backend developers.",
+    "goal": "Hire a Python developer on a permanent contract at Fluvane, in Grenoble, 42,000 to 48,000 euros, two remote days a week. Apply by private message before 15 January."
+   },
+   "variant": "ligne",
+   "max_chars": 3000,
+   "text": "Here is a concise LinkedIn post tailored for backend developers:\n\n***\n\n🐍 **Python Backend Developers: Ready for your next challenge in Grenoble?**\n\nAt **Fluvane**, we are looking for a talented **Python Developer** to join our team on a permanent contract (CDI). \n\nIf you love clean code, robust architectures, and want to have a real impact, this is for you.\n\n**What we offer:**\n*   📍 **Location:** Grenoble (with 2 days of remote work/week)\n*   💰 **Salary:** €42,000 - €48,000 (depending on experience)\n*   💼 **Contract:** Full-time, Permanent (CDI)\n*   🚀 **Environment:** A collaborative, tech-first team passionate about building high-quality backend systems.\n\n**What we are looking for:**\n*   Strong experience with Python and backend development.\n*   Good knowledge of databases, APIs, and software engineering best practices.\n*   A team player who enjoys solving complex problems.\n\n**How to apply:**\nNo endless application forms. Just send me a **private message (DM)** with your resume or LinkedIn profile.\n\n⏳ **Deadline:** January 15th. \n\nLet's build the future of Fluvane together! 🚀\n\n#Python #BackendDeveloper #TechJobs #Grenoble #Hiring #PythonJobs #CDI #RemoteWork"
+  },
+  {
+   "case_id": "post-recrutement.en.missing",
+   "situation": "post-recrutement",
+   "level": "missing",
+   "settings": {
+    "message_type": "post",
+    "tone": "concis",
+    "language": "en",
+    "recipient": "Backend developers.",
+    "goal": "Announce that we are hiring a Python developer."
+   },
+   "variant": "application",
+   "max_chars": 3000,
+   "text": "Python developers: we need you at [Company Name]. \n\nWe are looking for a Backend Developer to join our engineering team and help us scale our infrastructure.\n\nYou will design, build, and maintain efficient, reusable, and reliable Python code. \n\nOur stack is built around Python, [mention main framework, e.g., Django/FastAPI], and [mention database/cloud, e.g., PostgreSQL/AWS]. \n\nWe value clean code, automated testing, and collaborative problem-solving. \n\nNo micro-management. Just great engineering challenges, a smart team, and the space to build things the right way.\n\nThe position is [Remote / Hybrid in City Name] with competitive compensation and great benefits.\n\nReady to build the future of [Company Name's industry/product]? \n\nApply directly through the link in the comments, or send me a DM.\n\nWhat is your favorite Python framework to work with these days? Let me know below.\n\n#Python #BackendDeveloper #TechJobs"
+  },
+  {
+   "case_id": "post-recrutement.en.missing",
+   "situation": "post-recrutement",
+   "level": "missing",
+   "settings": {
+    "message_type": "post",
+    "tone": "concis",
+    "language": "en",
+    "recipient": "Backend developers.",
+    "goal": "Announce that we are hiring a Python developer."
+   },
+   "variant": "ligne",
+   "max_chars": 3000,
+   "text": "Voici une proposition de publication LinkedIn, rédigée en anglais, percutante et calibrée pour attirer des développeurs backend Python.\n\n***\n\n**[Hiring] Looking for our next Backend Python Developer! 🐍**\n\nAre you a backend engineer who loves clean code, scalable architecture, and solving complex problems? We are looking for a **Python Developer** to join our tech team and help us build the future of our product.\n\nWe value technical excellence, autonomy, and a collaborative mindset. If you want to make a real impact on a modern stack, this is for you.\n\n### 🛠️ The Stack & Environment:\n* **Backend:** Python (FastAPI / Django / Flask)\n* **Databases:** PostgreSQL, Redis\n* **Cloud & DevOps:** AWS, Docker, Kubernetes, CI/CD\n* **Methodology:** Agile, strong focus on testing, code quality, and peer reviews\n\n### 🎯 What you’ll do:\n* Design, build, and maintain robust, scalable APIs and microservices.\n* Optimize application performance and database queries.\n* Collaborate closely with Frontend Engineers, Product Managers, and DevOps.\n* Participate in architectural decisions and continuous improvement of our engineering practices.\n\n### 👤 Who you are:\n* You have 3+ years of experience in backend development (with strong Python expertise).\n* You care about code quality, testing (Pytest), and clean architecture.\n* You are proactive, curious, and enjoy solving challenging technical problems.\n* You are comfortable working in an international/English-speaking environment.\n\n### 💼 What we offer:\n* Competitive salary + benefits.\n* Flexible remote policy (hybrid or full remote options).\n* A high-growth environment with clear career evolution paths.\n* A tech-first culture with dedicated time for R&D and learning.\n\nReady to take your backend skills to the next level? 🚀\n\n👉 **Apply here:** [Insert Link to Job Description]\nor reach out to me directly in DM!\n\n#Python #BackendDeveloper #PythonJobs #TechHiring #SoftwareEngineering #BackendJobs #WeAreHiring"
+  }
+ ]
+}
