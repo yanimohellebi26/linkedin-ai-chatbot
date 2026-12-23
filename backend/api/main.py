@@ -10,10 +10,11 @@ from pathlib import Path
 from typing import Annotated
 
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+from .limits import CallLimiter, LimitReached
 from .llm import ChatModel, LLMConfig, LLMError, LLMNotConfigured, OpenAIChat
 from .prompts import (
     ChatMessage,
@@ -29,7 +30,7 @@ load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 app = FastAPI(
     title="LinkedIn AI Chatbot",
     description="Assistant de rédaction de messages et publications LinkedIn.",
-    version="0.2.0",
+    version="0.3.0",
 )
 
 app.add_middleware(
@@ -69,6 +70,20 @@ def get_llm() -> ChatModel:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
+limiter = CallLimiter.from_env()
+
+
+def get_limiter() -> CallLimiter:
+    return limiter
+
+
+def visitor(request: Request) -> str:
+    """Adresse du visiteur. `X-Real-IP` n'est lu que chez Vercel, qui l'écrit."""
+    if os.getenv("VERCEL") and (ip := request.headers.get("x-real-ip")):
+        return ip
+    return request.client.host if request.client else "inconnu"
+
+
 @app.get("/")
 async def root():
     return {"message": "Bienvenue sur le chatbot LinkedIn IA !"}
@@ -96,7 +111,12 @@ async def preview_prompt(request: PromptRequest):
 
 
 @app.post("/api/chat", response_model=ChatResponse)
-def chat(request: ChatRequest, llm: Annotated[ChatModel, Depends(get_llm)]):
+def chat(
+    request: ChatRequest,
+    llm: Annotated[ChatModel, Depends(get_llm)],
+    calls: Annotated[CallLimiter, Depends(get_limiter)],
+    who: Annotated[str, Depends(visitor)],
+):
     if request.messages[-1].role != "user":
         raise HTTPException(
             status_code=422, detail="Le dernier message doit venir de l'utilisateur."
@@ -106,6 +126,14 @@ def chat(request: ChatRequest, llm: Annotated[ChatModel, Depends(get_llm)]):
             status_code=422,
             detail="Collez le message reçu : il est nécessaire pour y répondre.",
         )
+    try:
+        calls.hit(who)
+    except LimitReached as exc:
+        raise HTTPException(
+            status_code=429,
+            detail=str(exc),
+            headers={"Retry-After": str(exc.retry_after)},
+        ) from exc
     try:
         reply = llm.complete(build_messages(request.settings, request.messages))
     except LLMError as exc:

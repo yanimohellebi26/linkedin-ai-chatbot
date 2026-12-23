@@ -1,126 +1,103 @@
-import { useEffect, useState } from 'react'
-import { Alert, Badge, Col, Container, Navbar, Row, Spinner } from 'react-bootstrap'
-import { getHealth, getOptions, sendChat } from './api.js'
-import ChatPanel from './components/ChatPanel.jsx'
-import SettingsPanel from './components/SettingsPanel.jsx'
-import './App.css'
+import { useEffect, useRef, useState } from 'react'
+import { getHealth, sendChat } from './api.js'
+import Brief from './components/Brief.jsx'
+import Evidence from './components/Evidence.jsx'
+import Sheet from './components/Sheet.jsx'
+import recording from './demo/recordings.json'
+import { fill } from './text.js'
 
-const DEFAULT_SETTINGS = {
-  message_type: 'invitation',
-  account: 'gratuit',
-  tone: 'professionnel',
-  language: 'fr',
-  recipient: '',
-  goal: '',
-  received_message: '',
-}
+const FIRST_REQUEST = 'Rédige une première version.'
+const { scenarios, options } = recording
 
-function App() {
-  const [options, setOptions] = useState(null)
-  const [health, setHealth] = useState(null)
-  const [loadError, setLoadError] = useState(null)
-  const [settings, setSettings] = useState(DEFAULT_SETTINGS)
-  const [messages, setMessages] = useState([])
-  const [pending, setPending] = useState(false)
-  const [chatError, setChatError] = useState(null)
+const recorded = (scenario) =>
+  scenario.turns.map(({ request, reply, max_chars: max }) => ({
+    request,
+    text: reply,
+    max,
+    live: false,
+  }))
+
+export default function App() {
+  const [scenario, setScenario] = useState(scenarios[0])
+  const [settings, setSettings] = useState(scenarios[0].settings)
+  const [versions, setVersions] = useState(() => recorded(scenarios[0]))
+  const [current, setCurrent] = useState(versions.length - 1)
+  const [pending, setPending] = useState(null)
+  const [error, setError] = useState(null)
+  const [live, setLive] = useState(null)
+  const sheet = useRef(null)
 
   useEffect(() => {
-    Promise.all([getOptions(), getHealth()])
-      .then(([opts, h]) => {
-        setOptions(opts)
-        setHealth(h)
-      })
-      .catch((err) => setLoadError(err.message))
+    getHealth()
+      .then((health) => setLive(health.llm_configured))
+      .catch(() => setLive(false))
   }, [])
 
-  // Renvoie true si le brouillon est arrivé. En cas d'échec, la demande est
-  // retirée du fil (ChatPanel la remet dans la zone de saisie).
-  const send = async (content) => {
-    const history = [...messages, { role: 'user', content }]
-    setMessages(history)
-    setPending(true)
-    setChatError(null)
+  const isExample = scenario && settings === scenario.settings
+
+  const openScenario = (next) => {
+    const list = next ? recorded(next) : []
+    setScenario(next)
+    setSettings(next ? next.settings : { ...settings, recipient: '', goal: '', received_message: '' })
+    setVersions(list)
+    setCurrent(list.length - 1)
+    setError(null)
+  }
+
+  // Écrit une version à partir de `base` (les versions jusqu'à celle affichée).
+  const write = async (request, base) => {
+    setPending(request)
+    setError(null)
+    if (window.innerWidth < 960) sheet.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    const history = base.flatMap((v) => [
+      { role: 'user', content: v.request },
+      { role: 'assistant', content: v.text },
+    ])
     try {
-      const data = await sendChat(settings, history)
-      setMessages([
-        ...history,
-        {
-          role: 'assistant',
-          content: data.reply,
-          meta: {
-            chars: data.chars,
-            max_chars: data.max_chars,
-            within_limit: data.within_limit,
-            model: data.model,
-          },
-        },
-      ])
+      const data = await sendChat(settings, [...history, { role: 'user', content: request }])
+      setVersions([...base, { request, text: data.reply, max: data.max_chars, live: true }])
+      setCurrent(base.length)
       return true
     } catch (err) {
-      setMessages(messages)
-      setChatError(err.message)
+      setError(err.message)
       return false
     } finally {
-      setPending(false)
+      setPending(null)
     }
   }
 
-  const reset = () => {
-    setMessages([])
-    setChatError(null)
-  }
-
-  const missingReceivedMessage =
-    settings.message_type === 'reponse' && !settings.received_message.trim()
-
   return (
     <>
-      <Navbar expand={false} bg="white" className="border-bottom shadow-sm">
-        <Container fluid="lg">
-          <Navbar.Brand className="fw-semibold">
-            <span className="brand-mark">in</span> LinkedIn AI Chatbot
-          </Navbar.Brand>
-          {health && (
-            <Badge bg={health.llm_configured ? 'success' : 'secondary'}>
-              {health.llm_configured ? `LLM : ${health.model}` : 'LLM non configuré'}
-            </Badge>
-          )}
-        </Container>
-      </Navbar>
-
-      <Container fluid="lg" className="py-4">
-        {loadError && (
-          <Alert variant="danger">
-            Impossible de joindre le backend ({loadError}). Lancez-le avec{' '}
-            <code>uvicorn api.main:app --reload</code> depuis <code>backend/</code>.
-          </Alert>
-        )}
-        {!options && !loadError && (
-          <div className="text-center my-5">
-            <Spinner />
-          </div>
-        )}
-        {options && (
-          <Row className="g-4">
-            <Col lg={4}>
-              <SettingsPanel options={options} settings={settings} onChange={setSettings} />
-            </Col>
-            <Col lg={8}>
-              <ChatPanel
-                messages={messages}
-                onSend={send}
-                onReset={reset}
-                pending={pending}
-                error={chatError}
-                llmConfigured={health?.llm_configured ?? false}
-                missingReceivedMessage={missingReceivedMessage}
-              />
-            </Col>
-          </Row>
-        )}
-      </Container>
+      <main className="desk">
+        <Brief
+          options={options}
+          scenarios={scenarios}
+          scenario={isExample ? scenario : null}
+          settings={settings}
+          onChange={setSettings}
+          onScenario={openScenario}
+          onWrite={() => write(FIRST_REQUEST, [])}
+          pending={pending !== null}
+          live={live}
+        />
+        <Sheet
+          ref={sheet}
+          versions={versions}
+          current={current}
+          onSelect={setCurrent}
+          onFill={(hole, value) =>
+            setVersions(versions.map((v) => ({ ...v, text: fill(v.text, hole, value) })))
+          }
+          onRefine={(request) => write(request, versions.slice(0, current + 1))}
+          pending={pending}
+          error={error}
+          onReplay={isExample && !versions.some((v) => !v.live) ? () => openScenario(scenario) : null}
+          live={live}
+          firstRequest={FIRST_REQUEST}
+          recordedOn={recording.recorded_on}
+        />
+      </main>
+      <Evidence model={recording.model} />
     </>
   )
 }
-
-export default App
