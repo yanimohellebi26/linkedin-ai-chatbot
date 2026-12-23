@@ -7,7 +7,9 @@ La configuration passe par des variables d'environnement (voir `.env.example`) :
 - `OPENAI_API_KEY_HEADER` : en-tête où envoyer la clé quand le service ne lit pas
   `Authorization: Bearer` (facultatif, `x-goog-api-key` pour Vertex AI) ;
 - `OPENAI_REASONING_EFFORT` : effort de réflexion des modèles qui en ont un
-  (facultatif, `minimal` pour Gemini Flash).
+  (facultatif, `minimal` pour Gemini Flash) ;
+- `OPENAI_MAX_TOKENS` : longueur maximale d'une réponse (facultatif) ;
+- `OPENAI_TIMEOUT`  : délai maximal d'un appel, en secondes (60 par défaut).
 """
 
 from __future__ import annotations
@@ -40,6 +42,8 @@ class LLMConfig:
     base_url: str | None
     api_key_header: str | None = None
     reasoning_effort: str | None = None
+    max_tokens: int | None = None
+    timeout: float = 60
 
     @classmethod
     def from_env(cls) -> LLMConfig:
@@ -49,6 +53,8 @@ class LLMConfig:
             base_url=os.getenv("OPENAI_BASE_URL") or None,
             api_key_header=os.getenv("OPENAI_API_KEY_HEADER") or None,
             reasoning_effort=os.getenv("OPENAI_REASONING_EFFORT") or None,
+            max_tokens=int(os.getenv("OPENAI_MAX_TOKENS") or 0) or None,
+            timeout=float(os.getenv("OPENAI_TIMEOUT") or 60),
         )
 
     @property
@@ -71,11 +77,14 @@ class OpenAIChat:
 
         self.model = config.model
         self.temperature = temperature
-        self._extra = (
-            {"reasoning_effort": config.reasoning_effort}
-            if config.reasoning_effort
-            else {}
-        )
+        self._extra = {
+            name: value
+            for name, value in (
+                ("reasoning_effort", config.reasoning_effort),
+                ("max_tokens", config.max_tokens),
+            )
+            if value
+        }
         # Le SDK envoie toujours `Authorization: Bearer <api_key>`. Quand la clé
         # voyage dans un autre en-tête, on y met une valeur factice.
         header = config.api_key_header
@@ -83,7 +92,8 @@ class OpenAIChat:
             api_key="unused" if header else config.api_key,
             base_url=config.base_url,
             default_headers={header: config.api_key} if header else None,
-            timeout=60,
+            timeout=config.timeout,
+            max_retries=1,
         )
 
     def complete(self, messages: list[dict[str, str]]) -> str:

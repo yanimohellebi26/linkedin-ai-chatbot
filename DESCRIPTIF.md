@@ -2,7 +2,7 @@
 
 ## Description
 
-An AI-powered writing assistant for LinkedIn. It helps draft connection requests, follow-up messages, replies and posts in the right professional tone, then refine them through a conversation — reducing the time spent on repetitive outreach while keeping communication personal.
+An AI-powered writing assistant for LinkedIn. It helps draft connection requests, follow-up messages, replies and posts in the right professional tone, then rework them on request. Each request creates a version with the changed words highlighted.
 
 ## What it brings
 
@@ -14,8 +14,8 @@ The React frontend sends the drafting settings and the conversation history to a
 
 ## Status
 
-Working prototype: backend and frontend run locally, automated tests (prompt building, API with a mocked LLM, OpenAI client), CI on GitHub Actions. No streaming, no conversation persistence, no authentication (local use).
+Live demo on Vercel, calling Gemini from the server with per-visitor and daily limits; eight recorded examples remain readable when the model is unavailable. Automated tests (prompt building, limits, API with a mocked LLM, OpenAI client, text analysis in the interface), CI on GitHub Actions. No streaming, no saved versions, no user accounts.
 
 ## Tech Stack
 
-`Python` · `FastAPI` · `Pydantic` · `OpenAI API` · `React` · `Vite` · `React-Bootstrap` · `pytest` · LLM Prompt Engineering
+`Python` · `FastAPI` · `Pydantic` · `OpenAI API` · `React` · `Vite` · `pytest` · LLM Prompt Engineering

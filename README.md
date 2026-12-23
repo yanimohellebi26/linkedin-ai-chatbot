@@ -2,24 +2,20 @@
 
 [![CI](https://github.com/yanimohellebi26/linkedin-ai-chatbot/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/linkedin-ai-chatbot/actions/workflows/ci.yml)
 
-**[Démo en ligne](https://linkedin-ai-chatbot-zeta.vercel.app)** : huit scénarios
-fictifs, avec des réponses enregistrées de `google/gemini-3.5-flash` (aucun appel
-à un modèle, aucune clé).
+**[Démo en ligne](https://linkedin-ai-chatbot-zeta.vercel.app)** : écrivez votre
+demande, `google/gemini-3.5-flash` rédige le texte. Huit exemples fictifs déjà
+enregistrés restent lisibles quand le modèle ne répond pas.
 
 Assistant de rédaction pour LinkedIn. Vous décrivez le destinataire et votre
 objectif, vous choisissez le type de texte et le ton, et un LLM propose un
-brouillon que vous affinez ensuite par la conversation (« plus court »,
+brouillon que vous faites ensuite reprendre (« plus court »,
 « mentionne notre rencontre au salon »…).
 
 L'outil n'automatise rien sur LinkedIn : il ne se connecte pas au site et ne
 lit aucun profil. Vous collez vous-même les informations utiles et copiez le
 texte final.
 
-![Démo : réglages d'une invitation à gauche, premier brouillon puis version affinée à droite](docs/demo.png)
-
-*La démo après un brouillon et une demande d'affinage. L'application installée a
-la même interface, avec des réglages modifiables et une zone de saisie :
-[capture avec l'aperçu du prompt système](docs/screenshot.png).*
+![La demande à gauche, écrite comme une phrase à compléter ; à droite, la version 2 du texte avec les mots changés surlignés, deux informations à compléter et une règle graduée jusqu'à 800 caractères](docs/demo.png)
 
 ## Fonctionnalités
 
@@ -34,10 +30,13 @@ la même interface, avec des réglages modifiables et une zone de saisie :
   **deux langues** (français, anglais).
 - **Contexte injecté dans le prompt** : ce que l'on sait du destinataire et
   l'objectif du message.
-- **Affinage conversationnel** : les 20 derniers messages sont renvoyés au
-  modèle, qui réécrit le texte complet à chaque demande.
-- **Compteur de caractères** sous chaque brouillon, en vert ou en rouge selon
-  la longueur cible, et bouton de copie.
+- **Versions** : chaque demande d'affinage crée une version. Les mots changés sont
+  surlignés, et l'on peut revenir à une version pour repartir d'elle. Les 20
+  derniers messages sont renvoyés au modèle, qui réécrit le texte complet.
+- **Règle graduée** sous le brouillon : longueur atteinte, limite, et passage en
+  trop barré en rouge dans le texte.
+- **Informations à compléter** : un clic sur un espace réservé (`[Votre nom]`)
+  permet de le remplir dans toutes les versions.
 - **Aperçu du prompt système** : l'interface affiche le prompt exact construit
   à partir des réglages, sans appeler le LLM.
 - **Consigne contre l'invention** : le prompt interdit d'inventer des faits et
@@ -49,14 +48,16 @@ la même interface, avec des réglages modifiables et une zone de saisie :
 - **Réponses inexploitables signalées** : une réponse vide, coupée ou filtrée
   donne une erreur `502` lisible au lieu d'un brouillon vide, et la demande
   revient dans la zone de saisie.
-- **Sans clé d'API**, l'interface reste utilisable (réglages, aperçu du prompt)
-  et l'API répond `503` avec un message explicite au lieu de planter.
+- **Sans clé d'API**, les exemples enregistrés et l'aperçu du prompt restent
+  utilisables ; l'API répond `503` avec un message explicite.
+- **Limites pour une instance publique** : appels par visiteur et par heure, appels
+  par jour, longueur et délai maximaux (voir [Mise en ligne](#mise-en-ligne)).
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    U([Utilisateur]) --> F["Frontend React + Vite<br/>réglages · conversation · aperçu du prompt"]
+    U([Utilisateur]) --> F["Frontend React + Vite<br/>demande · versions · aperçu du prompt"]
     F -- "POST /api/chat<br/>réglages + historique" --> B["Backend FastAPI"]
     B --> P["prompts.py<br/>prompt système + fenêtre de 20 messages"]
     P --> L["llm.py<br/>client Chat Completions"]
@@ -71,6 +72,7 @@ flowchart LR
 │   ├── api/
 │   │   ├── main.py        # routes FastAPI, CORS, chargement de backend/.env
 │   │   ├── prompts.py     # types de textes, tons, construction du prompt (module pur)
+│   │   ├── limits.py      # appels par visiteur et par jour
 │   │   └── llm.py         # client OpenAI configuré par variables d'environnement
 │   ├── demo/              # scénarios fictifs et enregistrement des réponses de la démo
 │   ├── evaluation/        # cas fictifs, script, sorties brutes et rapport
@@ -80,17 +82,17 @@ flowchart LR
 │   └── .env.example
 ├── frontend/
 │   ├── src/
-│   │   ├── App.jsx                     # état de la conversation, appels API
-│   │   ├── api.js                      # fonctions fetch vers /api
-│   │   ├── demo/                       # démo publique : relecture de recordings.json
+│   │   ├── App.jsx                     # état : demande, versions, appels API
+│   │   ├── text.js                     # mots changés, espaces réservés, dépassement
+│   │   ├── demo/recordings.json        # exemples fictifs enregistrés
 │   │   └── components/
-│   │       ├── SettingsPanel.jsx       # réglages + aperçu du prompt
-│   │       ├── Message.jsx             # bulle de texte, compteur, copie
-│   │       └── ChatPanel.jsx           # fil de discussion, zone de saisie
+│   │       ├── Brief.jsx               # la demande et l'aperçu du prompt
+│   │       ├── Sheet.jsx               # le brouillon, ses versions, l'affinage
+│   │       └── Evidence.jsx            # résultats de l'évaluation
 │   └── vite.config.js                  # proxy /api vers le backend en dev
-├── scripts/                            # capture d'écran et contrôle de la démo (Chrome headless)
+├── api/index.py                        # point d'entrée Vercel, sert backend/api
 ├── docs/                               # captures
-└── .github/workflows/ci.yml            # ruff + pytest, eslint + build
+└── .github/workflows/ci.yml            # ruff + pytest, eslint + vitest + build
 ```
 
 ### API
@@ -141,6 +143,10 @@ En développement, Vite relaie les appels `/api` vers `http://localhost:8000`
 | `OPENAI_BASE_URL` | non | API OpenAI | URL d'un service compatible OpenAI |
 | `OPENAI_API_KEY_HEADER` | non | `Authorization: Bearer` | En-tête de la clé, par exemple `x-goog-api-key` |
 | `OPENAI_REASONING_EFFORT` | non | non envoyé | Effort de réflexion, par exemple `minimal` pour Gemini Flash |
+| `OPENAI_MAX_TOKENS` | non | non envoyé | Longueur maximale d'une réponse |
+| `OPENAI_TIMEOUT` | non | `60` | Délai maximal d'un appel, en secondes |
+| `CHAT_LIMIT_PER_HOUR` | non | `0` (aucune) | Appels par visiteur et par heure |
+| `CHAT_LIMIT_PER_DAY` | non | `0` (aucune) | Appels par jour, tous visiteurs confondus |
 | `CORS_ORIGINS` | non | `http://localhost:5173` | Origines autorisées, séparées par des virgules |
 
 `backend/.env.example` donne un exemple complet pour Gemini par Vertex AI.
@@ -151,14 +157,13 @@ En développement, Vite relaie les appels `/api` vers `http://localhost:8000`
    message reçu ; pour une invitation, indiquez votre type de compte.
 2. Décrivez le destinataire (poste, entreprise, parcours, intérêts) et
    l'objectif du message.
-3. Cliquez sur **Générer un premier brouillon**.
-4. Affinez par la conversation : « plus court », « ajoute une question à la
-   fin », « tutoie »…
-5. Vérifiez le compteur de caractères, complétez les éventuels espaces
-   réservés `[…]`, puis copiez le texte.
+3. Cliquez sur **Écrire le brouillon**.
+4. Dites ce qu'il faut changer : « plus court », « ajoute une question à la
+   fin », « tutoie »… Chaque demande donne une nouvelle version.
+5. Vérifiez la longueur, remplissez les espaces réservés, puis copiez le texte.
 
-Le bouton **Voir le prompt système** montre ce qui est envoyé au modèle pour
-les réglages en cours.
+**Voir la consigne envoyée au modèle** montre le prompt exact pour les réglages en
+cours.
 
 ### Longueur des invitations
 
@@ -168,23 +173,11 @@ Les 300 caractères de certains comptes Premium viennent d'une source tierce,
 l'[aide de Lemlist](https://help.lemlist.com/en/articles/8514157-linkedin-connection-requests-limits-best-practices-avoiding-restrictions).
 Pages consultées le 22/12/2026 ; la limite n'a pas été vérifiée sur un compte.
 
-### Démo publique
+### Exemples enregistrés
 
-```bash
-cd backend && python -m demo.record        # réenregistre les réponses (LLM configuré requis)
-cd ../frontend && npm run build:demo       # build statique, sans backend
-npx vite preview --port 4187               # puis, depuis la racine du dépôt :
-node scripts/check-demo.mjs http://localhost:4187/ docs/demo.png
-```
-
-Les réponses sont gardées au premier essai, sans tri ni retouche. Un test échoue
-si le prompt système change sans nouvel enregistrement.
-
-### Capture d'écran
-
-Pour régénérer la capture d'écran, backend et frontend lancés :
-`node scripts/capture.mjs http://localhost:5173 docs/screenshot.png`
-(Node 22+, Chrome ou Chromium ; variable `CHROME` pour un autre chemin).
+`cd backend && python -m demo.record` réenregistre les huit exemples (LLM configuré
+requis). Les réponses sont gardées au premier essai, sans tri ni retouche. Un test
+échoue si le prompt système change sans nouvel enregistrement.
 
 ## Tests et qualité
 
@@ -196,15 +189,26 @@ ruff check . && ruff format --check .
 
 cd ../frontend
 npm run lint
+npm test
 npm run build
 ```
 
 Les tests n'appellent jamais d'API externe : le LLM est remplacé par un faux
 client (`app.dependency_overrides`). Ils couvrent la construction des prompts
 (type, ton, langue, contexte, fenêtre d'historique), les validations, les codes
-d'erreur de l'API (`422`, `502`, `503`) et le client OpenAI. La CI GitHub
+d'erreur de l'API (`422`, `429`, `502`, `503`), les limites d'appels et le client
+OpenAI. Côté interface, Vitest vérifie le repérage des mots changés, des espaces
+réservés et du dépassement. La CI GitHub
 Actions exécute ces mêmes commandes à chaque push sur `main` et sur chaque
 pull request.
+
+## Mise en ligne
+
+`vercel.json` publie le frontend et l'API sur une même adresse. Le projet Vercel ne
+demande que `VERTEX_API_KEY`, `VERTEX_PROJECT`, `VERTEX_LOCATION` et
+`GEMINI_MODEL` ; `api/index.py` les traduit et fixe les limites de la démo :
+20 appels par visiteur et par heure, 300 par jour, 1 500 tokens et 20 secondes par
+appel. `.vercelignore` écarte tout fichier `.env`.
 
 ## Évaluation du prompt
 
@@ -250,14 +254,14 @@ Limites connues :
 - le modèle invente parfois des détails malgré la consigne (voir ci-dessus) ;
 - sur 32 textes anglais, 3 contiennent un espace réservé libellé en français ;
 - réponses renvoyées en une fois (pas de streaming) ;
-- conversations non sauvegardées : un rechargement de la page les efface ;
-- aucune authentification : en l'état, l'application est prévue pour un usage
-  local. L'exposer publiquement donnerait à tous l'usage de votre clé d'API.
+- versions non sauvegardées : un rechargement de la page les efface ;
+- aucune authentification. Les compteurs d'appels vivent en mémoire, donc par
+  instance du serveur : ils freinent l'abus sans garantir un total exact.
 
 ## Technologies
 
 `Python` · `FastAPI` · `Pydantic` · `OpenAI SDK` · `React 19` · `Vite 6` ·
-`React-Bootstrap` · `pytest` · `ruff` · `ESLint` · `GitHub Actions`
+`pytest` · `Vitest` · `ruff` · `ESLint` · `GitHub Actions`
 
 ## Licence
 
