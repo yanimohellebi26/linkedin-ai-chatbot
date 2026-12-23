@@ -1,11 +1,12 @@
 :root {
-  --pad: #ffd62e;
-  --pad-line: #d9ad00;
+  --pad: #f3e2a0;
+  --pad-line: #c9b25e;
+  --count: #e3c65a;
   --ink: #16211f;
   --soft: #51605c;
   --desk: #dfe6e4;
   --sheet: #fff;
-  --marker: #ffe574;
+  --marker: #f9e9a4;
   --pencil: #c62a1a;
   --blue: #1b48c4;
   --gutter: clamp(1.25rem, 3vw, 3rem);
@@ -38,22 +39,22 @@ a { color: inherit; text-underline-offset: 0.2em; }
     linear-gradient(var(--ink), var(--ink)) 0 calc(100% - 0.06em) / 100% 2px no-repeat,
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%2316211f' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") right 0.12em center / 0.6em no-repeat;
 }
-.choice:hover { background-color: #ffe88a; }
+.choice:hover { background-color: #f9eebf; }
 .choice option { font-size: 1rem; font-weight: 400; background: #fff; }
 .field { display: grid; gap: 0.3rem; }
 .field label, .examples label, .refine > label { font-weight: 700; }
-.field textarea { field-sizing: content; width: 100%; min-height: 3.6rem; max-height: 14rem; padding: 0.55rem 0.7rem; border: 0; border-radius: 3px; resize: vertical; background: #fff3bd; box-shadow: inset 0 -2px var(--pad-line); }
-.field textarea:hover, .field textarea:focus { background: #fffbe8; }
+.field textarea { field-sizing: content; width: 100%; min-height: 3.6rem; max-height: 14rem; padding: 0.55rem 0.7rem; border: 0; border-radius: 3px; resize: vertical; background: #fbf4d8; box-shadow: inset 0 -2px var(--pad-line); }
+.field textarea:hover, .field textarea:focus { background: #fffdf4; }
 ::placeholder { color: #6d6440; opacity: 1; }
 .write { padding: 0.85rem 1.2rem; border: 0; border-radius: 3px; font-size: 1.125rem; font-weight: 700; color: #fff; background: var(--ink); transition: background 0.15s; }
 .write:hover:not(:disabled) { background: #33443f; }
 .write:active:not(:disabled) { transform: translateY(1px); }
-.write:disabled { color: #ffd62e; background: #6f6322; }
+.write:disabled { color: #f3e2a0; background: #665f45; }
 .examples { display: grid; gap: 0.3rem; margin-top: auto; }
 .examples select { width: 100%; min-height: 2.75rem; padding: 0 0.6rem; border: 2px solid var(--ink); border-radius: 3px; background: transparent; }
 summary { min-height: 1.75rem; cursor: pointer; }
 summary:hover { text-decoration: underline; }
-pre { max-height: 20rem; margin: 0.6rem 0 0; padding: 0.9rem; overflow: auto; border-radius: 3px; font: 0.9rem/1.5 inherit; font-family: inherit; white-space: pre-wrap; background: #fff3bd; }
+pre { max-height: 20rem; margin: 0.6rem 0 0; padding: 0.9rem; overflow: auto; border-radius: 3px; font: 0.9rem/1.5 inherit; font-family: inherit; white-space: pre-wrap; background: #fbf4d8; }
 
 /* Le brouillon : une feuille, ses versions en onglets et sa règle graduée. */
 .work { display: flex; flex-direction: column; justify-content: center; width: 100%; max-width: 62rem; margin: 0 auto; padding: 1.5rem var(--gutter); }
@@ -89,7 +90,7 @@ input.hole { field-sizing: content; min-width: 7ch; }
 .copy { min-height: 2.75rem; margin-left: auto; padding: 0 1.1rem; font-weight: 700; color: var(--ink); border: 2px solid var(--ink); border-radius: 3px; background: none; transition: background 0.15s; }
 .copy:hover { background: var(--marker); }
 .blank { max-width: 34rem; margin: auto 0; font-size: 1.5rem; line-height: 1.4; color: var(--soft); text-wrap: balance; }
-.pending { position: absolute; inset: auto 0 0; padding: 0.7rem clamp(1.4rem, 3.4vw, 3rem); font-weight: 700; border-radius: 0 0 5px 5px; background: linear-gradient(90deg, var(--marker) 50%, #fff3b8 50%) 0 / 200% 100%; animation: writing 1.4s ease-in-out infinite alternate; }
+.pending { position: absolute; inset: auto 0 0; padding: 0.7rem clamp(1.4rem, 3.4vw, 3rem); font-weight: 700; border-radius: 0 0 5px 5px; background: linear-gradient(90deg, var(--marker) 50%, #fdf6da 50%) 0 / 200% 100%; animation: writing 1.4s ease-in-out infinite alternate; }
 @keyframes writing { from { background-position: 100% 0; } to { background-position: 0 0; } }
 .error { margin-top: 1rem; padding: 0.8rem 1rem; border-left: 5px solid var(--pencil); background: #fff; }
 .error button { padding: 0; border: 0; font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; background: none; }
@@ -119,7 +120,7 @@ code { font-family: inherit; font-weight: 700; }
 .tally div { display: grid; grid-template-columns: repeat(16, 1fr); gap: 3px; }
 .tally i { aspect-ratio: 1; background: #dfe6e4; }
 .tally .on { background: var(--ink); }
-.tally:first-of-type .on { background: var(--pad); }
+.tally:first-of-type .on { background: var(--count); }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; margin-top: 3.5rem !important; padding-top: 1.2rem; border-top: 2px solid var(--ink); }
 .foot span { max-width: 44rem; color: var(--soft); }
 
