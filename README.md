@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/yanimohellebi26/linkedin-ai-chatbot/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/linkedin-ai-chatbot/actions/workflows/ci.yml)
 
+> **In English.** Describe who you are writing to and why: a language model drafts the LinkedIn message, then revises it on request, with the changes highlighted and the length checked. The prompt asks the model to leave blanks rather than invent facts. On 64 fictional cases, an LLM judge still found invented facts in 12, against 20 with a simple prompt. Nothing is automated on LinkedIn: you paste the context and copy the result. [Write a message](https://linkedin-ai-chatbot-zeta.vercel.app).
+
 **[Démo en ligne](https://linkedin-ai-chatbot-zeta.vercel.app)** : écrivez votre
 demande, `google/gemini-3.5-flash` rédige le texte. Huit exemples fictifs déjà
 enregistrés restent lisibles quand le modèle ne répond pas.
