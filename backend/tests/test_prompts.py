@@ -3,7 +3,9 @@ from pydantic import ValidationError
 
 from api.prompts import (
     LANGUAGES,
+    MAX_CHARS_BY_ROLE,
     MAX_HISTORY,
+    MAX_HISTORY_CHARS,
     MESSAGE_TYPES,
     TONES,
     ChatMessage,
@@ -90,15 +92,30 @@ def test_build_messages_puts_system_first_and_keeps_order():
     assert [m["content"] for m in messages[1:]] == [m.content for m in history]
 
 
-def test_build_messages_truncates_old_history():
-    history = [
-        ChatMessage(role="user" if i % 2 == 0 else "assistant", content=f"m{i}")
-        for i in range(MAX_HISTORY + 7)
+def conversation(turns, chars=0):
+    return [
+        ChatMessage(
+            role="user" if i % 2 == 0 else "assistant",
+            content=f"m{i}".ljust(chars if i % 2 else 0, "x"),
+        )
+        for i in range(turns)
     ]
-    messages = build_messages(DraftSettings(), history)
-    assert len(messages) == MAX_HISTORY + 1
-    assert messages[1]["content"] == "m7"
+
+
+def test_build_messages_truncates_old_history():
+    messages = build_messages(DraftSettings(), conversation(MAX_HISTORY + 7))
+    assert len(messages) <= MAX_HISTORY + 1
+    assert messages[1] == {"role": "user", "content": "m8"}
     assert messages[-1]["content"] == f"m{MAX_HISTORY + 6}"
+
+
+def test_build_messages_bounds_the_total_size():
+    longest = MAX_CHARS_BY_ROLE["assistant"]
+    sent = build_messages(DraftSettings(), conversation(99, chars=longest))[1:]
+    assert sum(len(m["content"]) for m in sent) <= MAX_HISTORY_CHARS
+    # Le dernier brouillon et la demande qui le concerne sont toujours transmis.
+    assert [m["role"] for m in sent] == ["user", "assistant", "user"]
+    assert sent[1]["content"].startswith("m97") and sent[-1]["content"] == "m98"
 
 
 def test_settings_reject_unknown_values():

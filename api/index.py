@@ -25,7 +25,7 @@ if os.getenv("VERTEX_API_KEY"):
     }
 for name, value in {
     "CHAT_LIMIT_PER_HOUR": "20",
-    "CHAT_LIMIT_PER_DAY": "300",
+    "CHAT_LIMIT_PER_DAY": "100",
     "OPENAI_MAX_TOKENS": "1500",
     "OPENAI_TIMEOUT": "20",
 }.items():

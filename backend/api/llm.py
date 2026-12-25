@@ -14,11 +14,14 @@ La configuration passe par des variables d'environnement (voir `.env.example`) :
 
 from __future__ import annotations
 
+import logging
 import os
 from dataclasses import dataclass
 from typing import Protocol
 
 DEFAULT_MODEL = "gpt-4o-mini"
+
+logger = logging.getLogger(__name__)
 
 
 class LLMNotConfigured(RuntimeError):
@@ -97,7 +100,7 @@ class OpenAIChat:
         )
 
     def complete(self, messages: list[dict[str, str]]) -> str:
-        from openai import OpenAIError
+        from openai import APITimeoutError, OpenAIError, RateLimitError
 
         try:
             response = self._client.chat.completions.create(
@@ -107,7 +110,15 @@ class OpenAIChat:
                 **self._extra,
             )
         except OpenAIError as exc:
-            raise LLMError(str(exc)) from exc
+            # Le détail reste dans le journal du serveur.
+            logger.warning("Appel au modèle refusé : %s", exc)
+            if isinstance(exc, APITimeoutError):
+                reason = "le modèle n'a pas répondu à temps. Réessayez."
+            elif isinstance(exc, RateLimitError):
+                reason = "le modèle est trop sollicité. Réessayez dans une minute."
+            else:
+                reason = "le modèle est indisponible pour le moment."
+            raise LLMError(reason) from exc
         if not response.choices:
             raise LLMError("le modèle n'a renvoyé aucune réponse. Réessayez.")
         choice = response.choices[0]

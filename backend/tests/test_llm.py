@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import httpx
 import pytest
-from openai import OpenAIError
+from openai import APITimeoutError, OpenAIError, RateLimitError
 
 from api.llm import DEFAULT_MODEL, LLMConfig, LLMError, LLMNotConfigured, OpenAIChat
 
@@ -52,12 +52,32 @@ def test_complete_returns_stripped_content():
     assert "reasoning_effort" not in received
 
 
-def test_complete_wraps_sdk_errors():
-    def create(**kwargs):
-        raise OpenAIError("clé invalide")
+REQUEST = httpx.Request("POST", "https://llm.example/v1/chat/completions")
 
-    with pytest.raises(LLMError, match="clé invalide"):
+
+@pytest.mark.parametrize(
+    ("error", "expected"),
+    [
+        (OpenAIError("détail interne projects/123"), "indisponible"),
+        (APITimeoutError(REQUEST), "à temps"),
+        (
+            RateLimitError(
+                "détail interne projects/123",
+                response=httpx.Response(429, request=REQUEST),
+                body=None,
+            ),
+            "trop sollicité",
+        ),
+    ],
+)
+def test_sdk_errors_are_logged_and_replaced_by_a_plain_message(error, expected, caplog):
+    def create(**kwargs):
+        raise error
+
+    with pytest.raises(LLMError, match=expected) as raised:
         _client_with(create).complete([{"role": "user", "content": "Salut"}])
+    assert "projects/123" not in str(raised.value)
+    assert str(error) in caplog.text
 
 
 @pytest.mark.parametrize(

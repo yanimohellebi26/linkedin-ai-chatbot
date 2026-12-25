@@ -5,10 +5,10 @@ const MEASURES = [
   { title: "Texte prêt à copier, sans préambule ni conseil", app: 64, plain: 0 },
   { title: 'Longueur demandée respectée', app: 64, plain: 41 },
   {
-    title: 'Aucun fait inventé, selon un second modèle',
+    title: 'Aucun fait inventé, selon le même modèle utilisé comme juge',
     app: 52,
     plain: 44,
-    note: "L'écart peut venir du hasard, et une relecture trouve davantage d'inventions que le second modèle. Relisez toujours le texte.",
+    note: "L'écart peut venir du hasard. Un modèle qui juge ses propres textes peut être indulgent : sur 32 textes, une relecture par un autre agent IA trouve davantage d'inventions que lui. Relisez toujours le texte.",
   },
 ]
 

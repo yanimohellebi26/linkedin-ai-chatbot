@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 # Types de messages pris en charge. `max_chars` est la longueur cible imposée
 # au modèle et affichée dans l'interface ; ce sont des choix de l'application,
@@ -86,9 +86,15 @@ LANGUAGES: dict[str, str] = {
     "en": "anglais",
 }
 
-# Nombre maximal de messages d'historique transmis au modèle (fenêtre de
-# contexte glissante : les plus anciens sont abandonnés).
-MAX_HISTORY = 20
+# Historique transmis au modèle (fenêtre glissante : les messages les plus
+# anciens sont abandonnés dès que l'une des deux limites est atteinte).
+MAX_HISTORY = 8
+MAX_HISTORY_CHARS = 12_000
+
+# Taille d'un message : une demande de reprise (même limite que dans
+# l'interface), ou un brouillon. Le modèle rend 3 000 caractères au plus ; la
+# marge couvre un brouillon trop long ou complété à la main.
+MAX_CHARS_BY_ROLE = {"user": 600, "assistant": 6000}
 
 MessageType = Literal["invitation", "relance", "reponse", "post"]
 Account = Literal["gratuit", "premium"]
@@ -133,7 +139,14 @@ class DraftSettings(BaseModel):
 
 class ChatMessage(BaseModel):
     role: Literal["user", "assistant"]
-    content: str = Field(min_length=1, max_length=8000)
+    content: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def check_length(self) -> ChatMessage:
+        limit = MAX_CHARS_BY_ROLE[self.role]
+        if len(self.content) > limit:
+            raise ValueError(f"message trop long : {limit} caractères au plus")
+        return self
 
 
 def build_system_prompt(settings: DraftSettings) -> str:
@@ -182,8 +195,14 @@ def build_system_prompt(settings: DraftSettings) -> str:
 def build_messages(
     settings: DraftSettings, history: list[ChatMessage]
 ) -> list[dict[str, str]]:
-    """Prompt système suivi des `MAX_HISTORY` derniers messages."""
+    """Prompt système suivi des derniers messages, dans la limite de la fenêtre."""
     recent = history[-MAX_HISTORY:]
+    # La fenêtre s'ouvre sur une demande : un brouillon sans la sienne est retiré.
+    while len(recent) > 1 and (
+        sum(len(m.content) for m in recent) > MAX_HISTORY_CHARS
+        or recent[0].role == "assistant"
+    ):
+        recent = recent[1:]
     return [{"role": "system", "content": build_system_prompt(settings)}] + [
         {"role": m.role, "content": m.content} for m in recent
     ]

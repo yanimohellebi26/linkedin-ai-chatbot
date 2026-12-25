@@ -61,7 +61,7 @@ texte final.
 flowchart LR
     U([Utilisateur]) --> F["Frontend React + Vite<br/>demande · versions · aperçu du prompt"]
     F -- "POST /api/chat<br/>réglages + historique" --> B["Backend FastAPI"]
-    B --> P["prompts.py<br/>prompt système + fenêtre de 20 messages"]
+    B --> P["prompts.py<br/>prompt système + 8 messages et 12 000 caractères au plus"]
     P --> L["llm.py<br/>client Chat Completions"]
     L -- HTTPS --> O[("API OpenAI<br/>ou service compatible")]
     O -- brouillon --> B
@@ -209,8 +209,9 @@ pull request.
 `vercel.json` publie le frontend et l'API sur une même adresse. Le projet Vercel ne
 demande que `VERTEX_API_KEY`, `VERTEX_PROJECT`, `VERTEX_LOCATION` et
 `GEMINI_MODEL` ; `api/index.py` les traduit et fixe les limites de la démo :
-20 appels par visiteur et par heure, 300 par jour, 1 500 tokens et 20 secondes par
-appel. `.vercelignore` écarte tout fichier `.env`.
+20 appels par visiteur et par heure, 100 par jour et par instance, 1 500 tokens et
+20 secondes par appel. L'API refuse une demande de plus de 600 caractères et ne transmet
+au modèle que les 8 derniers messages, 12 000 caractères au plus. `.vercelignore` écarte tout fichier `.env`.
 
 ## Évaluation du prompt
 
@@ -224,7 +225,7 @@ de texte, 2 langues, avec et sans informations manquantes. Modèle :
 | Réponse prête à copier, sans préambule ni conseil | 64/64 [94 ; 100 %] | 0/64 [0 ; 6 %] |
 | Longueur respectée, réponse brute | 64/64 [94 ; 100 %] | 41/64 [52 ; 75 %] |
 | Longueur respectée, préambule retiré | 64/64 [94 ; 100 %] | 64/64 [94 ; 100 %] |
-| Au moins un fait inventé, selon un juge LLM | 12/64 [11 ; 30 %] | 20/64 [21 ; 43 %] |
+| Au moins un fait inventé, selon un juge LLM (le même modèle) | 12/64 [11 ; 30 %] | 20/64 [21 ; 43 %] |
 | Espace réservé quand des informations manquent | 32/32 [89 ; 100 %] | 28/32 [72 ; 95 %] |
 
 - **Ce que le prompt apporte clairement** : un texte prêt à copier et des espaces
@@ -235,7 +236,7 @@ de texte, 2 langues, avec et sans informations manquantes. Modèle :
 - **Relecture** : 32 textes relus par un agent IA, pas par une personne. Il
   signale une invention dans 8 textes sur 16 pour chaque variante, contre 3 et 4
   pour le juge (accord 23/32, kappa 0,44). Les taux du juge sont donc
-  probablement sous-estimés.
+  probablement sous-estimés, d'autant qu'il évalue ses propres textes.
 
 [Rapport complet et limites](backend/evaluation/results/report.md) ·
 [textes bruts](backend/evaluation/results/generations.json) ·
