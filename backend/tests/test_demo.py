@@ -34,3 +34,13 @@ def test_recording_covers_all_types_with_a_refinement():
             assert turn["reply"]
             assert turn["chars"] == len(turn["reply"])
             assert turn["within_limit"] == (turn["chars"] <= turn["max_chars"])
+
+
+def test_vercel_uses_the_versions_tested_here():
+    def pins(name):
+        lines = (ROOT / name).read_text(encoding="utf-8").splitlines()
+        return {line for line in lines if line and not line.startswith(("#", "-r"))}
+
+    vercel = pins("api/requirements.txt")
+    assert vercel and all("==" in pin for pin in vercel)
+    assert vercel <= pins("backend/requirements.txt")
