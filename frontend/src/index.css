@@ -31,7 +31,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .brief header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 .brief h1 { font-size: 1.0625rem; font-weight: 700; }
 .brief form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
-.sentence { font-size: clamp(1.5rem, 1.1rem + 1.1vw, 1.95rem); font-weight: 500; line-height: 1.38; letter-spacing: -0.012em; text-wrap: pretty; }
+.sentence { font-size: clamp(1.15rem, 6.2vw, 1.78rem); font-weight: 500; line-height: 1.38; letter-spacing: -0.012em; text-wrap: pretty; }
 .choice {
   field-sizing: content; max-width: 100%; padding: 0 1.05em 0 0; border: 0; border-radius: 0; appearance: none; cursor: pointer;
   font-weight: 750; letter-spacing: inherit;
