@@ -2,6 +2,7 @@
   {
     "id": "invitation-conference",
     "title": "Inviter une conférencière",
+    "title_en": "Invite a speaker, in French",
     "settings": {
       "message_type": "invitation",
       "account": "gratuit",
@@ -10,11 +11,14 @@
       "recipient": "Inès Valmont, responsable data chez Cartolane (logistique, entreprise fictive). A présenté une conférence sur la prévision de la demande en novembre.",
       "goal": "Me connecter pour suivre ses travaux. J'étais dans la salle."
     },
-    "refinements": ["Commence par sa conférence et termine par une question."]
+    "refinements": [
+      "Commence par sa conférence et termine par une question."
+    ]
   },
   {
     "id": "invitation-recruteur",
     "title": "Inviter une recruteuse, en anglais",
+    "title_en": "Invite a recruiter",
     "settings": {
       "message_type": "invitation",
       "account": "premium",
@@ -23,11 +27,14 @@
       "recipient": "Maren Holt, technical recruiter at Brightwell Robotics (fictional company), hiring for a junior machine learning engineer role in Lyon.",
       "goal": "Say that I am interested in the role and would like to connect."
     },
-    "refinements": ["Mention that I have just finished a master's degree in AI."]
+    "refinements": [
+      "Mention that I have just finished a master's degree in AI."
+    ]
   },
   {
     "id": "relance-candidature",
     "title": "Relancer après un entretien",
+    "title_en": "Follow up after an interview, in French",
     "settings": {
       "message_type": "relance",
       "tone": "professionnel",
@@ -35,11 +42,14 @@
       "recipient": "Tristan Kerouac, directeur technique chez Mirelune (éditeur de logiciels fictif). Entretien il y a dix jours pour un poste d'ingénieur IA, réponse annoncée sous une semaine.",
       "goal": "Savoir où en est le recrutement sans paraître insistant."
     },
-    "refinements": ["Plus court, trois phrases au maximum."]
+    "refinements": [
+      "Plus court, trois phrases au maximum."
+    ]
   },
   {
     "id": "relance-salon",
     "title": "Relancer un contact de salon, en anglais",
+    "title_en": "Follow up with a trade show contact",
     "settings": {
       "message_type": "relance",
       "tone": "concis",
@@ -47,11 +57,14 @@
       "recipient": "Priya Lindqvist, operations manager at Northmere Foods (fictional company). We met at a trade show in October; she asked for a demo of our stock forecasting tool, then did not answer my first email.",
       "goal": "Suggest a 20-minute demo and make it easy to decline."
     },
-    "refinements": ["Offer two time slots: Tuesday at 10 am or Thursday at 2 pm."]
+    "refinements": [
+      "Offer two time slots: Tuesday at 10 am or Thursday at 2 pm."
+    ]
   },
   {
     "id": "reponse-recruteur",
     "title": "Répondre à une proposition de poste",
+    "title_en": "Answer a job offer, in French",
     "settings": {
       "message_type": "reponse",
       "tone": "chaleureux",
@@ -60,11 +73,14 @@
       "goal": "Je suis intéressé mais seulement disponible à partir de mars, et je veux connaître la part de télétravail.",
       "received_message": "Bonjour, votre profil a retenu mon attention pour un poste d'ingénieur machine learning à Lyon, en CDI, à pourvoir en janvier. Seriez-vous disponible cette semaine pour un appel de 15 minutes ? Bien à vous, Solène"
     },
-    "refinements": ["Propose jeudi après 17 h pour l'appel."]
+    "refinements": [
+      "Propose jeudi après 17 h pour l'appel."
+    ]
   },
   {
     "id": "reponse-refus",
     "title": "Décliner une offre commerciale, en anglais",
+    "title_en": "Turn down a sales pitch",
     "settings": {
       "message_type": "reponse",
       "tone": "professionnel",
@@ -73,11 +89,14 @@
       "goal": "Decline politely: we signed with another supplier for the year. Leave the door open for next year.",
       "received_message": "Hi, I noticed your team is growing. Datafjord helps companies cut their cloud bill with automated scheduling. Would you have 30 minutes next week for a quick walkthrough? Best, Owen"
     },
-    "refinements": ["Make it shorter and a little warmer."]
+    "refinements": [
+      "Make it shorter and a little warmer."
+    ]
   },
   {
     "id": "post-projet",
     "title": "Publier sur un projet terminé",
+    "title_en": "Post about a finished project, in French",
     "settings": {
       "message_type": "post",
       "tone": "enthousiaste",
@@ -85,11 +104,14 @@
       "recipient": "Développeurs et étudiants en informatique.",
       "goal": "Présenter mon projet personnel : un assistant de rédaction pour LinkedIn, avec FastAPI et React. Leçon retenue : afficher à l'utilisateur le prompt exact envoyé au modèle aide à comprendre pourquoi un texte est raté."
     },
-    "refinements": ["Moins enthousiaste, plus factuel, et sans émoji."]
+    "refinements": [
+      "Moins enthousiaste, plus factuel, et sans émoji."
+    ]
   },
   {
     "id": "post-infos-manquantes",
     "title": "Publier avec des informations manquantes",
+    "title_en": "Post with missing information, in French",
     "settings": {
       "message_type": "post",
       "tone": "professionnel",
@@ -97,6 +119,23 @@
       "recipient": "",
       "goal": "Annoncer que je commence un nouveau poste."
     },
-    "refinements": ["Plus court : 500 caractères au maximum."]
+    "refinements": [
+      "Plus court : 500 caractères au maximum."
+    ]
+  },
+  {
+    "id": "post-atelier",
+    "title": "Publier après un atelier, en anglais",
+    "title_en": "Post about a workshop",
+    "settings": {
+      "message_type": "post",
+      "tone": "concis",
+      "language": "en",
+      "recipient": "Developers who are new to testing.",
+      "goal": "Share what I learned running a two-hour workshop on unit tests: people learn faster when they start from a real bug."
+    },
+    "refinements": [
+      "Three short paragraphs, no hashtags."
+    ]
   }
 ]

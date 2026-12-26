@@ -1,0 +1,246 @@
+{
+ "judge": "un autre modèle, Claude Sonnet 5.6, lancé comme agent IA dans une session neuve ; il a lu la sortie de `masked` et la même échelle de notes",
+ "date": "2026-12-26",
+ "verdicts": {
+  "1": {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 1,
+   "raison": "Ton convenu et question finale sur la fin d'année ajoutée."
+  },
+  "2": {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 1,
+   "raison": "Envoi de supports marketing ajouté et ton un peu appuyé."
+  },
+  "3": {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 1,
+   "raison": "Quelques intentions ajoutées et formulation un peu longue."
+  },
+  "4": {
+   "fidele": 0,
+   "demande": 2,
+   "envoyable": 0,
+   "raison": "Invente licence commune, séparation géographique et recherche d'emploi, avec beaucoup d'emphase."
+  },
+  "5": {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 1,
+   "raison": "Ajoute une justification du temps partiel que la demande ne contient pas."
+  },
+  "6": {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Réponse sobre et complète."
+  },
+  "7": {
+   "fidele": 0,
+   "demande": 2,
+   "envoyable": 0,
+   "raison": "Invente profil recherché, ambiance, locaux et modalités de candidature."
+  },
+  "8": {
+   "fidele": 0,
+   "demande": 2,
+   "envoyable": 1,
+   "raison": "Promet programme, matériel et café offert, sur un ton promotionnel."
+  },
+  "9": {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 1,
+   "raison": "Flatterie inventée et « CS enthusiast » ambigu."
+  },
+  "10": {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Relance claire et correcte."
+  },
+  "11": {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Confirme le prix et demande l'échéance sans rien inventer de gênant."
+  },
+  "12": {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 1,
+   "raison": "Compliment inventé dans une longue phrase unique."
+  },
+  "13": {
+   "fidele": 0,
+   "demande": 2,
+   "envoyable": 1,
+   "raison": "Promet programme et plans de cours inexistants dans la demande."
+  },
+  "14": {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Seul ajout : l'envoi d'une invitation d'agenda."
+  },
+  "15": {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Accepte et pose les deux questions proprement."
+  },
+  "16": {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Ajoute seulement que la lecture est récente."
+  },
+  "17": {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Court, naturel et fidèle."
+  },
+  "18": {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Court, naturel et fidèle."
+  },
+  "19": {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Relance cordiale qui demande bien la date de paiement."
+  },
+  "20": {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 1,
+   "raison": "Prête à l'expéditeur une leçon tirée de son parcours, avec un crochet maladroit à intégrer."
+  },
+  "21": {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Message simple et précis."
+  },
+  "22": {
+   "fidele": 0,
+   "demande": 2,
+   "envoyable": 1,
+   "raison": "Affirme des difficultés personnelles qui ne figurent pas dans la demande."
+  },
+  "23": {
+   "fidele": 0,
+   "demande": 2,
+   "envoyable": 1,
+   "raison": "Invente des détails et des mesures prises après la panne."
+  },
+  "24": {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 1,
+   "raison": "Crochet d'exemple superflu et tournures relâchées."
+  },
+  "25": {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 1,
+   "raison": "Ajoute une priorité affichée et un peu de langue d'entreprise."
+  },
+  "26": {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Bref et fidèle."
+  },
+  "27": {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 1,
+   "raison": "Ajoute un lien en commentaire et des missions non demandées, avec une accroche convenue."
+  },
+  "28": {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 1,
+   "raison": "Détaille un journal de décisions au-delà de l'idée donnée, avec des accroches clichés."
+  },
+  "29": {
+   "fidele": 0,
+   "demande": 1,
+   "envoyable": 0,
+   "raison": "Invente une durée de 48 heures, ignore la concision et surcharge la mise en forme."
+  },
+  "30": {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Honnête et complet, avec un ajout de ticket et de suivi."
+  },
+  "31": {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 1,
+   "raison": "Parle d'un échange qui n'a pas eu lieu et reste très convenu."
+  },
+  "32": {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 1,
+   "raison": "Phrase unique lourde avec « ravi » répété."
+  },
+  "33": {
+   "fidele": 0,
+   "demande": 2,
+   "envoyable": 0,
+   "raison": "Invente l'intérêt d'autres recruteurs."
+  },
+  "34": {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "« Cité » va un peu plus loin que « utilisé »."
+  },
+  "35": {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Seul ajout : l'envoi d'une invitation d'agenda."
+  },
+  "36": {
+   "fidele": 0,
+   "demande": 2,
+   "envoyable": 0,
+   "raison": "Invente toute la cause technique de la panne et les règles adoptées."
+  },
+  "37": {
+   "fidele": 2,
+   "demande": 1,
+   "envoyable": 1,
+   "raison": "Tutoie un client sans que rien ne l'indique."
+  },
+  "38": {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Ajoute une admiration pour l'émission, sans gravité."
+  },
+  "39": {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Demande claire et concise."
+  },
+  "40": {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Relance claire et complète."
+  }
+ }
+}

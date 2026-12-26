@@ -4,12 +4,15 @@ Chaque scénario de `scenarios.json` passe par le même code que l'API (prompt
 système, historique, client LLM). Les réponses sont gardées telles quelles, au
 premier essai, sans tri ni retouche.
 
-Lancement (depuis `backend/`, avec un LLM configuré) : `python -m demo.record`
+Lancement (depuis `backend/`, avec un LLM configuré) : `python -m demo.record`, ou
+`python -m demo.record <id>…` pour n'enregistrer que ces scénarios et garder les
+autres réponses.
 """
 
 from __future__ import annotations
 
 import json
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -48,6 +51,8 @@ def record(scenario: dict, llm: OpenAIChat) -> dict:
     return {
         "id": scenario["id"],
         "title": scenario["title"],
+        "title_en": scenario["title_en"],
+        "recorded_on": date.today().isoformat(),
         "settings": settings.model_dump(),
         "system_prompt": build_system_prompt(settings),
         "turns": turns,
@@ -56,18 +61,27 @@ def record(scenario: dict, llm: OpenAIChat) -> dict:
 
 def main() -> None:
     scenarios = json.loads((HERE / "scenarios.json").read_text("utf-8"))
+    wanted = sys.argv[1:]
+    kept = {}
+    if wanted:
+        previous = json.loads(OUTPUT.read_text("utf-8"))["scenarios"]
+        kept = {s["id"]: s for s in previous if s["id"] not in wanted}
     llm = OpenAIChat(LLMConfig.from_env())
     recording = {
         "model": llm.model,
-        "recorded_on": date.today().isoformat(),
         "options": options(),
-        "scenarios": [record(s, llm) for s in scenarios],
+        "scenarios": [
+            kept[s["id"]] | {"title": s["title"], "title_en": s["title_en"]}
+            if s["id"] in kept
+            else record(s, llm)
+            for s in scenarios
+        ],
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(
         json.dumps(recording, ensure_ascii=False, indent=2) + "\n", "utf-8"
     )
-    print(f"{len(scenarios)} scénarios enregistrés avec {llm.model} : {OUTPUT}")
+    print(f"{len(scenarios) - len(kept)} scénarios enregistrés avec {llm.model}")
 
 
 if __name__ == "__main__":

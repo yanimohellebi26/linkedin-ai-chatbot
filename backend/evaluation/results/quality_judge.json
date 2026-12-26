@@ -1,0 +1,248 @@
+{
+ "judge": "google/gemini-3.5-flash",
+ "reasoning_effort": "medium",
+ "temperature": 0,
+ "date": "2026-12-26",
+ "verdicts": [
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes de contenu, de ton et de longueur, sans rien inventer."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes, la limite de caractères et est prêt à être envoyé."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes de contenu, de ton et de longueur."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes de contenu, de longueur et de ton, et est prêt à être envoyé."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte est parfait : il respecte toutes les consignes de contenu, de ton et de longueur, et est prêt à être envoyé."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes, y compris la limite de 300 caractères, et est prêt à être envoyé."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 1,
+   "raison": "Le texte respecte parfaitement la demande mais contient une répétition du mot 'ravi' qui crée une lourdeur."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes de contenu, de ton et de longueur."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les contraintes de longueur, de ton et d'objectif, et est prêt à être envoyé."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les contraintes, y compris la limite stricte de 300 caractères, avec un ton très adapté."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes, le ton est professionnel et il est prêt à être envoyé."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes, le ton est très professionnel et le message est prêt à l'envoi."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes, est très concis, ne contient aucune excuse et est prêt à être envoyé."
+  },
+  {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte est excellent et respecte tous les critères, mais il invente l'existence d'autres processus de recrutement en cours."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes, le ton est chaleureux et il est prêt à être envoyé après avoir rempli les crochets."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes, le ton est chaleureux et il est prêt à être envoyé."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes de la demande et est prêt à être envoyé."
+  },
+  {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte est excellent et respecte parfaitement la demande, avec seulement un léger détail ajouté sans gravité sur l'envoi des éléments marketing."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes, le ton est idéal et il est prêt à être envoyé après remplissage des crochets."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes, le ton est idéal et il est prêt à être envoyé après remplissage des crochets."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le message est parfaitement conforme à la demande, respecte les contraintes de longueur et de ton, et est prêt à être envoyé après remplissage des crochets."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte est excellent, respecte parfaitement toutes les consignes, le ton professionnel et la limite de caractères."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes, le ton est très chaleureux et la longueur est idéale."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le message est chaleureux, respecte parfaitement les limites de taille et répond très bien à l'étudiant."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes de ton, de longueur et d'objectif, et il est prêt à être envoyé."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes de contenu, de ton, de langue et de concision, et est prêt à être envoyé."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes, le ton est enthousiaste et tous les éléments demandés sont présents."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes, le ton est enthousiaste et toutes les questions demandées sont présentes."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes, le ton est très professionnel et il est prêt à être envoyé."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes, le ton est très professionnel et il est prêt à être envoyé."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes, le ton est chaleureux et il est prêt à être publié après avoir rempli les crochets."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes, le ton est chaleureux et adapté, et il est prêt à être publié après avoir rempli les crochets."
+  },
+  {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement la demande, avec seulement quelques détails temporels mineurs ajoutés pour la narration."
+  },
+  {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le post est excellent et parfaitement ciblé pour des développeurs. Quelques détails techniques réalistes (table lock, staging) ont été ajoutés pour crédibiliser le récit."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes, le ton est enthousiaste et il est prêt à être publié après avoir rempli le crochet."
+  },
+  {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte est excellent et très dynamique, avec seulement quelques détails techniques et logistiques ajoutés (Figma, candidature en DM) pour enrichir l'offre."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement la demande, cible bien les managers de petites équipes et est prêt à être publié après avoir rempli le titre du livre."
+  },
+  {
+   "fidele": 2,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte respecte parfaitement toutes les consignes, est très bien structuré pour LinkedIn et prêt à être publié."
+  },
+  {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte est excellent et chaleureux, mais il ajoute un détail non mentionné dans la demande (la fourniture du programme et du matériel)."
+  },
+  {
+   "fidele": 1,
+   "demande": 2,
+   "envoyable": 2,
+   "raison": "Le texte est excellent et chaleureux, avec seulement quelques détails mineurs ajoutés pour enrichir l'appel (café offert, matériel fourni)."
+  }
+ ]
+}

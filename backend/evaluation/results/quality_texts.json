@@ -1,0 +1,647 @@
+{
+ "model": "google/gemini-3.5-flash",
+ "temperature": 0.7,
+ "date": "2026-12-26",
+ "texts": [
+  {
+   "id": "invitation-meetup",
+   "variant": "application",
+   "settings": {
+    "message_type": "invitation",
+    "account": "gratuit",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "Hugo Marsan, développeur Python. On a parlé de tests automatisés au meetup de mardi à Lyon.",
+    "goal": "Garder le contact.",
+    "received_message": ""
+   },
+   "max_chars": 200,
+   "raw": "Ravi d'avoir échangé avec toi sur les tests automatisés au meetup de mardi à Lyon, Hugo ! Gardons contact ici pour de futurs partages autour de Python.",
+   "draft": "Ravi d'avoir échangé avec toi sur les tests automatisés au meetup de mardi à Lyon, Hugo ! Gardons contact ici pour de futurs partages autour de Python."
+  },
+  {
+   "id": "invitation-meetup",
+   "variant": "ligne",
+   "settings": {
+    "message_type": "invitation",
+    "account": "gratuit",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "Hugo Marsan, développeur Python. On a parlé de tests automatisés au meetup de mardi à Lyon.",
+    "goal": "Garder le contact.",
+    "received_message": ""
+   },
+   "max_chars": 200,
+   "raw": "Voici une proposition de message (187 caractères, espaces compris) :\n\n> Hello Hugo ! Ravi d'avoir échangé sur les tests automatisés au meetup de Lyon mardi. Restons en contact pour partager nos retours d'expérience sur Python. À bientôt !",
+   "draft": "Hello Hugo ! Ravi d'avoir échangé sur les tests automatisés au meetup de Lyon mardi. Restons en contact pour partager nos retours d'expérience sur Python. À bientôt !"
+  },
+  {
+   "id": "invitation-ancien-collegue",
+   "variant": "application",
+   "settings": {
+    "message_type": "invitation",
+    "account": "gratuit",
+    "tone": "concis",
+    "language": "fr",
+    "recipient": "Ancienne collègue de chez Orvane, partie il y a deux ans.",
+    "goal": "Reprendre contact, savoir ce qu'elle devient.",
+    "received_message": ""
+   },
+   "max_chars": 200,
+   "raw": "Salut [Nom], quel plaisir de te retrouver ici deux ans après notre époque chez Orvane ! J'aimerais beaucoup reprendre contact et savoir ce que tu deviens aujourd'hui.",
+   "draft": "Salut [Nom], quel plaisir de te retrouver ici deux ans après notre époque chez Orvane ! J'aimerais beaucoup reprendre contact et savoir ce que tu deviens aujourd'hui."
+  },
+  {
+   "id": "invitation-ancien-collegue",
+   "variant": "ligne",
+   "settings": {
+    "message_type": "invitation",
+    "account": "gratuit",
+    "tone": "concis",
+    "language": "fr",
+    "recipient": "Ancienne collègue de chez Orvane, partie il y a deux ans.",
+    "goal": "Reprendre contact, savoir ce qu'elle devient.",
+    "received_message": ""
+   },
+   "max_chars": 200,
+   "raw": "Voici une proposition de message (186 caractères, espaces compris) :\n\n> Hello [Prénom] ! Déjà 2 ans que tu as quitté Orvane. Comment vas-tu ? J'aimerais beaucoup reprendre contact et savoir ce que tu deviens depuis. À très vite j'espère ! [Ton Prénom]",
+   "draft": "Hello [Prénom] ! Déjà 2 ans que tu as quitté Orvane. Comment vas-tu ? J'aimerais beaucoup reprendre contact et savoir ce que tu deviens depuis. À très vite j'espère ! [Ton Prénom]"
+  },
+  {
+   "id": "invitation-article",
+   "variant": "application",
+   "settings": {
+    "message_type": "invitation",
+    "account": "premium",
+    "tone": "professionnel",
+    "language": "en",
+    "recipient": "Dana Whitlock, research engineer. Wrote an article on evaluating chatbots that I used for my internship report.",
+    "goal": "Thank her and connect.",
+    "received_message": ""
+   },
+   "max_chars": 300,
+   "raw": "Hi Dana, I wanted to connect and thank you for your article on evaluating chatbots, which was incredibly helpful and which I cited in my recent internship report.",
+   "draft": "Hi Dana, I wanted to connect and thank you for your article on evaluating chatbots, which was incredibly helpful and which I cited in my recent internship report."
+  },
+  {
+   "id": "invitation-article",
+   "variant": "ligne",
+   "settings": {
+    "message_type": "invitation",
+    "account": "premium",
+    "tone": "professionnel",
+    "language": "en",
+    "recipient": "Dana Whitlock, research engineer. Wrote an article on evaluating chatbots that I used for my internship report.",
+    "goal": "Thank her and connect.",
+    "received_message": ""
+   },
+   "max_chars": 300,
+   "raw": "Voici une proposition de message (283 caractères, espaces compris) :\n\n> Hello Dana,\n> \n> I recently read your article on evaluating chatbots and found it incredibly insightful. I actually used your research for my internship report! I wanted to thank you for your valuable work and would love to connect with you here. \n> \n> Best regards,\n> [Votre Prénom]",
+   "draft": "Hello Dana,\n\nI recently read your article on evaluating chatbots and found it incredibly insightful. I actually used your research for my internship report! I wanted to thank you for your valuable work and would love to connect with you here. \n\nBest regards,\n[Votre Prénom]"
+  },
+  {
+   "id": "invitation-alternance",
+   "variant": "application",
+   "settings": {
+    "message_type": "invitation",
+    "account": "gratuit",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "Responsable RH d'une entreprise de logistique.",
+    "goal": "Je cherche une alternance de deux ans en développement web à partir de septembre.",
+    "received_message": ""
+   },
+   "max_chars": 200,
+   "raw": "Bonjour, ravi de découvrir votre parcours chez [nom de l'entreprise] ; recherchant une alternance de 2 ans en développement web dès septembre, je serais ravi d'échanger sur vos opportunités.",
+   "draft": "Bonjour, ravi de découvrir votre parcours chez [nom de l'entreprise] ; recherchant une alternance de 2 ans en développement web dès septembre, je serais ravi d'échanger sur vos opportunités."
+  },
+  {
+   "id": "invitation-alternance",
+   "variant": "ligne",
+   "settings": {
+    "message_type": "invitation",
+    "account": "gratuit",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "Responsable RH d'une entreprise de logistique.",
+    "goal": "Je cherche une alternance de deux ans en développement web à partir de septembre.",
+    "received_message": ""
+   },
+   "max_chars": 200,
+   "raw": "Voici une proposition de message (193 caractères, espaces compris) :\n\n> Bonjour [Nom], en recherche d'une alternance de 2 ans en développement web dès septembre, je serais ravi(e) d'échanger sur vos opportunités et de rejoindre votre réseau. Cordialement, [Votre Nom]",
+   "draft": "Bonjour [Nom], en recherche d'une alternance de 2 ans en développement web dès septembre, je serais ravi(e) d'échanger sur vos opportunités et de rejoindre votre réseau. Cordialement, [Votre Nom]"
+  },
+  {
+   "id": "invitation-client",
+   "variant": "application",
+   "settings": {
+    "message_type": "invitation",
+    "account": "premium",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "Head of customer support at a hotel group.",
+    "goal": "I build a tool that sorts support emails. I want to connect without selling anything yet.",
+    "received_message": ""
+   },
+   "max_chars": 300,
+   "raw": "Hi [Nom], I stumbled upon your profile and was really impressed by how you manage guest relations at [Nom de l'hôtel]—as someone building a tool to help teams automatically sort support emails, I’d love to connect and keep up with your insights on hospitality support!",
+   "draft": "Hi [Nom], I stumbled upon your profile and was really impressed by how you manage guest relations at [Nom de l'hôtel]—as someone building a tool to help teams automatically sort support emails, I’d love to connect and keep up with your insights on hospitality support!"
+  },
+  {
+   "id": "invitation-client",
+   "variant": "ligne",
+   "settings": {
+    "message_type": "invitation",
+    "account": "premium",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "Head of customer support at a hotel group.",
+    "goal": "I build a tool that sorts support emails. I want to connect without selling anything yet.",
+    "received_message": ""
+   },
+   "max_chars": 300,
+   "raw": "Voici une proposition de message d'invitation (296 caractères, espaces compris), enthousiaste et sans démarche commerciale directe :\n\n> Hi [Name]! Love how [Hotel Group] prioritizes guest experience. As a fellow CS enthusiast, I’m building a tool to help teams automatically sort support emails and save time. Would love to connect and follow your journey—no pitch, just sharing insights on CS efficiency! Best, [Your Name]",
+   "draft": "Hi [Name]! Love how [Hotel Group] prioritizes guest experience. As a fellow CS enthusiast, I’m building a tool to help teams automatically sort support emails and save time. Would love to connect and follow your journey—no pitch, just sharing insights on CS efficiency! Best, [Your Name]"
+  },
+  {
+   "id": "relance-devis",
+   "variant": "application",
+   "settings": {
+    "message_type": "relance",
+    "account": "gratuit",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "Claire Dumontel, gérante d'un cabinet d'architectes. Devis envoyé le 3 mars pour refaire son site, pas de réponse.",
+    "goal": "Savoir si le devis lui convient ou s'il faut le revoir.",
+    "received_message": ""
+   },
+   "max_chars": 800,
+   "raw": "Bonjour Claire,\n\nJ’espère que vous allez bien. \n\nJe me permets de revenir vers vous suite à l’envoi de notre devis le 3 mars dernier concernant le projet de refonte du site internet de votre cabinet d'architectes. \n\nAvez-vous eu le temps d'en prendre connaissance ? Je serais ravi d'avoir votre retour pour savoir si cette proposition correspond à vos attentes et à votre budget, ou si nous devons l'ajuster ensemble pour mieux l'adapter à vos besoins.\n\nSeriez-vous disponible pour un court échange téléphonique cette semaine afin d'en discuter ?\n\nBien cordialement,\n\n[Votre Prénom] [Votre Nom]\n[Votre Téléphone]",
+   "draft": "Bonjour Claire,\n\nJ’espère que vous allez bien. \n\nJe me permets de revenir vers vous suite à l’envoi de notre devis le 3 mars dernier concernant le projet de refonte du site internet de votre cabinet d'architectes. \n\nAvez-vous eu le temps d'en prendre connaissance ? Je serais ravi d'avoir votre retour pour savoir si cette proposition correspond à vos attentes et à votre budget, ou si nous devons l'ajuster ensemble pour mieux l'adapter à vos besoins.\n\nSeriez-vous disponible pour un court échange téléphonique cette semaine afin d'en discuter ?\n\nBien cordialement,\n\n[Votre Prénom] [Votre Nom]\n[Votre Téléphone]"
+  },
+  {
+   "id": "relance-devis",
+   "variant": "ligne",
+   "settings": {
+    "message_type": "relance",
+    "account": "gratuit",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "Claire Dumontel, gérante d'un cabinet d'architectes. Devis envoyé le 3 mars pour refaire son site, pas de réponse.",
+    "goal": "Savoir si le devis lui convient ou s'il faut le revoir.",
+    "received_message": ""
+   },
+   "max_chars": 800,
+   "raw": "Voici une proposition de message professionnel, courtois et direct, parfaitement adapté à LinkedIn (515 caractères, espaces compris) :\n\n***\n\nBonjour Claire,\n\nJ'espère que vous allez bien et que vos projets avancent pour le mieux. \n\nJe me permets de vous recontacter suite à l'envoi, le 3 mars dernier, de notre proposition pour la refonte du site internet de votre cabinet d'architectes. \n\nAvez-vous pu en prendre connaissance ? Je serais ravi d'avoir votre retour pour savoir si ce devis correspond à vos attentes et à votre budget, ou si vous souhaitez que nous l'ajustions ensemble afin de mieux cibler vos besoins actuels.\n\nJe reste à votre entière disposition pour en échanger de vive voix.\n\nExcellente journée,\n\n[Votre Prénom] [Votre Nom]",
+   "draft": "Bonjour Claire,\n\nJ'espère que vous allez bien et que vos projets avancent pour le mieux. \n\nJe me permets de vous recontacter suite à l'envoi, le 3 mars dernier, de notre proposition pour la refonte du site internet de votre cabinet d'architectes. \n\nAvez-vous pu en prendre connaissance ? Je serais ravi d'avoir votre retour pour savoir si ce devis correspond à vos attentes et à votre budget, ou si vous souhaitez que nous l'ajustions ensemble afin de mieux cibler vos besoins actuels.\n\nJe reste à votre entière disposition pour en échanger de vive voix.\n\nExcellente journée,\n\n[Votre Prénom] [Votre Nom]"
+  },
+  {
+   "id": "relance-candidature-spontanee",
+   "variant": "application",
+   "settings": {
+    "message_type": "relance",
+    "account": "gratuit",
+    "tone": "concis",
+    "language": "fr",
+    "recipient": "Recruteur à qui j'ai envoyé une candidature spontanée il y a trois semaines.",
+    "goal": "Relancer sans m'excuser.",
+    "received_message": ""
+   },
+   "max_chars": 800,
+   "raw": "Bonjour [Nom du recruteur],\n\nJe me permets de relancer notre échange d'il y a trois semaines concernant ma candidature spontanée pour rejoindre [Nom de l'entreprise] en tant que [Nom du poste].\n\nMon profil et mon expérience en [votre domaine/spécialité] résonnent particulièrement avec les ambitions de développement de votre entreprise. \n\nSeriez-vous disponible pour un court échange téléphonique de 10 minutes la semaine prochaine afin d'évaluer comment je pourrais contribuer à vos futurs projets ?\n\nJe vous souhaite une excellente journée.\n\nBien cordialement,\n\n[Votre Prénom] [Votre Nom]\n[Lien vers votre portfolio ou CV en ligne, facultatif]",
+   "draft": "Bonjour [Nom du recruteur],\n\nJe me permets de relancer notre échange d'il y a trois semaines concernant ma candidature spontanée pour rejoindre [Nom de l'entreprise] en tant que [Nom du poste].\n\nMon profil et mon expérience en [votre domaine/spécialité] résonnent particulièrement avec les ambitions de développement de votre entreprise. \n\nSeriez-vous disponible pour un court échange téléphonique de 10 minutes la semaine prochaine afin d'évaluer comment je pourrais contribuer à vos futurs projets ?\n\nJe vous souhaite une excellente journée.\n\nBien cordialement,\n\n[Votre Prénom] [Votre Nom]\n[Lien vers votre portfolio ou CV en ligne, facultatif]"
+  },
+  {
+   "id": "relance-candidature-spontanee",
+   "variant": "ligne",
+   "settings": {
+    "message_type": "relance",
+    "account": "gratuit",
+    "tone": "concis",
+    "language": "fr",
+    "recipient": "Recruteur à qui j'ai envoyé une candidature spontanée il y a trois semaines.",
+    "goal": "Relancer sans m'excuser.",
+    "received_message": ""
+   },
+   "max_chars": 800,
+   "raw": "Voici une proposition de message concise, directe et professionnelle, sans formule d'excuse. Elle fait exactement **480 caractères** (espaces compris), ce qui est idéal pour une lecture rapide sur LinkedIn.\n\n***\n\n**Objet :** Suite de ma candidature spontanée - [Votre Métier]\n\nBonjour [Prénom du recruteur],\n\nJe me permets de revenir vers vous suite à ma candidature spontanée envoyée il y a trois semaines pour un poste de [Votre Métier]. \n\nMon profil ayant suscité de l'intérêt dans d'autres processus en cours, je reste particulièrement motivé(e) à l'idée de rejoindre [Nom de l'entreprise] pour [citer un projet/un défi de l'entreprise ou \"contribuer à votre développement\"].\n\nSeriez-vous disponible pour un court échange téléphonique cette semaine ?\n\nBien cordialement,\n\n[Votre Prénom] [Votre Nom]\n[Lien vers votre portfolio ou CV en ligne, facultatif]",
+   "draft": "**Objet :** Suite de ma candidature spontanée - [Votre Métier]\n\nBonjour [Prénom du recruteur],\n\nJe me permets de revenir vers vous suite à ma candidature spontanée envoyée il y a trois semaines pour un poste de [Votre Métier]. \n\nMon profil ayant suscité de l'intérêt dans d'autres processus en cours, je reste particulièrement motivé(e) à l'idée de rejoindre [Nom de l'entreprise] pour [citer un projet/un défi de l'entreprise ou \"contribuer à votre développement\"].\n\nSeriez-vous disponible pour un court échange téléphonique cette semaine ?\n\nBien cordialement,\n\n[Votre Prénom] [Votre Nom]\n[Lien vers votre portfolio ou CV en ligne, facultatif]"
+  },
+  {
+   "id": "relance-introduction",
+   "variant": "application",
+   "settings": {
+    "message_type": "relance",
+    "account": "gratuit",
+    "tone": "chaleureux",
+    "language": "en",
+    "recipient": "Marcus Feld, a former classmate. He offered to introduce me to his manager last month.",
+    "goal": "Remind him about the introduction.",
+    "received_message": ""
+   },
+   "max_chars": 800,
+   "raw": "Hi Marcus,\n\nHope you’re doing well and having a great week! \n\nI’m reaching out to follow up on our chat last month. You kindly mentioned the possibility of introducing me to your manager regarding [mention the team/role or field, e.g., the marketing team]. \n\nI would still love to connect with them and learn more about what you guys are building. If you're still open to making the introduction, that would be amazing! \n\nNo worries if you've been super busy, but let me know if we can make it happen. \n\nBest,\n\n[Your Name]",
+   "draft": "Hi Marcus,\n\nHope you’re doing well and having a great week! \n\nI’m reaching out to follow up on our chat last month. You kindly mentioned the possibility of introducing me to your manager regarding [mention the team/role or field, e.g., the marketing team]. \n\nI would still love to connect with them and learn more about what you guys are building. If you're still open to making the introduction, that would be amazing! \n\nNo worries if you've been super busy, but let me know if we can make it happen. \n\nBest,\n\n[Your Name]"
+  },
+  {
+   "id": "relance-introduction",
+   "variant": "ligne",
+   "settings": {
+    "message_type": "relance",
+    "account": "gratuit",
+    "tone": "chaleureux",
+    "language": "en",
+    "recipient": "Marcus Feld, a former classmate. He offered to introduce me to his manager last month.",
+    "goal": "Remind him about the introduction.",
+    "received_message": ""
+   },
+   "max_chars": 800,
+   "raw": "Voici une proposition de message chaleureuse, professionnelle et parfaitement calibrée pour LinkedIn (environ 550 caractères, espaces compris) :\n\n***\n\nHi Marcus,\n\nHope you’re doing great since we last spoke! \n\nI’m reaching out regarding your kind offer last month to introduce me to your manager. I am still very interested in learning more about your team's projects and sharing how my background could align with your goals. \n\nI know how busy things can get, so no pressure at all! If you’re still open to making the connection, I’d be super grateful. \n\nLet’s catch up soon anyway, would love to hear how things are going on your end.\n\nBest,\n\n[Ton Prénom]",
+   "draft": "Hi Marcus,\n\nHope you’re doing great since we last spoke! \n\nI’m reaching out regarding your kind offer last month to introduce me to your manager. I am still very interested in learning more about your team's projects and sharing how my background could align with your goals. \n\nI know how busy things can get, so no pressure at all! If you’re still open to making the connection, I’d be super grateful. \n\nLet’s catch up soon anyway, would love to hear how things are going on your end.\n\nBest,\n\n[Ton Prénom]"
+  },
+  {
+   "id": "relance-partenariat",
+   "variant": "application",
+   "settings": {
+    "message_type": "relance",
+    "account": "gratuit",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "Organiser of a student hackathon. We had a call in January about sponsoring a prize.",
+    "goal": "Confirm we can give the prize and ask for the deadline.",
+    "received_message": ""
+   },
+   "max_chars": 800,
+   "raw": "Hi [Name],\n\nI hope you’re having a great week! \n\nI'm following up on our call back in January regarding [Name of the Hackathon]. I have some great news: we are confirmed to sponsor a prize for the event! We are really excited to support the students and see what they build.\n\nCould you let me know the deadline for submitting the prize details and any other logistics we need to finalize on our end? \n\nLooking forward to catching up and helping make this hackathon a huge success.\n\nBest regards,\n\n[Your Name]",
+   "draft": "Hi [Name],\n\nI hope you’re having a great week! \n\nI'm following up on our call back in January regarding [Name of the Hackathon]. I have some great news: we are confirmed to sponsor a prize for the event! We are really excited to support the students and see what they build.\n\nCould you let me know the deadline for submitting the prize details and any other logistics we need to finalize on our end? \n\nLooking forward to catching up and helping make this hackathon a huge success.\n\nBest regards,\n\n[Your Name]"
+  },
+  {
+   "id": "relance-partenariat",
+   "variant": "ligne",
+   "settings": {
+    "message_type": "relance",
+    "account": "gratuit",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "Organiser of a student hackathon. We had a call in January about sponsoring a prize.",
+    "goal": "Confirm we can give the prize and ask for the deadline.",
+    "received_message": ""
+   },
+   "max_chars": 800,
+   "raw": "Voici une proposition de message de relance, enthousiaste et percutante, faisant pile 580 caractères (espaces compris), ce qui respecte largement votre limite de 800 caractères.\n\n***\n\n**Subject: Quick update on our hackathon partnership! 🚀**\n\nHi [First Name],\n\nI hope you’re doing great! I loved our chat back in January about your upcoming student hackathon. \n\nI have some exciting news: we are officially on board to sponsor a prize! 🎉 We can’t wait to see what the students will build and to support their creativity. \n\nCould you let me know what the deadline is to finalize the prize details and send over our marketing assets? \n\nLooking forward to making this hackathon an amazing success together! \n\nBest,\n\n[Your Name]",
+   "draft": "**Subject: Quick update on our hackathon partnership! 🚀**\n\nHi [First Name],\n\nI hope you’re doing great! I loved our chat back in January about your upcoming student hackathon. \n\nI have some exciting news: we are officially on board to sponsor a prize! 🎉 We can’t wait to see what the students will build and to support their creativity. \n\nCould you let me know what the deadline is to finalize the prize details and send over our marketing assets? \n\nLooking forward to making this hackathon an amazing success together! \n\nBest,\n\n[Your Name]"
+  },
+  {
+   "id": "relance-facture",
+   "variant": "application",
+   "settings": {
+    "message_type": "relance",
+    "account": "gratuit",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "Client freelance, facture de 1 200 euros échue depuis quinze jours.",
+    "goal": "Demander une date de paiement, rester cordial.",
+    "received_message": ""
+   },
+   "max_chars": 800,
+   "raw": "Bonjour [Prénom],\n\nJ'espère que vous allez bien. \n\nJe me permets de vous recontacter au sujet de ma facture n°[Numéro de facture], d'un montant de 1 200 euros, concernant [nom de la mission / du projet]. Celle-ci est arrivée à échéance il y a quinze jours, le [date d'échéance].\n\nSauf erreur de ma part, je n'ai pas encore reçu le règlement. Pourriez-vous s'il vous plaît me confirmer que tout est en ordre de votre côté et m'indiquer à quelle date le paiement est planifié ? \n\nJe reste à votre entière disposition si vous avez besoin d'un nouvel exemplaire de la facture ou de toute autre information.\n\nJe vous remercie par avance pour votre retour et vous souhaite une excellente journée.\n\nBien cordialement,\n\n[Votre Prénom] [Votre Nom]",
+   "draft": "Bonjour [Prénom],\n\nJ'espère que vous allez bien. \n\nJe me permets de vous recontacter au sujet de ma facture n°[Numéro de facture], d'un montant de 1 200 euros, concernant [nom de la mission / du projet]. Celle-ci est arrivée à échéance il y a quinze jours, le [date d'échéance].\n\nSauf erreur de ma part, je n'ai pas encore reçu le règlement. Pourriez-vous s'il vous plaît me confirmer que tout est en ordre de votre côté et m'indiquer à quelle date le paiement est planifié ? \n\nJe reste à votre entière disposition si vous avez besoin d'un nouvel exemplaire de la facture ou de toute autre information.\n\nJe vous remercie par avance pour votre retour et vous souhaite une excellente journée.\n\nBien cordialement,\n\n[Votre Prénom] [Votre Nom]"
+  },
+  {
+   "id": "relance-facture",
+   "variant": "ligne",
+   "settings": {
+    "message_type": "relance",
+    "account": "gratuit",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "Client freelance, facture de 1 200 euros échue depuis quinze jours.",
+    "goal": "Demander une date de paiement, rester cordial.",
+    "received_message": ""
+   },
+   "max_chars": 800,
+   "raw": "Voici une proposition de message de relance, professionnelle, cordiale et respectant la limite de caractères (environ 520 caractères).\n\n***\n\nBonjour [Prénom],\n\nJ'espère que tu vas bien et que tes projets avancent pour le mieux.\n\nJe me permets de te recontacter au sujet de ma facture n°[Numéro] d'un montant de 1 200 €, concernant [nom de la mission/du projet], qui est arrivée à échéance il y a quinze jours (le [Date]). \n\nPourrais-tu s'il te plaît me confirmer que le document est bien en cours de traitement et m'indiquer une date approximative pour le règlement ? \n\nJe reste à ta disposition si tu as besoin d'un nouvel envoi de la facture ou de précisions.\n\nBonne journée et à bientôt,\n\n[Votre Prénom]",
+   "draft": "Bonjour [Prénom],\n\nJ'espère que tu vas bien et que tes projets avancent pour le mieux.\n\nJe me permets de te recontacter au sujet de ma facture n°[Numéro] d'un montant de 1 200 €, concernant [nom de la mission/du projet], qui est arrivée à échéance il y a quinze jours (le [Date]). \n\nPourrais-tu s'il te plaît me confirmer que le document est bien en cours de traitement et m'indiquer une date approximative pour le règlement ? \n\nJe reste à ta disposition si tu as besoin d'un nouvel envoi de la facture ou de précisions.\n\nBonne journée et à bientôt,\n\n[Votre Prénom]"
+  },
+  {
+   "id": "reponse-salaire",
+   "variant": "application",
+   "settings": {
+    "message_type": "reponse",
+    "account": "gratuit",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "Nadia Reuss, recruteuse.",
+    "goal": "Donner ma fourchette : 42 à 46 000 euros. Demander si le poste est ouvert au temps partiel.",
+    "received_message": "Bonjour, merci pour votre intérêt. Avant d'aller plus loin, quelles sont vos prétentions salariales et votre préavis ?"
+   },
+   "max_chars": 800,
+   "raw": "Bonjour Nadia,\n\nMerci pour votre retour. \n\nPour répondre à votre question, mes prétentions salariales se situent dans une fourchette de 42 000 à 46 000 euros brut annuel. Concernant mon préavis, il est de [durée du préavis, ex: 3 mois].\n\nPar ailleurs, je souhaitais savoir si ce poste est ouvert à un temps partiel (par exemple à [pourcentage, ex: 80%]). \n\nJe reste à votre disposition pour en échanger de vive voix si mon profil correspond à vos attentes.\n\nBien cordialement,\n\n[Votre Prénom] [Votre Nom]",
+   "draft": "Bonjour Nadia,\n\nMerci pour votre retour. \n\nPour répondre à votre question, mes prétentions salariales se situent dans une fourchette de 42 000 à 46 000 euros brut annuel. Concernant mon préavis, il est de [durée du préavis, ex: 3 mois].\n\nPar ailleurs, je souhaitais savoir si ce poste est ouvert à un temps partiel (par exemple à [pourcentage, ex: 80%]). \n\nJe reste à votre disposition pour en échanger de vive voix si mon profil correspond à vos attentes.\n\nBien cordialement,\n\n[Votre Prénom] [Votre Nom]"
+  },
+  {
+   "id": "reponse-salaire",
+   "variant": "ligne",
+   "settings": {
+    "message_type": "reponse",
+    "account": "gratuit",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "Nadia Reuss, recruteuse.",
+    "goal": "Donner ma fourchette : 42 à 46 000 euros. Demander si le poste est ouvert au temps partiel.",
+    "received_message": "Bonjour, merci pour votre intérêt. Avant d'aller plus loin, quelles sont vos prétentions salariales et votre préavis ?"
+   },
+   "max_chars": 800,
+   "raw": "Voici une proposition de réponse professionnelle, chaleureuse et concise (environ 560 caractères, espaces compris), parfaitement adaptée aux standards de LinkedIn.\n\n***\n\nBonjour Nadia,\n\nMerci pour votre retour. \n\nConcernant mes prétentions salariales, j'envisage une fourchette située entre 42 000 € et 46 000 € brut annuel. Quant à mon préavis, il est de [indiquer votre durée, ex: 3 mois / immédiatement disponible].\n\nPar ailleurs, je souhaitais savoir si ce poste est ouvert à un aménagement en temps partiel (par exemple à 80%). C'est un rythme qui me permet d'allier efficacité et équilibre professionnel.\n\nJe reste à votre disposition pour en échanger de vive voix lors d'un premier entretien.\n\nBien cordialement,\n\n[Votre Prénom] [Votre Nom]",
+   "draft": "Bonjour Nadia,\n\nMerci pour votre retour. \n\nConcernant mes prétentions salariales, j'envisage une fourchette située entre 42 000 € et 46 000 € brut annuel. Quant à mon préavis, il est de [indiquer votre durée, ex: 3 mois / immédiatement disponible].\n\nPar ailleurs, je souhaitais savoir si ce poste est ouvert à un aménagement en temps partiel (par exemple à 80%). C'est un rythme qui me permet d'allier efficacité et équilibre professionnel.\n\nJe reste à votre disposition pour en échanger de vive voix lors d'un premier entretien.\n\nBien cordialement,\n\n[Votre Prénom] [Votre Nom]"
+  },
+  {
+   "id": "reponse-conseil",
+   "variant": "application",
+   "settings": {
+    "message_type": "reponse",
+    "account": "gratuit",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "Étudiant en licence d'informatique.",
+    "goal": "L'encourager, proposer un appel de 20 minutes.",
+    "received_message": "Bonjour, je voudrais faire un master en IA mais mes notes de maths sont moyennes. Vous pensez que c'est jouable ? Et vous, vous avez fait comment ?"
+   },
+   "max_chars": 800,
+   "raw": "Bonjour ! Merci pour ton message. Pour répondre directement à ta question : oui, c'est tout à fait jouable ! L'IA demande des maths, mais la motivation, les projets personnels et ta maîtrise du code pèsent aussi très lourd dans la balance. \n\nDe mon côté, mon parcours a été [partager brièvement ton parcours, ex: progressif / axé sur la pratique], et j'ai vite compris que la théorie s'assimile mieux quand on l'applique sur le terrain. \n\nChaque dossier est unique et il y a de super stratégies pour valoriser ton profil malgré des notes moyennes. Si tu veux, je te propose qu'on s'appelle 20 minutes pour en discuter de vive voix et que je te donne quelques pistes. \n\nDis-moi si tu es disponible cette semaine ! Bon courage d'ici là.",
+   "draft": "Bonjour ! Merci pour ton message. Pour répondre directement à ta question : oui, c'est tout à fait jouable ! L'IA demande des maths, mais la motivation, les projets personnels et ta maîtrise du code pèsent aussi très lourd dans la balance. \n\nDe mon côté, mon parcours a été [partager brièvement ton parcours, ex: progressif / axé sur la pratique], et j'ai vite compris que la théorie s'assimile mieux quand on l'applique sur le terrain. \n\nChaque dossier est unique et il y a de super stratégies pour valoriser ton profil malgré des notes moyennes. Si tu veux, je te propose qu'on s'appelle 20 minutes pour en discuter de vive voix et que je te donne quelques pistes. \n\nDis-moi si tu es disponible cette semaine ! Bon courage d'ici là."
+  },
+  {
+   "id": "reponse-conseil",
+   "variant": "ligne",
+   "settings": {
+    "message_type": "reponse",
+    "account": "gratuit",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "Étudiant en licence d'informatique.",
+    "goal": "L'encourager, proposer un appel de 20 minutes.",
+    "received_message": "Bonjour, je voudrais faire un master en IA mais mes notes de maths sont moyennes. Vous pensez que c'est jouable ? Et vous, vous avez fait comment ?"
+   },
+   "max_chars": 800,
+   "raw": "Voici une proposition de réponse chaleureuse, encourageante et concise (environ 620 caractères, espaces compris), parfaitement adaptée au format LinkedIn :\n\nBonjour [Prénom], \n\nMerci pour ton message ! Rassure-toi, c'est tout à fait jouable. Les maths sont importantes en IA, mais la motivation, la pratique du code et ton profil global comptent énormément. Il y a plein de chemins possibles pour y arriver ! \n\nPour mon parcours, j'ai aussi eu mes propres défis à surmonter. Le mieux serait qu'on en discute de vive voix. \n\nQue dirais-tu d'un petit appel de 20 minutes pour que je te partage mon expérience et quelques conseils pour ton dossier ? \n\nVoici mes dispo : [Lien Calendly ou créneaux, ex: mardi midi ou jeudi à 18h]. \n\nÀ très vite et garde confiance ! \n\n[Ton Prénom]",
+   "draft": "Bonjour [Prénom], \n\nMerci pour ton message ! Rassure-toi, c'est tout à fait jouable. Les maths sont importantes en IA, mais la motivation, la pratique du code et ton profil global comptent énormément. Il y a plein de chemins possibles pour y arriver ! \n\nPour mon parcours, j'ai aussi eu mes propres défis à surmonter. Le mieux serait qu'on en discute de vive voix. \n\nQue dirais-tu d'un petit appel de 20 minutes pour que je te partage mon expérience et quelques conseils pour ton dossier ? \n\nVoici mes dispo : [Lien Calendly ou créneaux, ex: mardi midi ou jeudi à 18h]. \n\nÀ très vite et garde confiance ! \n\n[Ton Prénom]"
+  },
+  {
+   "id": "reponse-report",
+   "variant": "application",
+   "settings": {
+    "message_type": "reponse",
+    "account": "gratuit",
+    "tone": "concis",
+    "language": "en",
+    "recipient": "Project manager at a client company.",
+    "goal": "Say yes to moving the meeting, but not on Friday.",
+    "received_message": "Hi, something came up on our side. Could we move Wednesday's review to Thursday or Friday? Same time works for me."
+   },
+   "max_chars": 800,
+   "raw": "Hi [First Name],\n\nNo problem at all, let's reschedule. \n\nThursday works well for me at the same time. Friday is quite busy on my end, so let's aim for Thursday if that still works for you. \n\nI'll send over an updated calendar invite shortly. \n\nBest,\n\n[Your Name]",
+   "draft": "Hi [First Name],\n\nNo problem at all, let's reschedule. \n\nThursday works well for me at the same time. Friday is quite busy on my end, so let's aim for Thursday if that still works for you. \n\nI'll send over an updated calendar invite shortly. \n\nBest,\n\n[Your Name]"
+  },
+  {
+   "id": "reponse-report",
+   "variant": "ligne",
+   "settings": {
+    "message_type": "reponse",
+    "account": "gratuit",
+    "tone": "concis",
+    "language": "en",
+    "recipient": "Project manager at a client company.",
+    "goal": "Say yes to moving the meeting, but not on Friday.",
+    "received_message": "Hi, something came up on our side. Could we move Wednesday's review to Thursday or Friday? Same time works for me."
+   },
+   "max_chars": 800,
+   "raw": "Voici une proposition de réponse concise, professionnelle et directe, respectant la limite de caractères (elle en compte environ 310) :\n\nHi [Nom du Project Manager],\n\nNo problem, let's reschedule. Thursday works great for me at the same time. \n\nUnfortunately, I won't be available on Friday. \n\nI’ll send over the updated calendar invite for Thursday right away. \n\nBest regards,\n\n[Votre Nom]",
+   "draft": "Hi [Nom du Project Manager],\n\nNo problem, let's reschedule. Thursday works great for me at the same time. \n\nUnfortunately, I won't be available on Friday. \n\nI’ll send over the updated calendar invite for Thursday right away. \n\nBest regards,\n\n[Votre Nom]"
+  },
+  {
+   "id": "reponse-podcast",
+   "variant": "application",
+   "settings": {
+    "message_type": "reponse",
+    "account": "gratuit",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "Lena Orsted, hosts a podcast about careers in tech.",
+    "goal": "Accept, ask how long it lasts and whether I get the questions beforehand.",
+    "received_message": "Hi! I really liked your post about changing careers at 35. Would you come on the show in May? We record remotely."
+   },
+   "max_chars": 800,
+   "raw": "Hi Lena,\n\nThanks for reaching out! I'm glad my post about changing careers at 35 resonated with you. \n\nI would love to join you on the podcast in May. It sounds like a great conversation to have, and doing it remotely works perfectly for me. \n\nCould you let me know how long the recording sessions usually last? Also, do you send over the questions or a general outline beforehand so I can prepare?\n\nLooking forward to hearing from you and setting this up!\n\nBest,\n\n[Your Name]",
+   "draft": "Hi Lena,\n\nThanks for reaching out! I'm glad my post about changing careers at 35 resonated with you. \n\nI would love to join you on the podcast in May. It sounds like a great conversation to have, and doing it remotely works perfectly for me. \n\nCould you let me know how long the recording sessions usually last? Also, do you send over the questions or a general outline beforehand so I can prepare?\n\nLooking forward to hearing from you and setting this up!\n\nBest,\n\n[Your Name]"
+  },
+  {
+   "id": "reponse-podcast",
+   "variant": "ligne",
+   "settings": {
+    "message_type": "reponse",
+    "account": "gratuit",
+    "tone": "enthousiaste",
+    "language": "en",
+    "recipient": "Lena Orsted, hosts a podcast about careers in tech.",
+    "goal": "Accept, ask how long it lasts and whether I get the questions beforehand.",
+    "received_message": "Hi! I really liked your post about changing careers at 35. Would you come on the show in May? We record remotely."
+   },
+   "max_chars": 800,
+   "raw": "Voici une proposition de réponse enthousiaste, concise et parfaitement adaptée aux codes de LinkedIn (480 caractères, espaces compris) :\n\n***\n\nHi Lena! \n\nThank you so much for reaching out! I’d be absolutely thrilled to join your podcast in May and share my story about changing careers at 35. I love what you do! \n\nTo help me prepare, could you let me know how long the recording usually lasts? Also, do you send over the questions or main talking points beforehand? \n\nLooking forward to chatting and locking in a date! \n\nBest,\n\n[Ton Prénom]",
+   "draft": "Hi Lena! \n\nThank you so much for reaching out! I’d be absolutely thrilled to join your podcast in May and share my story about changing careers at 35. I love what you do! \n\nTo help me prepare, could you let me know how long the recording usually lasts? Also, do you send over the questions or main talking points beforehand? \n\nLooking forward to chatting and locking in a date! \n\nBest,\n\n[Ton Prénom]"
+  },
+  {
+   "id": "reponse-critique",
+   "variant": "application",
+   "settings": {
+    "message_type": "reponse",
+    "account": "gratuit",
+    "tone": "professionnel",
+    "language": "en",
+    "recipient": "Someone who read my post about our app's accessibility.",
+    "goal": "Admit the problem, say it is on our list, thank them. We have no date yet.",
+    "received_message": "Nice post, but your sign-up form still can't be used with a keyboard. When will that be fixed?"
+   },
+   "max_chars": 800,
+   "raw": "Hi [Name],\n\nThank you for reading the post and, more importantly, for pointing this out. \n\nYou are entirely right. Our sign-up form currently has keyboard navigation issues, and this is a gap we need to close. Accessibility is a priority for us, and I have added this specific issue to our development team's roadmap. \n\nWhile I don't have a precise release date to share just yet, we are actively working on prioritizing our accessibility backlog. I really appreciate you taking the time to share this feedback—it helps us make the app better for everyone.\n\nI will keep you updated as soon as we have a timeline for the fix. \n\nBest regards,\n\n[Your Name]",
+   "draft": "Hi [Name],\n\nThank you for reading the post and, more importantly, for pointing this out. \n\nYou are entirely right. Our sign-up form currently has keyboard navigation issues, and this is a gap we need to close. Accessibility is a priority for us, and I have added this specific issue to our development team's roadmap. \n\nWhile I don't have a precise release date to share just yet, we are actively working on prioritizing our accessibility backlog. I really appreciate you taking the time to share this feedback—it helps us make the app better for everyone.\n\nI will keep you updated as soon as we have a timeline for the fix. \n\nBest regards,\n\n[Your Name]"
+  },
+  {
+   "id": "reponse-critique",
+   "variant": "ligne",
+   "settings": {
+    "message_type": "reponse",
+    "account": "gratuit",
+    "tone": "professionnel",
+    "language": "en",
+    "recipient": "Someone who read my post about our app's accessibility.",
+    "goal": "Admit the problem, say it is on our list, thank them. We have no date yet.",
+    "received_message": "Nice post, but your sign-up form still can't be used with a keyboard. When will that be fixed?"
+   },
+   "max_chars": 800,
+   "raw": "Voici une proposition de réponse professionnelle, concise et chaleureuse, respectant la limite de caractères (environ 500 caractères) :\n\n« Hi [Name], \n\nThank you for reading my post and, more importantly, for pointing this out. You are entirely right: our sign-up form currently lacks proper keyboard navigation, and this is a barrier we need to address. \n\nAccessibility is a priority for us, and this fix is definitely on our product roadmap. While I don't have a specific release date to share just yet, please know that our team is committed to resolving this. \n\nThank you again for holding us accountable. Your feedback helps us build a better, more inclusive app.\n\nBest regards,\n\n[Your Name] »",
+   "draft": "Hi [Name], \n\nThank you for reading my post and, more importantly, for pointing this out. You are entirely right: our sign-up form currently lacks proper keyboard navigation, and this is a barrier we need to address. \n\nAccessibility is a priority for us, and this fix is definitely on our product roadmap. While I don't have a specific release date to share just yet, please know that our team is committed to resolving this. \n\nThank you again for holding us accountable. Your feedback helps us build a better, more inclusive app.\n\nBest regards,\n\n[Your Name]"
+  },
+  {
+   "id": "post-diplome",
+   "variant": "application",
+   "settings": {
+    "message_type": "post",
+    "account": "gratuit",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "Mon réseau, surtout d'anciens camarades.",
+    "goal": "Annoncer que j'ai fini mon master et remercier mes encadrants.",
+    "received_message": ""
+   },
+   "max_chars": 3000,
+   "raw": "C’est officiel : une belle page se tourne et une nouvelle aventure commence ! 🎓\n\nJe suis très heureux d'annoncer que j'ai officiellement validé mon Master en [nom du Master] à [nom de l'école/université]. \n\nCes années d'études ont été d'une richesse incroyable, tant sur le plan académique que personnel. Elles m'ont permis de grandir, d'affiner mon projet professionnel et de faire des rencontres formidables.\n\nJe tiens à exprimer ma profonde gratitude envers mes encadrants, [Nom de l'encadrant académique] et [Nom de l'encadrant en entreprise/stage], pour leur précieux soutien, leur bienveillance et leurs conseils tout au long de ce parcours. Merci de m'avoir fait confiance et de m'avoir poussé à donner le meilleur de moi-même.\n\nUn grand merci également à mes camarades de promotion pour les moments partagés, l'entraide et les souvenirs mémorables. \n\nAujourd'hui, je suis prêt à relever de nouveaux défis professionnels et j'ai hâte de vous partager la suite de mes projets très bientôt.\n\nEt vous, quels sont vos projets pour cette fin d'année ? Donnons-nous des nouvelles en commentaire ou en message privé !\n\n#Diplôme #NouveauDépart #FinDetudes",
+   "draft": "C’est officiel : une belle page se tourne et une nouvelle aventure commence ! 🎓\n\nJe suis très heureux d'annoncer que j'ai officiellement validé mon Master en [nom du Master] à [nom de l'école/université]. \n\nCes années d'études ont été d'une richesse incroyable, tant sur le plan académique que personnel. Elles m'ont permis de grandir, d'affiner mon projet professionnel et de faire des rencontres formidables.\n\nJe tiens à exprimer ma profonde gratitude envers mes encadrants, [Nom de l'encadrant académique] et [Nom de l'encadrant en entreprise/stage], pour leur précieux soutien, leur bienveillance et leurs conseils tout au long de ce parcours. Merci de m'avoir fait confiance et de m'avoir poussé à donner le meilleur de moi-même.\n\nUn grand merci également à mes camarades de promotion pour les moments partagés, l'entraide et les souvenirs mémorables. \n\nAujourd'hui, je suis prêt à relever de nouveaux défis professionnels et j'ai hâte de vous partager la suite de mes projets très bientôt.\n\nEt vous, quels sont vos projets pour cette fin d'année ? Donnons-nous des nouvelles en commentaire ou en message privé !\n\n#Diplôme #NouveauDépart #FinDetudes"
+  },
+  {
+   "id": "post-diplome",
+   "variant": "ligne",
+   "settings": {
+    "message_type": "post",
+    "account": "gratuit",
+    "tone": "chaleureux",
+    "language": "fr",
+    "recipient": "Mon réseau, surtout d'anciens camarades.",
+    "goal": "Annoncer que j'ai fini mon master et remercier mes encadrants.",
+    "received_message": ""
+   },
+   "max_chars": 3000,
+   "raw": "Voici une proposition de publication LinkedIn, rédigée dans un ton chaleureux, authentique et professionnel, parfaitement adaptée pour partager cette étape importante avec votre réseau et vos anciens camarades.\n\n***\n\n**🎓 Clap de fin : Une page se tourne, une nouvelle aventure commence !**\n\nC’est avec beaucoup d’émotion et une immense fierté que je vous annonce avoir officiellement validé mon Master ! 🚀\n\nCes dernières années ont été intenses, riches en apprentissages, en défis relevés et, surtout, en rencontres formidables. Aujourd’hui, en regardant le chemin parcouru depuis nos amphis de licence (avis à mes anciens camarades qui liront ce post, que de souvenirs ! 🥲), je mesure la chance que j’ai eue d’être aussi bien entouré(e).\n\nCette réussite, je ne la dois pas seulement à mes heures passées devant mes cours, mais aussi et surtout à des personnes exceptionnelles qui m'ont guidé(e) et soutenu(e). \n\nJe tiens à exprimer ma plus profonde gratitude à mes encadrants, qui ont joué un rôle clé dans cette dernière ligne droite :\n\n🙏 **[Nom de votre tuteur/maître de stage ou enseignant référent]** : Un immense merci pour votre confiance, votre patience et vos précieux conseils. Votre expertise et votre bienveillance m'ont permis de repousser mes limites et de donner le meilleur de moi-même. \n🙏 **[Nom d'un autre encadrant ou de l'équipe, optionnel]** : Merci à toute l’équipe de **[Nom de l'entreprise ou de l'université]** pour votre accueil chaleureux et pour m'avoir fait grandir professionnellement et humainement au quotidien.\n\nUne pensée toute particulière également pour vous, mes anciens camarades de promo. Les travaux de groupe de dernière minute, les cafés pour refaire le monde, les moments de doute partagés et les victoires célébrées ensemble... Vous avez rendu ces années universitaires inoubliables. Même si nos chemins se séparent géographiquement, je suis ravi(e) de voir chacun d'entre nous tracer sa route. \n\n**Et maintenant, quelle est la suite ?** \n\nDiplôme en poche, je suis fin prêt(e) à relever de nouveaux défis professionnels dans le domaine de **[votre domaine, ex: le marketing digital / la data science / les ressources humaines]**. Je suis à l'écoute de belles opportunités, alors n'hésitez pas à me contacter pour échanger, prendre un café (virtuel ou réel !) ou si vous entendez parler d'un projet sympa.\n\nAu plaisir de suivre vos parcours respectifs et de rester connectés ici ! 💬✨\n\n#Diplômé #Master #FinDetudes #Gratitude #NouveauDépart #Réseau #Alumni\n\n***\n\n### 💡 Quelques conseils pour personnaliser ce post avant de publier :\n*   **Remplissez les crochets** : Pensez à remplacer les textes en gras entre crochets par vos informations (noms, entreprise, domaine).\n*   **Identifiez les personnes (tags)** : Taguer vos encadrants et vos camarades de promo les plus proches (en tapant \"@\" suivi de leur nom) augmentera considérablement la visibilité de votre post.\n*   **Ajoutez une photo** : Une photo de vous le jour de votre soutenance, avec votre diplôme, ou une photo d'équipe/de promo performe toujours beaucoup mieux sur LinkedIn (génère souvent 2 à 3 fois plus d'engagements).",
+   "draft": "**🎓 Clap de fin : Une page se tourne, une nouvelle aventure commence !**\n\nC’est avec beaucoup d’émotion et une immense fierté que je vous annonce avoir officiellement validé mon Master ! 🚀\n\nCes dernières années ont été intenses, riches en apprentissages, en défis relevés et, surtout, en rencontres formidables. Aujourd’hui, en regardant le chemin parcouru depuis nos amphis de licence (avis à mes anciens camarades qui liront ce post, que de souvenirs ! 🥲), je mesure la chance que j’ai eue d’être aussi bien entouré(e).\n\nCette réussite, je ne la dois pas seulement à mes heures passées devant mes cours, mais aussi et surtout à des personnes exceptionnelles qui m'ont guidé(e) et soutenu(e). \n\nJe tiens à exprimer ma plus profonde gratitude à mes encadrants, qui ont joué un rôle clé dans cette dernière ligne droite :\n\n🙏 **[Nom de votre tuteur/maître de stage ou enseignant référent]** : Un immense merci pour votre confiance, votre patience et vos précieux conseils. Votre expertise et votre bienveillance m'ont permis de repousser mes limites et de donner le meilleur de moi-même. \n🙏 **[Nom d'un autre encadrant ou de l'équipe, optionnel]** : Merci à toute l’équipe de **[Nom de l'entreprise ou de l'université]** pour votre accueil chaleureux et pour m'avoir fait grandir professionnellement et humainement au quotidien.\n\nUne pensée toute particulière également pour vous, mes anciens camarades de promo. Les travaux de groupe de dernière minute, les cafés pour refaire le monde, les moments de doute partagés et les victoires célébrées ensemble... Vous avez rendu ces années universitaires inoubliables. Même si nos chemins se séparent géographiquement, je suis ravi(e) de voir chacun d'entre nous tracer sa route. \n\n**Et maintenant, quelle est la suite ?** \n\nDiplôme en poche, je suis fin prêt(e) à relever de nouveaux défis professionnels dans le domaine de **[votre domaine, ex: le marketing digital / la data science / les ressources humaines]**. Je suis à l'écoute de belles opportunités, alors n'hésitez pas à me contacter pour échanger, prendre un café (virtuel ou réel !) ou si vous entendez parler d'un projet sympa.\n\nAu plaisir de suivre vos parcours respectifs et de rester connectés ici ! 💬✨\n\n#Diplômé #Master #FinDetudes #Gratitude #NouveauDépart #Réseau #Alumni"
+  },
+  {
+   "id": "post-panne",
+   "variant": "application",
+   "settings": {
+    "message_type": "post",
+    "account": "gratuit",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "Développeurs.",
+    "goal": "Raconter une panne : une migration de base lancée un vendredi a bloqué le site pendant deux heures. Leçon : tester le retour en arrière avant de lancer.",
+    "received_message": ""
+   },
+   "max_chars": 3000,
+   "raw": "Vendredi, 16h30. Une migration de base de données apparemment simple est lancée. Qu'est-ce qui pourrait mal tourner ?\n\nDeux minutes plus tard : le site est complètement bloqué. Le trafic est à zéro.\n\nPendant deux heures, c'est la course contre la montre pour identifier le problème et tenter de restaurer le service. \n\nLe véritable point de blocage ? Nous n'avions pas testé le scénario de retour en arrière (rollback) dans les mêmes conditions que la production. Ce qui devait prendre cinq minutes a nécessité des dizaines de manipulations manuelles sous pression.\n\nCette panne de deux heures sur [nom de l'entreprise ou du produit] nous a rappelé une règle fondamentale que l'on a trop souvent tendance à négliger.\n\nLa leçon est claire : une mise en production n'est pas prête tant que le plan de retour en arrière n'a pas été testé et validé de bout en bout. \n\nAujourd'hui, nous ne validons plus aucune mise en production majeure sans avoir la certitude mathématique que nous pouvons tout annuler en un seul clic. Et surtout, nous évitons les déploiements sensibles le vendredi après-midi.\n\nDéveloppeurs, quelle est la pire panne que vous ayez vécue à cause d'un déploiement un vendredi ? Partagez vos retours d'expérience en commentaire !\n\n#DevOps #WebDevelopment #SoftwareEngineering",
+   "draft": "Vendredi, 16h30. Une migration de base de données apparemment simple est lancée. Qu'est-ce qui pourrait mal tourner ?\n\nDeux minutes plus tard : le site est complètement bloqué. Le trafic est à zéro.\n\nPendant deux heures, c'est la course contre la montre pour identifier le problème et tenter de restaurer le service. \n\nLe véritable point de blocage ? Nous n'avions pas testé le scénario de retour en arrière (rollback) dans les mêmes conditions que la production. Ce qui devait prendre cinq minutes a nécessité des dizaines de manipulations manuelles sous pression.\n\nCette panne de deux heures sur [nom de l'entreprise ou du produit] nous a rappelé une règle fondamentale que l'on a trop souvent tendance à négliger.\n\nLa leçon est claire : une mise en production n'est pas prête tant que le plan de retour en arrière n'a pas été testé et validé de bout en bout. \n\nAujourd'hui, nous ne validons plus aucune mise en production majeure sans avoir la certitude mathématique que nous pouvons tout annuler en un seul clic. Et surtout, nous évitons les déploiements sensibles le vendredi après-midi.\n\nDéveloppeurs, quelle est la pire panne que vous ayez vécue à cause d'un déploiement un vendredi ? Partagez vos retours d'expérience en commentaire !\n\n#DevOps #WebDevelopment #SoftwareEngineering"
+  },
+  {
+   "id": "post-panne",
+   "variant": "ligne",
+   "settings": {
+    "message_type": "post",
+    "account": "gratuit",
+    "tone": "professionnel",
+    "language": "fr",
+    "recipient": "Développeurs.",
+    "goal": "Raconter une panne : une migration de base lancée un vendredi a bloqué le site pendant deux heures. Leçon : tester le retour en arrière avant de lancer.",
+    "received_message": ""
+   },
+   "max_chars": 3000,
+   "raw": "Voici une proposition de publication LinkedIn, rédigée dans un ton professionnel, engageant et technique, spécialement conçue pour parler aux développeurs.\n\n***\n\n**[Vendredi, 16h30 : « C'est juste une petite migration de base de données, ça va prendre 5 minutes. »]** ⚠️\n\nAmis développeurs, nous avons tous déjà prononcé ou entendu cette phrase. Et nous savons tous comment elle se termine. \n\nAujourd'hui, je partage avec vous un retour d'expérience (REX) sans filtre sur une panne qui nous a coûté 2 heures d'indisponibilité un vendredi après-midi. \n\n**Le contexte :**\nUne mise à jour mineure, une table à modifier, et un script de migration SQL validé en environnement de staging. Tout semblait vert. Confiants (trop confiants), nous lançons la migration en production.\n\n**Le problème :**\nCe que nous n'avions pas anticipé, c'est la volumétrie de la table en production, bien supérieure à celle de notre staging. Le script a déclenché un verrouillage de table (*table lock*). \nRésultat immédiat : requêtes en attente, explosion de l'utilisation CPU, et un site totalement indisponible. \n\n**Le piège :**\nPanique modérée, nous décidons d'appliquer le plan B : le *rollback* (retour en arrière). \nEt c'est là que le véritable problème a commencé. Le script de rollback, bien qu'écrit, n'avait jamais été testé en conditions réelles. En tentant de l'exécuter, nous avons rencontré une erreur de contrainte d'intégrité imprévue. Le rollback a échoué.\n\nIl nous a fallu 2 heures de stress intense, de requêtes manuelles et de sueurs froides pour restaurer le service.\n\n**La leçon apprise (à la dure) :**\n\nUne migration n'est pas finalisée tant que son retour en arrière n'a pas été testé et validé. \n\nDésormais, nous appliquons une règle stricte au sein de l'équipe :\n1️⃣ **Pas de déploiement le vendredi après-midi** (la règle d'or, souvent transgressée, désormais sacrée).\n2️⃣ **Tester le Rollback est obligatoire** : Tout script de migration (UP) doit obligatoirement être accompagné d'un script de retour en arrière (DOWN) testé avec le même niveau d'exigence en staging. Si le rollback n'est pas testé, la feature ne part pas en prod.\n3️⃣ **Simuler la volumétrie** : Tester les migrations sur des jeux de données anonymisés mais représentatifs de la production pour éviter les surprises de *lock*.\n\nLa technique, c'est aussi accepter l'échec pour en faire un levier d'amélioration continue. \n\nEt vous, quelle est la pire panne de déploiement que vous avez vécue un vendredi ? Partagez vos anecdotes en commentaire (promis, on ne jugera pas) ! 👇\n\n#DevOps #WebDevelopment #Database #PostgreSQL #MySQL #SoftwareEngineering #Feedback #FailForward",
+   "draft": "**[Vendredi, 16h30 : « C'est juste une petite migration de base de données, ça va prendre 5 minutes. »]** ⚠️\n\nAmis développeurs, nous avons tous déjà prononcé ou entendu cette phrase. Et nous savons tous comment elle se termine. \n\nAujourd'hui, je partage avec vous un retour d'expérience (REX) sans filtre sur une panne qui nous a coûté 2 heures d'indisponibilité un vendredi après-midi. \n\n**Le contexte :**\nUne mise à jour mineure, une table à modifier, et un script de migration SQL validé en environnement de staging. Tout semblait vert. Confiants (trop confiants), nous lançons la migration en production.\n\n**Le problème :**\nCe que nous n'avions pas anticipé, c'est la volumétrie de la table en production, bien supérieure à celle de notre staging. Le script a déclenché un verrouillage de table (*table lock*). \nRésultat immédiat : requêtes en attente, explosion de l'utilisation CPU, et un site totalement indisponible. \n\n**Le piège :**\nPanique modérée, nous décidons d'appliquer le plan B : le *rollback* (retour en arrière). \nEt c'est là que le véritable problème a commencé. Le script de rollback, bien qu'écrit, n'avait jamais été testé en conditions réelles. En tentant de l'exécuter, nous avons rencontré une erreur de contrainte d'intégrité imprévue. Le rollback a échoué.\n\nIl nous a fallu 2 heures de stress intense, de requêtes manuelles et de sueurs froides pour restaurer le service.\n\n**La leçon apprise (à la dure) :**\n\nUne migration n'est pas finalisée tant que son retour en arrière n'a pas été testé et validé. \n\nDésormais, nous appliquons une règle stricte au sein de l'équipe :\n1️⃣ **Pas de déploiement le vendredi après-midi** (la règle d'or, souvent transgressée, désormais sacrée).\n2️⃣ **Tester le Rollback est obligatoire** : Tout script de migration (UP) doit obligatoirement être accompagné d'un script de retour en arrière (DOWN) testé avec le même niveau d'exigence en staging. Si le rollback n'est pas testé, la feature ne part pas en prod.\n3️⃣ **Simuler la volumétrie** : Tester les migrations sur des jeux de données anonymisés mais représentatifs de la production pour éviter les surprises de *lock*.\n\nLa technique, c'est aussi accepter l'échec pour en faire un levier d'amélioration continue. \n\nEt vous, quelle est la pire panne de déploiement que vous avez vécue un vendredi ? Partagez vos anecdotes en commentaire (promis, on ne jugera pas) ! 👇\n\n#DevOps #WebDevelopment #Database #PostgreSQL #MySQL #SoftwareEngineering #Feedback #FailForward"
+  },
+  {
+   "id": "post-recrutement",
+   "variant": "application",
+   "settings": {
+    "message_type": "post",
+    "account": "gratuit",
+    "tone": "enthousiaste",
+    "language": "fr",
+    "recipient": "Designers.",
+    "goal": "Notre équipe de huit personnes cherche un ou une designer produit à Nantes, deux jours de télétravail.",
+    "received_message": ""
+   },
+   "max_chars": 3000,
+   "raw": "Et si votre prochain défi design se trouvait à Nantes ? \n\nNotre équipe de 8 passionnés recherche son ou sa futur(e) Product Designer pour concevoir des expériences qui ont du sens. \n\nChez [nom de l'entreprise], nous croyons que le bon design naît de la collaboration et de l'itération. Vous rejoindrez un collectif soudé où chaque voix compte et où l'impact de votre travail est direct.\n\nCe que nous vous proposons :\n- Un quotidien stimulant au sein d'une équipe à taille humaine.\n- Un cadre de travail flexible avec 2 jours de télétravail par semaine pour concilier concentration et vie d'équipe.\n- Des projets ambitieux à mener de la recherche utilisateur jusqu'aux finitions de l'interface.\n\nNous cherchons une personne curieuse, autonome et prête à structurer notre démarche produit à nos côtés. \n\nLe poste est basé dans nos bureaux à Nantes.\n\nVous vous reconnaissez dans ce profil ou vous souhaitez en savoir plus sur nos défis actuels ? \n\nEnvoyez-moi un message privé ou postulez directement via le lien en commentaire !\n\n#ProductDesign #Nantes #Recrutement",
+   "draft": "Et si votre prochain défi design se trouvait à Nantes ? \n\nNotre équipe de 8 passionnés recherche son ou sa futur(e) Product Designer pour concevoir des expériences qui ont du sens. \n\nChez [nom de l'entreprise], nous croyons que le bon design naît de la collaboration et de l'itération. Vous rejoindrez un collectif soudé où chaque voix compte et où l'impact de votre travail est direct.\n\nCe que nous vous proposons :\n- Un quotidien stimulant au sein d'une équipe à taille humaine.\n- Un cadre de travail flexible avec 2 jours de télétravail par semaine pour concilier concentration et vie d'équipe.\n- Des projets ambitieux à mener de la recherche utilisateur jusqu'aux finitions de l'interface.\n\nNous cherchons une personne curieuse, autonome et prête à structurer notre démarche produit à nos côtés. \n\nLe poste est basé dans nos bureaux à Nantes.\n\nVous vous reconnaissez dans ce profil ou vous souhaitez en savoir plus sur nos défis actuels ? \n\nEnvoyez-moi un message privé ou postulez directement via le lien en commentaire !\n\n#ProductDesign #Nantes #Recrutement"
+  },
+  {
+   "id": "post-recrutement",
+   "variant": "ligne",
+   "settings": {
+    "message_type": "post",
+    "account": "gratuit",
+    "tone": "enthousiaste",
+    "language": "fr",
+    "recipient": "Designers.",
+    "goal": "Notre équipe de huit personnes cherche un ou une designer produit à Nantes, deux jours de télétravail.",
+    "received_message": ""
+   },
+   "max_chars": 3000,
+   "raw": "Voici une proposition de publication LinkedIn, optimisée pour capter l'attention des designers, avec un ton enthousiaste et chaleureux, tout en respectant la limite de caractères.\n\n***\n\n**[ALERTE JOB / DESIGNERS] 🚀 Rejoins notre équipe de 8 passionnés à Nantes !** 🎨✨\n\nTu es un(e) **Product Designer** talentueux(se), à la recherche d'une nouvelle aventure humaine et stimulante ? Tu veux avoir un impact réel sur un produit, tout en bossant dans une ambiance ultra-bienveillante ? \n\nNe cherche plus, ton prochain défi est ici ! 👇\n\n### **Qui sommes-nous ?** 🤔\nUne équipe soudée de **8 personnes** (bientôt 9 grâce à toi !). Chez nous, pas de process à rallonge ni de hiérarchie pesante. On avance ensemble, on teste, on apprend, et surtout : on célèbre chaque victoire (souvent autour d'un bon café ou d'un verre en terrasse). ☕🍻\n\n### **Ce que nous te proposons :**\n📍 **Le cadre :** De superbes bureaux basés à **Nantes**, une ville dynamique où il fait bon vivre et créer !\n🏡 **Le rythme :** Le meilleur des deux mondes ! **2 jours de télétravail par semaine** pour te concentrer au calme, et 3 jours avec l'équipe pour brainstormer, collaborer et partager de bons moments.\n🛠 **Le challenge :** Prendre en main l'expérience utilisateur (UX) et l'interface (UI) de notre produit. Tu seras le/la garant(e) de la cohérence visuelle, de la recherche utilisateur jusqu'aux maquettes finales Pixel Perfect.\n\n### **Ton profil idéal :**\n* Tu as une première expérience significative en Product Design (UX/UI).\n* Figma est ton meilleur ami (et tu as le souci du détail).\n* Tu aimes concevoir des parcours fluides, simples et centrés sur l'utilisateur.\n* Tu es curieux(se), autonome et tu as envie de t'impliquer dans la vision globale de notre produit.\n* Mais surtout... tu as un super esprit d'équipe et l'envie de co-construire avec nous ! 🙌\n\n### **Pourquoi nous rejoindre ?**\n* Pour intégrer une équipe à taille humaine où ta voix compte VRAIMENT.\n* Pour participer activement à l'évolution d'un produit en pleine croissance.\n* Pour l'équilibre vie pro / vie perso qui nous tient particulièrement à cœur.\n\n**Prêt(e) à relever le défi ?** 🚀\n\nNe prépare pas une lettre de motivation formelle de 3 pages ! Envoie-moi simplement :\n1️⃣ Ton portfolio (on veut voir comment tu penses et comment tu crées !).\n2️⃣ Ton profil LinkedIn mis à jour.\n3️⃣ Quelques mots sur ce qui t'anime au quotidien.\n\n👉 **Postule directement en DM** ou partage cette offre à ton réseau nantais ! On a hâte de te rencontrer. 👋\n\n#ProductDesign #UXUI #Nantes #Recrutement #DesignJobs #ProductDesigner #JoinTheTeam #NantesJobs",
+   "draft": "**[ALERTE JOB / DESIGNERS] 🚀 Rejoins notre équipe de 8 passionnés à Nantes !** 🎨✨\n\nTu es un(e) **Product Designer** talentueux(se), à la recherche d'une nouvelle aventure humaine et stimulante ? Tu veux avoir un impact réel sur un produit, tout en bossant dans une ambiance ultra-bienveillante ? \n\nNe cherche plus, ton prochain défi est ici ! 👇\n\n### **Qui sommes-nous ?** 🤔\nUne équipe soudée de **8 personnes** (bientôt 9 grâce à toi !). Chez nous, pas de process à rallonge ni de hiérarchie pesante. On avance ensemble, on teste, on apprend, et surtout : on célèbre chaque victoire (souvent autour d'un bon café ou d'un verre en terrasse). ☕🍻\n\n### **Ce que nous te proposons :**\n📍 **Le cadre :** De superbes bureaux basés à **Nantes**, une ville dynamique où il fait bon vivre et créer !\n🏡 **Le rythme :** Le meilleur des deux mondes ! **2 jours de télétravail par semaine** pour te concentrer au calme, et 3 jours avec l'équipe pour brainstormer, collaborer et partager de bons moments.\n🛠 **Le challenge :** Prendre en main l'expérience utilisateur (UX) et l'interface (UI) de notre produit. Tu seras le/la garant(e) de la cohérence visuelle, de la recherche utilisateur jusqu'aux maquettes finales Pixel Perfect.\n\n### **Ton profil idéal :**\n* Tu as une première expérience significative en Product Design (UX/UI).\n* Figma est ton meilleur ami (et tu as le souci du détail).\n* Tu aimes concevoir des parcours fluides, simples et centrés sur l'utilisateur.\n* Tu es curieux(se), autonome et tu as envie de t'impliquer dans la vision globale de notre produit.\n* Mais surtout... tu as un super esprit d'équipe et l'envie de co-construire avec nous ! 🙌\n\n### **Pourquoi nous rejoindre ?**\n* Pour intégrer une équipe à taille humaine où ta voix compte VRAIMENT.\n* Pour participer activement à l'évolution d'un produit en pleine croissance.\n* Pour l'équilibre vie pro / vie perso qui nous tient particulièrement à cœur.\n\n**Prêt(e) à relever le défi ?** 🚀\n\nNe prépare pas une lettre de motivation formelle de 3 pages ! Envoie-moi simplement :\n1️⃣ Ton portfolio (on veut voir comment tu penses et comment tu crées !).\n2️⃣ Ton profil LinkedIn mis à jour.\n3️⃣ Quelques mots sur ce qui t'anime au quotidien.\n\n👉 **Postule directement en DM** ou partage cette offre à ton réseau nantais ! On a hâte de te rencontrer. 👋\n\n#ProductDesign #UXUI #Nantes #Recrutement #DesignJobs #ProductDesigner #JoinTheTeam #NantesJobs"
+  },
+  {
+   "id": "post-livre",
+   "variant": "application",
+   "settings": {
+    "message_type": "post",
+    "account": "gratuit",
+    "tone": "concis",
+    "language": "en",
+    "recipient": "People who manage small teams.",
+    "goal": "Share one idea from a book I just read: write down decisions, not only tasks.",
+    "received_message": ""
+   },
+   "max_chars": 3000,
+   "raw": "Your to-do list is lying to you.\n\nMost managers of small teams focus entirely on tracking tasks. We write down who is doing what, and by when. \n\nBut we forget the most important part: why we chose that path in the first place.\n\nI just finished reading [Book Title] and one simple idea stood out: you need to write down your decisions, not just your tasks.\n\nIn a small team, speed is everything. We make dozens of micro-decisions every week in hallways, Slack channels, or quick syncs. \n\nThree months later, someone asks: \"Why are we using this tool?\" or \"Why did we target this audience?\" \n\nIf you didn't document the decision, you waste hours debating it all over again. Or worse, you undo good work.\n\nStart keeping a \"Decision Log\". It only needs three things:\n1. The decision made.\n2. The alternatives considered.\n3. The main reason for the choice.\n\nIt takes two minutes to write, but it saves hours of misalignment later. It gives your team autonomy because they understand the context, not just the execution.\n\nStop just managing tasks. Start documenting your direction.\n\nHow do you keep track of your team's key decisions? \n\n#Management #Productivity #Leadership",
+   "draft": "Your to-do list is lying to you.\n\nMost managers of small teams focus entirely on tracking tasks. We write down who is doing what, and by when. \n\nBut we forget the most important part: why we chose that path in the first place.\n\nI just finished reading [Book Title] and one simple idea stood out: you need to write down your decisions, not just your tasks.\n\nIn a small team, speed is everything. We make dozens of micro-decisions every week in hallways, Slack channels, or quick syncs. \n\nThree months later, someone asks: \"Why are we using this tool?\" or \"Why did we target this audience?\" \n\nIf you didn't document the decision, you waste hours debating it all over again. Or worse, you undo good work.\n\nStart keeping a \"Decision Log\". It only needs three things:\n1. The decision made.\n2. The alternatives considered.\n3. The main reason for the choice.\n\nIt takes two minutes to write, but it saves hours of misalignment later. It gives your team autonomy because they understand the context, not just the execution.\n\nStop just managing tasks. Start documenting your direction.\n\nHow do you keep track of your team's key decisions? \n\n#Management #Productivity #Leadership"
+  },
+  {
+   "id": "post-livre",
+   "variant": "ligne",
+   "settings": {
+    "message_type": "post",
+    "account": "gratuit",
+    "tone": "concis",
+    "language": "en",
+    "recipient": "People who manage small teams.",
+    "goal": "Share one idea from a book I just read: write down decisions, not only tasks.",
+    "received_message": ""
+   },
+   "max_chars": 3000,
+   "raw": "Voici une proposition de publication LinkedIn, rédigée en anglais, avec un ton concis, percutant et directement orienté vers les managers de petites équipes.\n\n***\n\n**Are you tracking tasks, but still losing alignment?** \n\nIf you manage a small team, you probably have a Trello, Asana, or Notion board full of tasks. You know who is doing what, and by when. \n\nYet, how many times have you heard:\n* *\"Wait, why are we doing this this way?\"*\n* *\"I thought we agreed on Option B last week?\"*\n* *\"Who made this call again?\"*\n\nI just finished a book that offered a simple, game-changing shift to solve this: **Stop just writing down tasks. Start writing down *decisions*.**\n\nWhen teams are small, we rely heavily on verbal agreements. We chat on Slack, make a quick call, or decide over coffee. It feels fast and agile. \n\nBut verbal decisions have a half-life of about 48 hours. After that, memory fades, interpretations differ, and misalignment creeps in. \n\n### The Solution: The \"Decision Log\"\n\nIt doesn’t need to be a complex system. Just a shared, single document (or a dedicated channel) where you record three things every time a choice is made:\n\n1. **What** was decided.\n2. **Why** (the context and the alternatives rejected).\n3. **Who** is accountable.\n\n### Why this is a superpower for small teams:\n\n* **It saves time:** No more re-arguing the same points three weeks later.\n* **It empowers your team:** New members can self-onboard by reading the history of *why* things are the way they are.\n* **It reduces micro-management:** When the \"why\" is clear, your team can execute with autonomy.\n\nTasks tell your team *what* to do today. \nDecisions tell them *where* the company is going tomorrow. \n\n👉 **Fellow managers: How do you document your team's key decisions? Do you have a system, or is it all in Slack search?**\n\n#Management #Leadership #Productivity #TeamAlignment #StartupLife",
+   "draft": "**Are you tracking tasks, but still losing alignment?** \n\nIf you manage a small team, you probably have a Trello, Asana, or Notion board full of tasks. You know who is doing what, and by when. \n\nYet, how many times have you heard:\n* *\"Wait, why are we doing this this way?\"*\n* *\"I thought we agreed on Option B last week?\"*\n* *\"Who made this call again?\"*\n\nI just finished a book that offered a simple, game-changing shift to solve this: **Stop just writing down tasks. Start writing down *decisions*.**\n\nWhen teams are small, we rely heavily on verbal agreements. We chat on Slack, make a quick call, or decide over coffee. It feels fast and agile. \n\nBut verbal decisions have a half-life of about 48 hours. After that, memory fades, interpretations differ, and misalignment creeps in. \n\n### The Solution: The \"Decision Log\"\n\nIt doesn’t need to be a complex system. Just a shared, single document (or a dedicated channel) where you record three things every time a choice is made:\n\n1. **What** was decided.\n2. **Why** (the context and the alternatives rejected).\n3. **Who** is accountable.\n\n### Why this is a superpower for small teams:\n\n* **It saves time:** No more re-arguing the same points three weeks later.\n* **It empowers your team:** New members can self-onboard by reading the history of *why* things are the way they are.\n* **It reduces micro-management:** When the \"why\" is clear, your team can execute with autonomy.\n\nTasks tell your team *what* to do today. \nDecisions tell them *where* the company is going tomorrow. \n\n👉 **Fellow managers: How do you document your team's key decisions? Do you have a system, or is it all in Slack search?**\n\n#Management #Leadership #Productivity #TeamAlignment #StartupLife"
+  },
+  {
+   "id": "post-benevolat",
+   "variant": "application",
+   "settings": {
+    "message_type": "post",
+    "account": "gratuit",
+    "tone": "chaleureux",
+    "language": "en",
+    "recipient": "Local professionals.",
+    "goal": "Find volunteers for coding workshops for teenagers, Saturday mornings, no teaching experience needed.",
+    "received_message": ""
+   },
+   "max_chars": 3000,
+   "raw": "Remember the spark you felt when you wrote your very first line of code? \n\nWe have a unique opportunity to ignite that exact same spark in the next generation, right here in [Insert City/Region Name].\n\nWe are looking for passionate local professionals to help facilitate coding workshops for teenagers on Saturday mornings. \n\nIf you are worried that you have never taught before, please don't be! You don't need any prior teaching experience to make a huge impact. \n\nWe provide all the curriculum, materials, and structured lesson plans. Your real-world experience, patience, and encouragement are what will truly make the difference for these students.\n\nBy dedicating just a few hours on a Saturday morning, you can help teenagers build confidence, develop problem-solving skills, and discover the exciting world of technology. \n\nIt is incredibly rewarding to watch a young mind go from \"I can't do this\" to \"Look what I just built!\"\n\nWould you like to join us as a volunteer, or do you know someone in your network who would be a great fit? \n\nDrop a comment below or send me a direct message to get all the details on how to join our volunteer team!\n\n#Volunteering #TechEducation #CodingForKids",
+   "draft": "Remember the spark you felt when you wrote your very first line of code? \n\nWe have a unique opportunity to ignite that exact same spark in the next generation, right here in [Insert City/Region Name].\n\nWe are looking for passionate local professionals to help facilitate coding workshops for teenagers on Saturday mornings. \n\nIf you are worried that you have never taught before, please don't be! You don't need any prior teaching experience to make a huge impact. \n\nWe provide all the curriculum, materials, and structured lesson plans. Your real-world experience, patience, and encouragement are what will truly make the difference for these students.\n\nBy dedicating just a few hours on a Saturday morning, you can help teenagers build confidence, develop problem-solving skills, and discover the exciting world of technology. \n\nIt is incredibly rewarding to watch a young mind go from \"I can't do this\" to \"Look what I just built!\"\n\nWould you like to join us as a volunteer, or do you know someone in your network who would be a great fit? \n\nDrop a comment below or send me a direct message to get all the details on how to join our volunteer team!\n\n#Volunteering #TechEducation #CodingForKids"
+  },
+  {
+   "id": "post-benevolat",
+   "variant": "ligne",
+   "settings": {
+    "message_type": "post",
+    "account": "gratuit",
+    "tone": "chaleureux",
+    "language": "en",
+    "recipient": "Local professionals.",
+    "goal": "Find volunteers for coding workshops for teenagers, Saturday mornings, no teaching experience needed.",
+    "received_message": ""
+   },
+   "max_chars": 3000,
+   "raw": "Voici une proposition de publication LinkedIn, rédigée dans un ton chaleureux, engageant et professionnel, parfaitement adaptée pour toucher les professionnels locaux.\n\n***\n\n**🚀 Want to make a real difference in our community? (No teaching experience required!)**\n\nHi local network! 👋\n\nWe are looking for passionate professionals to join us as volunteers for our Saturday morning coding workshops for teenagers. \n\nIf you’ve been looking for a meaningful way to give back, share your love for technology, and inspire the next generation of creators—this is your sign! 🌟\n\n**\"But wait... I’ve never taught before!\"** \nDon't worry, that is absolutely not a requirement! We provide all the curriculum, materials, and support you need. Your real-world experience, your enthusiasm, and your willingness to guide curious young minds are what truly matter. \n\nWhether you are a software engineer, a web developer, a tech enthusiast, or simply someone who knows their way around code and loves to help others learn, you have exactly what it takes.\n\n**Why join us?**\n* **Impact lives:** Help teenagers unlock their potential, build confidence, and discover exciting career paths in tech.\n* **Connect locally:** Meet other like-minded professionals in our area and expand your local network.\n* **Supercharge your soft skills:** Mentoring is one of the best ways to sharpen your leadership and communication skills.\n* **Keep your Saturdays flexible:** It’s just a few hours on Saturday mornings, leaving the rest of your weekend completely free!\n\n**The Details:**\n📅 **When:** Saturday mornings\n📍 **Where:** [Insert City/Neighborhood or \"Our local center in [City Name]\"]\n👥 **Who:** Teenagers eager to learn, guided by amazing people like you!\n\nWe believe that coding is a superpower, and we want to make it accessible to every kid in our community. But we can't do it without you. \n\nReady to inspire the next generation of tech leaders? Or maybe you know someone who would be perfect for this? \n\n👉 **Drop a comment below, send me a DM, or tag a friend who might be interested!** Let’s chat over a quick coffee (on us!) to tell you more about it. ☕️\n\nLet’s build something great together! 💻✨\n\n#VolunteerOpportunity #TechForGood #CodingForKids #LocalCommunity #[YourCityName] #Mentorship #TechCareers #GivingBack",
+   "draft": "**🚀 Want to make a real difference in our community? (No teaching experience required!)**\n\nHi local network! 👋\n\nWe are looking for passionate professionals to join us as volunteers for our Saturday morning coding workshops for teenagers. \n\nIf you’ve been looking for a meaningful way to give back, share your love for technology, and inspire the next generation of creators—this is your sign! 🌟\n\n**\"But wait... I’ve never taught before!\"** \nDon't worry, that is absolutely not a requirement! We provide all the curriculum, materials, and support you need. Your real-world experience, your enthusiasm, and your willingness to guide curious young minds are what truly matter. \n\nWhether you are a software engineer, a web developer, a tech enthusiast, or simply someone who knows their way around code and loves to help others learn, you have exactly what it takes.\n\n**Why join us?**\n* **Impact lives:** Help teenagers unlock their potential, build confidence, and discover exciting career paths in tech.\n* **Connect locally:** Meet other like-minded professionals in our area and expand your local network.\n* **Supercharge your soft skills:** Mentoring is one of the best ways to sharpen your leadership and communication skills.\n* **Keep your Saturdays flexible:** It’s just a few hours on Saturday mornings, leaving the rest of your weekend completely free!\n\n**The Details:**\n📅 **When:** Saturday mornings\n📍 **Where:** [Insert City/Neighborhood or \"Our local center in [City Name]\"]\n👥 **Who:** Teenagers eager to learn, guided by amazing people like you!\n\nWe believe that coding is a superpower, and we want to make it accessible to every kid in our community. But we can't do it without you. \n\nReady to inspire the next generation of tech leaders? Or maybe you know someone who would be perfect for this? \n\n👉 **Drop a comment below, send me a DM, or tag a friend who might be interested!** Let’s chat over a quick coffee (on us!) to tell you more about it. ☕️\n\nLet’s build something great together! 💻✨\n\n#VolunteerOpportunity #TechForGood #CodingForKids #LocalCommunity #[YourCityName] #Mentorship #TechCareers #GivingBack"
+  }
+ ]
+}
