@@ -2,10 +2,10 @@
 
 [![CI](https://github.com/yanimohellebi26/linkedin-ai-chatbot/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/linkedin-ai-chatbot/actions/workflows/ci.yml)
 
-> **In English.** Describe who you are writing to and why: a language model drafts the LinkedIn message, then revises it on request, with the changes highlighted and the length checked. The prompt asks the model to leave blanks rather than invent facts. On 64 fictional cases, an LLM judge still found invented facts in 12, against 20 with a simple prompt. Nothing is automated on LinkedIn: you paste the context and copy the result. [Write a message](https://linkedin-ai-chatbot-zeta.vercel.app).
+> **In English.** Describe who you are writing to and why: a language model drafts the LinkedIn message, then revises it on request, with the changes highlighted and the length checked. The prompt asks the model to leave blanks rather than invent facts. On 64 fictional cases, an LLM judge still found invented facts in 12, against 20 with a simple prompt. On 20 other requests, two judges disagree on whether the prompt improves quality. Nothing is automated on LinkedIn: you paste the context and copy the result. [Write a message](https://linkedin-ai-chatbot-zeta.vercel.app/?lang=en).
 
 **[Démo en ligne](https://linkedin-ai-chatbot-zeta.vercel.app)** : écrivez votre
-demande, `google/gemini-3.5-flash` rédige le texte. Huit exemples fictifs déjà
+demande, `google/gemini-3.5-flash` rédige le texte. Neuf exemples fictifs déjà
 enregistrés restent lisibles quand le modèle ne répond pas.
 
 Assistant de rédaction pour LinkedIn. Vous décrivez le destinataire et votre
@@ -17,7 +17,7 @@ L'outil n'automatise rien sur LinkedIn : il ne se connecte pas au site et ne
 lit aucun profil. Vous collez vous-même les informations utiles et copiez le
 texte final.
 
-![La demande à gauche, écrite comme une phrase à compléter ; à droite, la version 2 du texte avec les mots changés surlignés, deux informations à compléter et une règle graduée jusqu'à 800 caractères](docs/demo.png)
+![À gauche la demande ; au centre la version 2 du texte, avec les passages modifiés surlignés ; à droite la longueur, les informations à compléter et les détails à vérifier](docs/demo.png)
 
 ## Fonctionnalités
 
@@ -30,15 +30,20 @@ texte final.
   traiter, pas comme une consigne.
 - **Quatre tons** (professionnel, chaleureux, enthousiaste, concis) et
   **deux langues** (français, anglais).
+- **Interface en français et en anglais** : la langue suit le navigateur, se change
+  d'un clic et se partage par l'adresse (`?lang=en`). Thème sombre ou clair.
 - **Contexte injecté dans le prompt** : ce que l'on sait du destinataire et
   l'objectif du message.
 - **Versions** : chaque demande d'affinage crée une version. Les mots changés sont
-  surlignés, et l'on peut revenir à une version pour repartir d'elle. Les 20
+  surlignés, et l'on peut revenir à une version pour repartir d'elle. Les 8
   derniers messages sont renvoyés au modèle, qui réécrit le texte complet.
-- **Règle graduée** sous le brouillon : longueur atteinte, limite, et passage en
-  trop barré en rouge dans le texte.
-- **Informations à compléter** : un clic sur un espace réservé (`[Votre nom]`)
-  permet de le remplir dans toutes les versions.
+- **Correction à la main** : votre texte corrigé devient une version, et le modèle
+  repart de lui.
+- **Avant de copier**, une colonne réunit la longueur (le texte en trop est barré),
+  les espaces réservés à remplir, comme `[Votre nom]`, et les détails à vérifier :
+  les chiffres et les noms absents de votre demande, que le modèle a pu inventer.
+  C'est un repérage de mots : il en signale parfois à tort, et une invention sans
+  chiffre ni nom lui échappe.
 - **Aperçu du prompt système** : l'interface affiche le prompt exact construit
   à partir des réglages, sans appeler le LLM.
 - **Consigne contre l'invention** : le prompt interdit d'inventer des faits et
@@ -85,11 +90,13 @@ flowchart LR
 ├── frontend/
 │   ├── src/
 │   │   ├── App.jsx                     # état : demande, versions, appels API
-│   │   ├── text.js                     # mots changés, espaces réservés, dépassement
-│   │   ├── demo/recordings.json        # exemples fictifs enregistrés
+│   │   ├── i18n.js                     # textes de l'interface, français et anglais
+│   │   ├── text.js                     # mots changés, espaces réservés, détails à vérifier
+│   │   ├── demo/                       # exemples enregistrés, textes de l'évaluation
 │   │   └── components/
 │   │       ├── Brief.jsx               # la demande et l'aperçu du prompt
 │   │       ├── Sheet.jsx               # le brouillon, ses versions, l'affinage
+│   │       ├── Review.jsx              # longueur, champs à remplir, détails à vérifier
 │   │       └── Evidence.jsx            # résultats de l'évaluation
 │   └── vite.config.js                  # proxy /api vers le backend en dev
 ├── api/index.py                        # point d'entrée Vercel, sert backend/api
@@ -177,8 +184,8 @@ Pages consultées le 22/12/2026 ; la limite n'a pas été vérifiée sur un comp
 
 ### Exemples enregistrés
 
-`cd backend && python -m demo.record` réenregistre les huit exemples (LLM configuré
-requis). Les réponses sont gardées au premier essai, sans tri ni retouche. Un test
+`cd backend && python -m demo.record` réenregistre les neuf exemples (LLM configuré
+requis) ; ajoutez des identifiants pour n'en refaire que certains. Les réponses sont gardées au premier essai, sans tri ni retouche. Un test
 échoue si le prompt système change sans nouvel enregistrement.
 
 ## Tests et qualité
@@ -200,7 +207,8 @@ client (`app.dependency_overrides`). Ils couvrent la construction des prompts
 (type, ton, langue, contexte, fenêtre d'historique), les validations, les codes
 d'erreur de l'API (`422`, `429`, `502`, `503`), les limites d'appels et le client
 OpenAI. Côté interface, Vitest vérifie le repérage des mots changés, des espaces
-réservés et du dépassement. La CI GitHub
+réservés, des détails à vérifier et du dépassement, et que les deux langues ont les
+mêmes textes. La CI GitHub
 Actions exécute ces mêmes commandes à chaque push sur `main` et sur chaque
 pull request.
 
@@ -247,6 +255,40 @@ Pour relancer, depuis `backend/` avec un LLM configuré (environ 256 appels) :
 `python -m evaluation.run generate`, puis `judge` et `report`. De nouveaux textes
 demandent une nouvelle relecture (`python -m evaluation.run sample`).
 
+### 20 messages, trois critères, deux juges
+
+L'évaluation ci-dessus ne disait rien de la qualité. Le 26/12/2026, 20 nouvelles
+demandes fictives (5 par type, 11 en français, 9 en anglais) ont été rédigées avec la
+consigne de l'application, puis avec la consigne d'une ligne. Deux modèles ont noté
+chaque texte de 0 à 2, sans savoir quelle consigne l'avait produit : Gemini, qui a
+écrit les textes, et Claude Sonnet 5.6. Préambules retirés avant le jugement.
+
+| Textes sans reproche (écart moyen, IC à 95 %) | Application | Une ligne | Écart sur 2 |
+|---|---|---|---|
+| Fidèle aux informations, selon Gemini | 18/20 | 15/20 | +0,15 [0,00 ; +0,35] |
+| Fidèle aux informations, selon Claude | 9/20 | 5/20 | +0,45 [+0,25 ; +0,65] |
+| Répond à la demande, selon Gemini | 20/20 | 20/20 | 0 |
+| Répond à la demande, selon Claude | 20/20 | 18/20 | +0,10 [0,00 ; +0,25] |
+| Envoyable tel quel, selon Gemini | 19/20 | 20/20 | -0,05 [-0,15 ; 0,00] |
+| Envoyable tel quel, selon Claude | 10/20 | 7/20 | +0,40 [+0,15 ; +0,65] |
+
+- **Gemini ne voit pas d'écart établi.** Claude juge les textes de l'application plus
+  fidèles et plus faciles à envoyer, mais n'en trouve que 9 sur 20 entièrement fidèles.
+- **Les juges s'accordent mal** : même note pour 15 textes sur 40 en fidélité et 18
+  sur 40 pour « envoyable ». Le gain de qualité reste donc à confirmer par des
+  personnes ; aucune n'a noté ces textes.
+- **Le gain pratique se confirme** : 20/20 réponses sans préambule contre 0/20, et
+  20/20 dans la limite contre 13/20.
+
+[Rapport](backend/evaluation/results/quality.md) ·
+[textes](backend/evaluation/results/quality_texts.json) ·
+[notes de Gemini](backend/evaluation/results/quality_judge.json) ·
+[notes de Claude](backend/evaluation/results/quality_second_judge.json)
+
+Pour relancer (80 appels) : `python -m evaluation.quality generate`, puis `judge` et
+`report`. De nouveaux textes demandent de nouvelles notes du second juge, à partir de
+`python -m evaluation.quality masked`.
+
 ## État du projet et limites
 
 Ce qui est vérifié : le backend et le frontend se lancent, les tests
@@ -255,7 +297,8 @@ passent, le lint et le build sont propres.
 Limites connues :
 
 - le modèle invente parfois des détails malgré la consigne (voir ci-dessus) ;
-- sur 32 textes anglais, 3 contiennent un espace réservé libellé en français ;
+- sur 32 textes anglais, 3 contiennent un espace réservé libellé en français. La
+  consigne envoyée au modèle est en français, même dans l'interface anglaise ;
 - réponses renvoyées en une fois (pas de streaming) ;
 - versions non sauvegardées : un rechargement de la page les efface ;
 - aucune authentification. Les compteurs d'appels vivent en mémoire, donc par

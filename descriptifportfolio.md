@@ -11,16 +11,16 @@ Reducing time spent on repetitive professional outreach while maintaining authen
 
 ## Tech Stack
 - **Backend**: Python, FastAPI, Pydantic
-- **Frontend**: React, Vite, React-Bootstrap
+- **Frontend**: React, Vite
 - **AI/ML**: OpenAI API (or any compatible provider), prompt engineering
 - **Quality**: pytest (mocked LLM), ruff, ESLint, GitHub Actions
 
 ## Key Features
 - Four text types with their own instructions and target length (connection request 200 chars, or 300 with Premium, follow-up 800, reply 800, post 3,000)
-- Four tones and two languages (French, English)
+- Four tones and two languages (French, English), interface in both
 - Recipient context and goal injected into the system prompt
-- Conversational refinement over a sliding window of the last 20 messages
-- Character counter against the target length, one-click copy
+- Conversational refinement over a sliding window of the last 8 messages
+- Before copying: length, blanks to fill in, and numbers or names that are not in the request
 - System prompt preview, without calling the LLM
 - Guardrail against invented facts: missing information becomes a [placeholder]
 
@@ -34,7 +34,7 @@ Reducing time spent on repetitive professional outreach while maintaining authen
 `AI` · `Productivity` · `Full-Stack` · `NLP`
 
 ## Status
-Working prototype (local use: no streaming, no persistence, no authentication)
+Live demo on Vercel, with call limits (no streaming, no persistence, no authentication)
 
 ## Complexity
 ⭐⭐⭐ Intermediate

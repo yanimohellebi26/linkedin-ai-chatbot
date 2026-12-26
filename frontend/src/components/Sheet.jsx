@@ -1,78 +1,46 @@
-import { useMemo, useRef, useState } from 'react'
-import { holes, length, segments } from '../text.js'
+import { useMemo, useState } from 'react'
+import { useText } from '../i18n.js'
+import { REWRITTEN, holes, segments, unknowns } from '../text.js'
 
-const IDEAS = {
-  invitation: ['Plus direct', 'Termine par une question', 'Moins formel'],
-  relance: ['Trois phrases au plus', 'Propose deux créneaux', 'Plus chaleureux'],
-  reponse: ['Plus court', 'Propose un appel jeudi', 'Plus chaleureux'],
-  post: ['500 caractères au plus', 'Sans émoji', 'Plus factuel'],
-}
-
-function Ruler({ count, max, note }) {
-  const scale = Math.max(max, count)
-  const over = count - max
-  return (
-    <div className="ruler" data-over={over > 0 || undefined}>
-      <div className="track" style={{ '--step': `${(100 * max) / scale / 20}%` }}>
-        <span className="fill" style={{ width: `${(100 * Math.min(count, max)) / scale}%` }} />
-        {over > 0 && <span className="excess" style={{ width: `${(100 * over) / scale}%` }} />}
-      </div>
-      <p>
-        <span>
-          <strong>{count.toLocaleString('fr-FR')}</strong> sur {max.toLocaleString('fr-FR')} caractères
-          {over > 0 && `, ${over} de trop`}
-        </span>
-        {note && <span>{note}</span>}
-      </p>
-    </div>
-  )
-}
-
-function Hole({ text, onFill }) {
-  const [editing, setEditing] = useState(false)
-  const label = text.slice(1, -1)
-  if (!editing)
+function Part({ part, ids, marked }) {
+  if (part.hole)
     return (
-      <button type="button" className="hole" onClick={() => setEditing(true)}>
-        {label}
-      </button>
+      <label className="hole" htmlFor={ids.get(part.hole)}>
+        {part.hole.slice(1, -1)}
+      </label>
     )
-  return (
-    <input
-      className="hole"
-      autoFocus
-      aria-label={label}
-      placeholder={label}
-      onBlur={(event) => {
-        setEditing(false)
-        if (event.target.value.trim()) onFill(event.target.value)
-      }}
-      onKeyDown={(event) => {
-        if (event.key === 'Enter') event.target.blur()
-        if (event.key === 'Escape') setEditing(false)
-      }}
-    />
-  )
+  let node = part.text
+  if (part.check) node = <span className="check">{node}</span>
+  if (part.over) return <del>{node}</del>
+  return part.isNew && marked ? <mark>{node}</mark> : node
 }
 
-function Copy({ text }) {
-  const [state, setState] = useState('Copier le texte')
+function Editor({ text, onSave, onCancel }) {
+  const t = useText()
+  const [value, setValue] = useState(text)
   return (
-    <button
-      type="button"
-      className="copy"
-      onClick={async () => {
-        try {
-          await navigator.clipboard.writeText(text)
-          setState('Texte copié')
-        } catch {
-          setState('Copie refusée par le navigateur')
-        }
-        setTimeout(() => setState('Copier le texte'), 1800)
+    <form
+      className="editor"
+      onSubmit={(event) => {
+        event.preventDefault()
+        if (value.trim() && value !== text) onSave(value.trim())
+        else onCancel()
       }}
     >
-      {state}
-    </button>
+      <textarea
+        autoFocus
+        aria-label={t.editLabel}
+        maxLength={6000}
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
+      />
+      <div>
+        <button className="solid">{t.save}</button>
+        <button type="button" className="quiet" onClick={onCancel}>
+          {t.cancel}
+        </button>
+      </div>
+    </form>
   )
 }
 
@@ -80,41 +48,49 @@ export default function Sheet({
   ref,
   versions,
   current,
+  source,
+  kind,
+  marks,
   onSelect,
-  onFill,
   onRefine,
+  onEdit,
   pending,
   error,
-  onReplay,
   live,
-  firstRequest,
   recordedOn,
 }) {
+  const t = useText()
   const [request, setRequest] = useState('')
-  const [marks, setMarks] = useState(true)
-  const input = useRef(null)
+  const [editing, setEditing] = useState(null)
   const version = versions[current]
   const previous = versions[current - 1]
   const { parts, ratio } = useMemo(
-    () => (version ? segments(version.text, { max: version.max, previous: previous?.text }) : { parts: [], ratio: 0 }),
-    [version, previous],
+    () =>
+      version
+        ? segments(version.text, {
+            max: version.max,
+            previous: previous?.text,
+            checks: unknowns(version.text, source),
+          })
+        : { parts: [], ratio: 0 },
+    [version, previous, source],
   )
-  const rewritten = ratio > 0.75
-  const showMarks = marks && previous && !rewritten
-  const left = version ? holes(version.text).length : 0
-  const kind = !version ? 'invitation' : version.max === 3000 ? 'post' : version.max === 800 ? 'relance' : 'invitation'
+  const ids = new Map(version ? holes(version.text).map((hole, i) => [hole, `hole-${i}`]) : [])
+  const marked = marks && previous && ratio <= REWRITTEN
+  const isEditing = version && editing === version
 
   const refine = async (text) => {
     const content = text.trim()
     if (!content || pending) return
+    setEditing(null)
     setRequest('')
     if (!(await onRefine(content))) setRequest(content)
   }
 
   return (
-    <section className="work" ref={ref} aria-label="Brouillon">
+    <section className="work" ref={ref} aria-label={t.draft}>
       {versions.length > 0 && (
-        <nav className="versions" aria-label="Versions du brouillon">
+        <nav className="versions" aria-label={t.versions}>
           {versions.map((v, i) => (
             <button
               key={i}
@@ -122,87 +98,65 @@ export default function Sheet({
               aria-current={i === current || undefined}
               onClick={() => onSelect(i)}
             >
-              <b>Version {i + 1}</b>
-              <span>{v.request === firstRequest ? 'Premier jet' : v.request}</span>
+              <b>{i + 1}</b>
+              <span>{v.label === 'first' ? t.firstDraft : v.label === 'hand' ? t.byHand : v.request}</span>
             </button>
           ))}
         </nav>
       )}
 
       <article className="sheet" data-pending={pending !== null || undefined}>
-        {version ? (
+        {isEditing ? (
+          <Editor
+            text={version.text}
+            onSave={(text) => {
+              setEditing(null)
+              onEdit(text)
+            }}
+            onCancel={() => setEditing(null)}
+          />
+        ) : version ? (
           <>
             <div
               key={`${current}-${versions.length}-${version.live}`}
               className="draft"
               data-size={version.max > 300 ? 'long' : 'short'}
-              data-marks={showMarks || undefined}
               aria-live="polite"
             >
-              {parts.map((p, i) =>
-                p.hole ? (
-                  <Hole
-                    key={i}
-                    text={p.hole}
-                    onFill={(value) => onFill(p.hole, value)}
-                  />
-                ) : p.over ? (
-                  <del key={i}>{p.text}</del>
-                ) : p.isNew ? (
-                  <mark key={i}>{p.text}</mark>
-                ) : (
-                  p.text
-                ),
-              )}
+              {parts.map((part, i) => (
+                <Part key={i} part={part} ids={ids} marked={marked} />
+              ))}
             </div>
             <footer>
-              <Ruler
-                count={length(version.text)}
-                max={version.max}
-                note={
-                  version.live
-                    ? null
-                    : `Exemple enregistré le ${new Date(recordedOn).toLocaleDateString('fr-FR')}`
-                }
-              />
-              <div className="actions">
-                {previous && !rewritten && (
-                  <label>
-                    <input type="checkbox" checked={marks} onChange={() => setMarks(!marks)} />
-                    Surligner les changements
-                  </label>
-                )}
-                {previous && rewritten && <span>Texte presque entièrement réécrit</span>}
-                {left > 0 && (
-                  <span className="left">
-                    {left > 1 ? `${left} informations à compléter` : '1 information à compléter'}
-                  </span>
-                )}
-                <Copy text={version.text} />
-              </div>
+              <button type="button" className="quiet" onClick={() => setEditing(version)}>
+                {t.edit}
+              </button>
+              {!version.live && recordedOn && (
+                <span>
+                  {t.recorded(
+                    new Date(recordedOn).toLocaleDateString(t.locale, {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                    }),
+                  )}
+                </span>
+              )}
             </footer>
           </>
         ) : (
-          <p className="blank">
-            Dites à qui vous écrivez et dans quel but. Le brouillon s'affichera ici, avec sa longueur
-            et les informations qu'il vous reste à compléter.
-          </p>
+          <p className="blank">{t.empty}</p>
         )}
-        {pending !== null && (
+        {pending && (
           <p className="pending" role="status">
-            {pending === firstRequest ? 'Le modèle écrit un premier jet' : `Reprise : ${pending}`}
+            {pending.first ? t.pendingFirst : t.pendingNext(pending.request)}
           </p>
         )}
       </article>
 
       {error && (
         <p className="error" role="alert">
-          {error}{' '}
-          {onReplay && (
-            <button type="button" onClick={onReplay}>
-              Lire les versions enregistrées de cet exemple
-            </button>
-          )}
+          {error}
         </p>
       )}
 
@@ -214,21 +168,22 @@ export default function Sheet({
             refine(request)
           }}
         >
-          <label htmlFor="request">Que faut-il changer ?</label>
+          <label htmlFor="request">{t.change}</label>
           <div>
             <input
               id="request"
-              ref={input}
               value={request}
               maxLength={600}
-              placeholder="Mentionne notre rencontre au salon"
+              placeholder={t.changeHint}
               onChange={(event) => setRequest(event.target.value)}
               disabled={!live}
             />
-            <button disabled={!live || pending !== null || !request.trim()}>Reprendre le texte</button>
+            <button className="solid" disabled={!live || pending !== null || !request.trim()}>
+              {t.rewrite}
+            </button>
           </div>
           <ul>
-            {IDEAS[kind].map((idea) => (
+            {t.ideas[kind].map((idea) => (
               <li key={idea}>
                 <button type="button" disabled={!live || pending !== null} onClick={() => refine(idea)}>
                   {idea}
